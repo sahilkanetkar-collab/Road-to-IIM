@@ -114,7 +114,14 @@ details div{font-size:13px;color:var(--mut);white-space:pre-wrap;padding:8px 0;l
 
 <script>
 // ══════════════════════════════════════════════════════════════
-//  TEST BUILDER STUDIO v2.9 ("CEREBRUS") — ASSEMBLY & EXPORT ONLY
+//  TEST BUILDER STUDIO v2.10 ("CEREBRUS") — ASSEMBLY & EXPORT ONLY
+//  v2.10 (14 Dec 2026): exam table for the five Item Factory projects —
+//   · UGAT_IIMB moves to the 15 Nov 2026 paper: 135 min, locked
+//     sections QADI 60 → LR 45 → VA 30 (was one 120-min clock).
+//   · NPAT added (NMIMS NPAT 2027): QR 60, LR 40, VR 20, one
+//     100-min clock, free navigation, +1 / 0.
+//   · Locked exams can set a default time per section
+//     (secMinutesBy); meta.sectionTimers still overrides it.
 //  v2.9 (15 Oct 2026): ADAPTIVE RAPID MODE — meta.timerMode
 //  "perQuestion" + meta.adaptive {serve, start} exports a rapid test
 //  that routes by band: right → one band up, wrong/blank/timed out →
@@ -229,8 +236,10 @@ details div{font-size:13px;color:var(--mut);white-space:pre-wrap;padding:8px 0;l
 //         "locked" = per-section clocks, fixed order, auto-
 //                    advance, no return (built into template, v2.2)
 const EXAM_CONFIG={
- UGAT_IIMB:{name:"UGAT IIM Bangalore",marking:{c:3,w:-1},duration:120,timing:"single",
-  sections:{QADI:30,LR:15,VA:15},order:["QADI","LR","VA"],navNote:"free navigation"},
+ UGAT_IIMB:{name:"UGAT IIM Bangalore",marking:{c:3,w:-1},duration:135,timing:"locked",secMinutes:45,secMinutesBy:{QADI:60,LR:45,VA:30},
+  sections:{QADI:30,LR:15,VA:15},order:["QADI","LR","VA"],navNote:"sectional lock \u00b7 60 + 45 + 30 min \u00b7 fixed order"},
+ NPAT:{name:"NMIMS NPAT",marking:{c:1,w:0},duration:100,timing:"single",
+  sections:{QR:60,LR:40,VR:20},order:["QR","LR","VR"],navNote:"free navigation"},
  IPMAT_INDORE:{name:"IPMAT Indore",marking:{c:4,w:-1,titaW:0,titaWSec:{"VA":-1}},duration:120,timing:"locked",secMinutes:40,
   sections:{"QA-SA":15,"QA-MCQ":30,"VA":45},order:["QA-SA","QA-MCQ","VA"],navNote:"sectional lock \u00b7 40 min \u00d7 3 \u00b7 fixed order"},
  JIPMAT:{name:"JIPMAT (NTA)",marking:{c:4,w:-1},duration:150,timing:"single",
@@ -314,7 +323,7 @@ function runAudit(meta,qs){
  const rapid=meta.timerMode==="perQuestion";
  if(rapid&&meta.sectionTimers)errs.push("meta.sectionTimers and timerMode \u2018perQuestion\u2019 are mutually exclusive.");
  if(rapid&&meta.timerMinutes!=null)warns.push("meta.timerMinutes is ignored in rapid mode \u2014 per-question td values govern.");
- if(!rapid&&cfg.timing==="locked"&&tt==="full"&&meta.timerMinutes!=null)warns.push("meta.timerMinutes = "+meta.timerMinutes+" replaces the sectional lock with ONE clock for the whole mock. Set timerMinutes to null for the official "+cfg.secMinutes+"-min sections.");
+ if(!rapid&&cfg.timing==="locked"&&tt==="full"&&meta.timerMinutes!=null)warns.push("meta.timerMinutes = "+meta.timerMinutes+" replaces the sectional lock with ONE clock for the whole mock. Set timerMinutes to null for the official "+(cfg.secMinutesBy?cfg.order.map(k=>cfg.secMinutesBy[k]).join(" / "):cfg.secMinutes)+"-min sections.");
  // v2.9 adaptive rapid — meta checks
  const adaptive=meta.adaptive!=null;
  if(adaptive){
@@ -430,7 +439,8 @@ function deriveDelivery(){
  const mk=Object.assign({},cfg.marking);
  if(typeof S.meta.titaW==="number"){mk.titaW=S.meta.titaW;mk.titaWSec=null} // v2.5 envelope override applies to all TITA
  const st=(S.meta.sectionTimers&&typeof S.meta.sectionTimers==="object")?S.meta.sectionTimers:{};
- const secMin=sec=>(typeof st[sec]==="number"&&st[sec]>0)?st[sec]:cfg.secMinutes;
+ const defMin=sec=>(cfg.secMinutesBy&&cfg.secMinutesBy[sec])||cfg.secMinutes; // v2.10: per-section default
+ const secMin=sec=>(typeof st[sec]==="number"&&st[sec]>0)?st[sec]:defMin(sec);
  if(S.meta.timerMode==="perQuestion"&&S.meta.adaptive&&typeof S.meta.adaptive==="object"){ // v2.9 adaptive rapid
   const bud=S.qs.reduce((a,q)=>a+(q.td||0),0),serve=S.meta.adaptive.serve;
   const st=String(S.meta.adaptive.start||"medium").trim().toLowerCase();
@@ -455,7 +465,7 @@ function deriveDelivery(){
   if(!isFull)timerSrc="proportional ("+(cfg.duration/cfgTotalQ(cfg)).toFixed(1)+" min/Q)";
  }else{ // locked exam — sectional delivery (v2.2: built into template)
   const present=cfg.order.filter(sec=>S.qs.some(q=>q.section===sec));
-  const custom=present.some(sec=>secMin(sec)!==cfg.secMinutes);
+  const custom=present.some(sec=>secMin(sec)!==defMin(sec));
   if(present.length<=1){const m=secMin(present[0]);minutes=m;navNote="single section \u00b7 "+m+" min";timerSrc=custom?"meta.sectionTimers":"official per-section"}
   else{
    const mins={};present.forEach(sec=>{mins[sec]=secMin(sec)});
