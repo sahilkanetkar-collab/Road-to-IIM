@@ -101,11 +101,35 @@ details div{font-size:13px;color:var(--mut);white-space:pre-wrap;padding:8px 0;l
 ::-webkit-scrollbar-track{background:var(--ink)}
 ::-webkit-scrollbar-thumb{background:rgba(212,169,78,.28);border-radius:5px}
 ::-webkit-scrollbar-thumb:hover{background:rgba(212,169,78,.45)}
+/* v3.0 */
+.card.bad{border-color:rgba(192,85,85,.55);box-shadow:0 0 16px rgba(192,85,85,.08)}
+.issues{margin:-2px 0 10px;display:flex;flex-direction:column;gap:3px}
+.issues div{font-family:'DM Mono';font-size:11px;line-height:1.4;padding:4px 8px;border-radius:5px}
+.issues .ie{color:var(--red);background:rgba(192,85,85,.1)}
+.issues .iw{color:var(--amber);background:rgba(201,146,75,.1)}
+textarea.dropping{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,169,78,.25);background:rgba(212,169,78,.06)}
+.modal.pv{max-width:1240px;width:96vw;height:92vh;display:flex;flex-direction:column;padding:14px 16px}
+.pvBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pvFrame{flex:1;width:100%;border:1px solid var(--line);border-radius:8px;background:#0B1220;min-height:0}
+.pvRead{flex:1;overflow-y:auto;min-height:0;border:1px solid var(--line);border-radius:8px;padding:14px;background:rgba(11,18,32,.6)}
+.rtHead{font-family:'DM Mono';font-size:11.5px;color:var(--mut);margin-bottom:12px}.rtHead b{color:var(--gold2)}
+.rtSec{font-family:Fraunces,serif;color:var(--gold);font-size:17px;margin:18px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.rtPass{background:var(--panel2);border-left:3px solid var(--gold);border-radius:6px;padding:12px;margin:12px 0 8px;font-size:13.5px;line-height:1.6;white-space:pre-wrap}
+.rtQ{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin-bottom:8px}
+.rtMeta{font-family:'DM Mono';font-size:10.5px;color:var(--mut);margin-bottom:6px}
+.rtStem{font-size:14.5px;line-height:1.55;white-space:pre-wrap;margin-bottom:6px}
+ol.rtOpts{margin:0 0 4px 20px}ol.rtOpts li{font-size:13.5px;color:var(--mut);margin-bottom:3px;list-style-type:upper-alpha}ol.rtOpts li.key{color:var(--green);font-weight:700}
+.rtTag{font-family:'DM Mono';font-size:9.5px;color:var(--amber);border:1px solid rgba(201,146,75,.4);border-radius:4px;padding:0 5px;margin-left:6px;font-weight:400}
+.rtKey{font-family:'DM Mono';font-size:12px;color:var(--green)}
+.rtExp summary{font-size:11px}.rtExp div{font-size:12.5px}
+.rtFig{margin:8px 0}.rtFig svg,.rtFig img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--line)}
+table.rtT,.rtTW table{border-collapse:collapse;margin:8px 0;font-size:13px}table.rtT td,table.rtT th,.rtTW td,.rtTW th{border:1px solid rgba(232,228,216,.25);padding:5px 9px;text-align:left}table.rtT th,.rtTW th{color:var(--gold);font-family:'DM Mono';font-size:11px}
+pre.rtPre{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px;font-family:'DM Mono';font-size:12px;overflow-x:auto;margin:8px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Test Builder Studio</h1><span>ROAD TO IIM × CAMP VERBAL · PROJECTS DRAFT · STUDIO SHIPS</span></header>
+<header><h1>Test Builder Studio</h1><span>CEREBRUS v3.0 · ROAD TO IIM × CAMP VERBAL · PROJECTS DRAFT · STUDIO SHIPS</span></header>
 <div class="grid">
   <div class="console" id="console"></div>
   <div class="desk" id="desk"></div>
@@ -114,7 +138,35 @@ details div{font-size:13px;color:var(--mut);white-space:pre-wrap;padding:8px 0;l
 
 <script>
 // ══════════════════════════════════════════════════════════════
-//  TEST BUILDER STUDIO v2.10 ("CEREBRUS") — ASSEMBLY & EXPORT ONLY
+//  TEST BUILDER STUDIO v3.0 ("CEREBRUS") — ASSEMBLY & EXPORT ONLY
+//  v3.0 (16 Dec 2026): ROBUSTNESS RELEASE — seven pieces:
+//   1. Validator report: every problem listed at once, grouped per
+//      question on the desk cards, error/warning counts, Copy report,
+//      "problems only" filter. New checks: duplicate / empty options,
+//      key balance A–D, longest-option tell, RC item without passage,
+//      empty explanation, td on a non-rapid test, stray envelope keys.
+//   2. Auto-repair (normalizeEnvelope): the known paste mistakes are
+//      fixed silently and listed — questions nested inside meta,
+//      QA_SA / VARC / QADI aliases per exam, kind "sa" → tita,
+//      verified true → "ok", status "Approved", testType "Full",
+//      timerMinutes "30", options as {A,B,C,D} or "A. …" prefixes,
+//      letter answers → text + answerIndex, 1-based answerIndex,
+//      difficulty case, td / titaW strings.
+//   3. Zero hand-edits: TEST LOCK block, IST availability WINDOW and
+//      the login-card banners are emitted by the template from the
+//      DELIVERY panel; the EVENTS card and sphere-leaf snippets for
+//      index.html are generated to copy.
+//   4. Build check: every export is parsed back out of its own HTML
+//      (QUESTIONS, CFG), compared field-for-field with the desk, and
+//      its script compiled — a failing build never downloads. A
+//      built-in self-test runs three fixtures through the whole path.
+//   5. Preview: the exported test opens inside Studio as a student
+//      would see it (CFG.preview: no payload, no ping, no whitelist,
+//      separate session key) plus a flat read-through of every item.
+//   6. Fingerprint: FNV-1a hash of pool + config stamped in the HTML
+//      head, CFG.build and the login card; Recent builds log.
+//   7. Intake from files (one or many — batches append in name order),
+//      drag-and-drop onto the paste box, or a raw URL.
 //  v2.10 (14 Dec 2026): exam table for the five Item Factory projects —
 //   · UGAT_IIMB moves to the 15 Nov 2026 paper: 135 min, locked
 //     sections QADI 60 → LR 45 → VA 30 (was one 120-min clock).
@@ -254,12 +306,14 @@ function resolveExam(code){const k=String(code||"").toUpperCase().replace(/[\s-]
 function cfgTotalQ(cfg){return Object.values(cfg.sections).reduce((a,b)=>a+b,0)}
 
 // ── State ─────────────────────────────────────────────────────
-let S={meta:null,qs:[],report:null,editing:null,notice:"",err:"",modal:null,pasteOpen:true};
+const STUDIO_VERSION="3.0";
+const DELIV_DEFAULT={lock:false,windowOn:false,opensAt:"",closesAt:"",card:false,hero:false,flash:false,eyebrow:"",sub:"",isNew:true};
+let S={meta:null,qs:[],report:null,editing:null,notice:"",err:"",modal:null,pasteOpen:true,fixes:[],onlyProblems:false,deliv:Object.assign({},DELIV_DEFAULT),lastBuild:null,snippets:null,selfTest:null};
 
 // ── Autosave / restore (artifact storage → localStorage fallback) ──
 const STORE_KEY="tbs_state_v4";
 function hasWS(){try{return !!(window.storage&&window.storage.set)}catch(e){return false}}
-function snapshot(){return JSON.stringify({meta:S.meta,qs:S.qs,savedAt:Date.now()})}
+function snapshot(){return JSON.stringify({meta:S.meta,qs:S.qs,fixes:S.fixes,deliv:S.deliv,savedAt:Date.now()})}
 async function persist(){
  const snap=snapshot();
  let ok=false;
@@ -278,6 +332,8 @@ async function restoreState(){
   if(!s||!s.meta||!Array.isArray(s.qs)||!s.qs.length)return;
   if(!resolveExam(s.meta.exam))return;
   S.meta=s.meta;S.qs=s.qs;S.pasteOpen=false;
+  S.fixes=Array.isArray(s.fixes)?s.fixes:[];
+  S.deliv=Object.assign({},DELIV_DEFAULT,(s.deliv&&typeof s.deliv==="object")?s.deliv:{});
   S.notice="Session restored \u00b7 "+s.qs.length+" question(s) recovered from autosave.";
   S.report=runAudit(S.meta,S.qs);
   render();
@@ -295,6 +351,114 @@ function parseLoose(txt){
  try{if(s!==-1&&e>s)return JSON.parse(c.slice(s,e+1))}catch(x){}
  try{return JSON.parse(c)}catch(x){}
  return null;
+}
+
+// ── v3.0 AUTO-REPAIR (normalizeEnvelope) ──────────────────────
+// Every paste failure Studio has seen since Aug 2026 is a shape
+// mistake, not a content mistake. This pass fixes those shapes and
+// lists each fix; the audit then runs on the repaired envelope.
+// It never touches wording: stems, options, answers and explanations
+// are only trimmed. Anything it cannot fix with certainty is left
+// for the audit to flag.
+const SECTION_ALIASES={
+ IPMAT_INDORE:{"QA_SA":"QA-SA","QASA":"QA-SA","SA":"QA-SA","QA SA":"QA-SA","QA-TITA":"QA-SA","QA_TITA":"QA-SA","TITA":"QA-SA",
+               "QA_MCQ":"QA-MCQ","QAMCQ":"QA-MCQ","MCQ":"QA-MCQ","QA MCQ":"QA-MCQ","QA":"QA-MCQ",
+               "VARC":"VA","VERBAL":"VA","VA-RC":"VA","VA_RC":"VA","VERBAL ABILITY":"VA","ENGLISH":"VA"},
+ UGAT_IIMB:{"QA":"QADI","DI":"QADI","QA-DI":"QADI","QA_DI":"QADI","QA/DI":"QADI","QA DI":"QADI","QUANT":"QADI","QDI":"QADI",
+            "VARC":"VA","VERBAL":"VA","VERBAL ABILITY":"VA","ENGLISH":"VA","DILR":"LR","LRDI":"LR","LOGICAL":"LR","LOGICAL REASONING":"LR"},
+ JIPMAT:{"VARC":"VA","VERBAL":"VA","VERBAL ABILITY":"VA","ENGLISH":"VA","DILR":"LR","LRDI":"LR","DI":"LR","LOGICAL REASONING":"LR","QADI":"QA","QUANT":"QA","QUANTITATIVE APTITUDE":"QA"},
+ IIMK_BMS:{"VARC":"VA","VERBAL":"VA","VERBAL ABILITY":"VA","ENGLISH":"VA","QADI":"QA","QUANT":"QA","QUANTITATIVE":"QA"},
+ NPAT:{"QA":"QR","QUANT":"QR","QUANTITATIVE":"QR","QUANTITATIVE REASONING":"QR","QADI":"QR","VA":"VR","VARC":"VR","VERBAL":"VR","VERBAL REASONING":"VR","ENGLISH":"VR","DILR":"LR","LOGICAL REASONING":"LR"},
+ IPMAT_ROHTAK:{"VARC":"VA","VERBAL":"VA","ENGLISH":"VA","DILR":"LR","LOGICAL REASONING":"LR","QUANT":"QA"}
+};
+function normSection(examKey,s){
+ const raw=String(s==null?"":s).trim();if(!examKey)return raw;
+ const cfg=EXAM_CONFIG[examKey],al=SECTION_ALIASES[examKey]||{};
+ const tries=[raw.toUpperCase(),raw.toUpperCase().replace(/\s+/g," "),raw.toUpperCase().replace(/[\s_\/]+/g,"-"),raw.toUpperCase().replace(/[\s_\-\/]+/g,"")];
+ for(const t of tries){if(cfg.sections[t]!=null)return t;if(al[t])return al[t]}
+ return raw;
+}
+function normalizeEnvelope(env){
+ const fixes=[];const fx=(m)=>fixes.push(m);
+ if(!env||typeof env!=="object")return {env,fixes};
+ // 0. Unwrap a single-key wrapper such as {"envelope":{meta,questions}} or {"test":{...}}
+ if(!env.meta&&!env.questions){const ks=Object.keys(env);if(ks.length===1&&env[ks[0]]&&typeof env[ks[0]]==="object"&&(env[ks[0]].meta||env[ks[0]].questions)){env=env[ks[0]];fx("Unwrapped the envelope from the outer ‘"+ks[0]+"’ key.")}}
+ // 1. Questions nested inside meta (the 22 Sep 2026 malformed-envelope case)
+ if(env.meta&&typeof env.meta==="object"&&!Array.isArray(env.questions)&&Array.isArray(env.meta.questions)){env.questions=env.meta.questions;delete env.meta.questions;fx("Lifted the questions array out of meta (it was nested inside meta).")}
+ // 1b. meta nested one level deeper ({meta:{meta:{...}}})
+ if(env.meta&&env.meta.meta&&typeof env.meta.meta==="object"&&!env.meta.exam){env.meta=env.meta.meta;fx("Unwrapped meta from meta.meta.")}
+ // 1c. questions under another name
+ if(!Array.isArray(env.questions)){for(const k of ["items","qs","Questions","question"]){if(Array.isArray(env[k])){env.questions=env[k];delete env[k];fx("Renamed ‘"+k+"’ to ‘questions’.");break}}}
+ if(!env.meta||typeof env.meta!=="object"||!Array.isArray(env.questions))return {env,fixes};
+ const m=env.meta;
+ // 2. meta fields
+ if(typeof m.exam==="string"&&m.exam!==m.exam.trim()){m.exam=m.exam.trim();fx("Trimmed meta.exam.")}
+ const examKey=resolveExam(m.exam);
+ if(examKey&&m.exam!==examKey){const old=m.exam;m.exam=examKey;fx("meta.exam ‘"+old+"’ → ‘"+examKey+"’.")}
+ if(typeof m.testType==="string"){const t=m.testType.trim().toLowerCase();let nt=t;if(/^full/.test(t))nt="full";else if(/^section/.test(t))nt="sectional";if(nt!==m.testType){fx("meta.testType ‘"+m.testType+"’ → ‘"+nt+"’.");m.testType=nt}}
+ if(typeof m.sections==="string"){m.sections=m.sections.split(/[,|\/]+/).map(s=>s.trim()).filter(Boolean);fx("meta.sections was a string; split it into a list.")}
+ if(Array.isArray(m.sections)&&examKey){m.sections=m.sections.map(s=>{const n=normSection(examKey,s);if(n!==s)fx("meta.sections ‘"+s+"’ → ‘"+n+"’.");return n});const seen={};m.sections=m.sections.filter(s=>{if(seen[s]){fx("Removed duplicate section ‘"+s+"’ from meta.sections.");return false}seen[s]=1;return true})}
+ if(typeof m.testName==="string"&&m.testName!==m.testName.trim()){m.testName=m.testName.trim();fx("Trimmed meta.testName.")}
+ if(!m.testName&&typeof m.title==="string"){m.testName=m.title.trim();fx("Used meta.title as meta.testName.")}
+ const numish=(v)=>typeof v==="string"&&v.trim()!==""&&isFinite(v.trim());
+ if(numish(m.timerMinutes)){m.timerMinutes=Number(m.timerMinutes);fx("meta.timerMinutes was a string; now the number "+m.timerMinutes+".")}
+ if(typeof m.timerMinutes==="string"&&/^(null|none|)$/i.test(m.timerMinutes.trim())){m.timerMinutes=null;fx("meta.timerMinutes ‘"+m.timerMinutes+"’ → null.")}
+ if(typeof m.timerMode==="string"){const t=m.timerMode.trim();if(t===""||/^(none|null|single|normal)$/i.test(t)){delete m.timerMode;fx("Removed empty meta.timerMode.")}else if(/^per[\s_-]?question$/i.test(t)&&t!=="perQuestion"){m.timerMode="perQuestion";fx("meta.timerMode ‘"+t+"’ → ‘perQuestion’.")}}
+ if(numish(m.titaW)){m.titaW=Number(m.titaW);fx("meta.titaW was a string; now the number "+m.titaW+".")}
+ if(m.sectionTimers&&typeof m.sectionTimers==="object"&&!Array.isArray(m.sectionTimers)){const st={};Object.entries(m.sectionTimers).forEach(([k,v])=>{const nk=examKey?normSection(examKey,k):k;if(nk!==k)fx("meta.sectionTimers ‘"+k+"’ → ‘"+nk+"’.");st[nk]=numish(v)?Number(v):v;if(numish(v))fx("meta.sectionTimers."+nk+" was a string; now a number.")});m.sectionTimers=st}
+ if(m.adaptive&&typeof m.adaptive==="object"&&numish(m.adaptive.serve)){m.adaptive.serve=Number(m.adaptive.serve);fx("meta.adaptive.serve was a string; now a number.")}
+ // 3. questions
+ const letterIdx=(a)=>{const s=String(a==null?"":a).trim().toUpperCase().replace(/^\(|\)$|^OPTION\s+|\.$/g,"").trim();return (s.length===1&&"ABCD".indexOf(s)!==-1)?"ABCD".indexOf(s):-1};
+ const prefixRe=/^\(?([A-Da-d])[\.\)\]:]\s+/;
+ env.questions.forEach((q,i)=>{
+  if(!q||typeof q!=="object")return;
+  const tag=()=>q.id?String(q.id):("Q at index "+i);
+  if(q.id!=null&&typeof q.id!=="string"){q.id=String(q.id);fx(tag()+": id was not a string; converted.")}
+  if(typeof q.id==="string"&&q.id!==q.id.trim()){q.id=q.id.trim();fx(tag()+": trimmed id.")}
+  if(!q.id){q.id="AUTO_"+String(i+1).padStart(3,"0");fx(tag()+": had no id; assigned "+q.id+" — give it a real id in the project.")}
+  // section
+  if(examKey&&q.section!=null){const n=normSection(examKey,q.section);if(n!==q.section){fx(tag()+": section ‘"+q.section+"’ → ‘"+n+"’.");q.section=n}}
+  // options shape
+  if(q.options&&typeof q.options==="object"&&!Array.isArray(q.options)){const ks=["A","B","C","D","a","b","c","d","1","2","3","4"];const arr=[];for(const k of ks){if(k in q.options)arr.push(q.options[k])}if(arr.length===4){q.options=arr;fx(tag()+": options were an object keyed by letter; now an array.")}}
+  if(Array.isArray(q.options)){
+   if(q.options.some(o=>o&&typeof o==="object")){q.options=q.options.map(o=>(o&&typeof o==="object")?String(o.text??o.label??o.value??""):o);fx(tag()+": options were objects; kept their text.")}
+   if(q.options.some(o=>typeof o!=="string")){q.options=q.options.map(o=>String(o==null?"":o));fx(tag()+": options were not all strings; converted.")}
+   if(q.options.some(o=>o!==o.trim())){q.options=q.options.map(o=>o.trim());fx(tag()+": trimmed option text.")}
+   if(q.options.length===4&&q.options.every(o=>prefixRe.test(o))){q.options=q.options.map(o=>o.replace(prefixRe,""));if(typeof q.answer==="string"&&prefixRe.test(q.answer.trim()))q.answer=q.answer.trim().replace(prefixRe,"");fx(tag()+": removed the A. / (b) letter prefixes from the options.")}
+  }
+  if(q.options==null&&q.kind!=="mcq")q.options=[];
+  // kind
+  if(typeof q.kind==="string"){const k=q.kind.trim().toLowerCase();let nk=k;if(/^(sa|tita|numeric|number|short[\s_-]?answer|fitb|type[\s_-]?in|type-in-the-answer)$/.test(k))nk="tita";else if(/^(mcq|multiple[\s_-]?choice|single)$/.test(k))nk="mcq";if(nk!==q.kind){fx(tag()+": kind ‘"+q.kind+"’ → ‘"+nk+"’.");q.kind=nk}}
+  if(!q.kind){q.kind=(Array.isArray(q.options)&&q.options.length)?"mcq":"tita";fx(tag()+": kind was missing; set to ‘"+q.kind+"’ from the options.")}
+  if(q.kind==="tita"&&Array.isArray(q.options)&&q.options.length&&q.options.every(o=>!String(o).trim())){q.options=[];fx(tag()+": TITA carried four empty options; cleared them.")}
+  // answer / answerIndex
+  if(typeof q.answer==="number"&&q.kind==="tita"){q.answer=String(q.answer);fx(tag()+": TITA answer was a number; now a string.")}
+  if(typeof q.answer==="string"&&q.answer!==q.answer.trim()){q.answer=q.answer.trim();fx(tag()+": trimmed answer.")}
+  if(q.kind==="mcq"&&Array.isArray(q.options)&&q.options.length===4){
+   const opts=q.options.map(o=>String(o).trim());
+   if(numish(q.answerIndex)){q.answerIndex=Number(q.answerIndex);fx(tag()+": answerIndex was a string; now a number.")}
+   const ansTxt=String(q.answer??"").trim();
+   const ansPos=opts.indexOf(ansTxt);
+   const li=ansPos===-1?letterIdx(q.answer):-1;
+   if(ansPos===-1&&li!==-1){q.answer=opts[li];if(!Number.isInteger(q.answerIndex))q.answerIndex=li;fx(tag()+": answer was the letter ‘"+ansTxt+"’; set to that option’s text.")}
+   else if(ansPos!==-1&&!Number.isInteger(q.answerIndex)){q.answerIndex=ansPos;fx(tag()+": answerIndex was missing; set from the answer text ("+"ABCD"[ansPos]+").")}
+   else if(ansPos!==-1&&Number.isInteger(q.answerIndex)&&q.answerIndex!==ansPos&&q.answerIndex>=1&&q.answerIndex<=4&&opts[q.answerIndex-1]===ansTxt){q.answerIndex=ansPos;fx(tag()+": answerIndex was 1-based; shifted to 0-based ("+"ABCD"[ansPos]+").")}
+   else if(ansTxt===""&&Number.isInteger(q.answerIndex)&&q.answerIndex>=0&&q.answerIndex<=3){q.answer=opts[q.answerIndex];fx(tag()+": answer text was empty; filled from options["+q.answerIndex+"].")}
+  }
+  // verified / status
+  if(q.verified===true||(typeof q.verified==="string"&&q.verified!=="ok"&&/^(ok|okay|yes|verified|true|pass|passed)$/i.test(q.verified.trim()))){fx(tag()+": verified "+JSON.stringify(q.verified)+" → \"ok\".");q.verified="ok"}
+  if(typeof q.status==="string"){const s=q.status.trim().toLowerCase();const ns=/^approv/.test(s)?"approved":s;if(ns!==q.status){fx(tag()+": status ‘"+q.status+"’ → ‘"+ns+"’.");q.status=ns}}
+  // difficulty
+  if(typeof q.difficulty==="string"){const d=q.difficulty.trim().toLowerCase();const map={e:"Easy",easy:"Easy",m:"Medium",med:"Medium",medium:"Medium",moderate:"Medium",h:"Hard",hard:"Hard",difficult:"Hard"};if(map[d]&&map[d]!==q.difficulty){fx(tag()+": difficulty ‘"+q.difficulty+"’ → ‘"+map[d]+"’.");q.difficulty=map[d]}}
+  // td / flags / optionTags
+  if(numish(q.td)){q.td=Number(q.td);fx(tag()+": td was a string; now a number.")}
+  if(q.flags==null)q.flags=[];else if(!Array.isArray(q.flags)){q.flags=[String(q.flags)];fx(tag()+": flags was not a list; wrapped it.")}
+  if(Array.isArray(q.optionTags)&&q.optionTags.length===4&&Number.isInteger(q.answerIndex)){const t=q.optionTags[q.answerIndex];if(typeof t==="string"&&/^(key|correct|answer|none|null|-)$/i.test(t.trim())){q.optionTags[q.answerIndex]=null;fx(tag()+": optionTags had ‘"+t+"’ on the key; set to null.")}}
+  if(typeof q.stem==="string"&&q.stem!==q.stem.trim()){q.stem=q.stem.trim()}
+  if(typeof q.passage==="string"&&q.passage.trim()===""){q.passage=null}
+  if(q.passage===undefined)q.passage=null;
+ });
+ return {env,fixes};
 }
 
 // ── INTAKE AUDIT (Gate 1 — deterministic, hard-blocking) ──────
@@ -345,6 +509,8 @@ function runAudit(meta,qs){
  // Per-question checks
  const counts={},ids={},stems={};
  const R1=[],R3=[],R4=[],badSec=[],badStatus=[];
+ const noExpl=[],noPassage=[],strayTd=[],dupOpt=[],emptyOpt=[]; // v3.0
+ const keyPos=[0,0,0,0];let longestKey=0,mcqN=0; // v3.0 key balance / longest-option tell
  const adBadDiff=[],adBands={easy:[],medium:[],hard:[]}; // v2.9
  qs.forEach((q,i)=>{
   const tag=q.id?String(q.id):("index "+i);
@@ -357,6 +523,10 @@ function runAudit(meta,qs){
   if(!q.stem||!String(q.stem).trim())errs.push(tag+": empty stem.");
   else{const key=[String(q.stem).trim(),String(q.passage||"").trim(),(Array.isArray(q.options)?q.options.map(o=>String(o).trim()).join("\u241F"):"")].join("\u2400");if(stems[key])warns.push("Exact duplicate question: "+tag+" repeats "+stems[key]+" (identical stem, passage, and options).");else stems[key]=tag}
   if(!q.format||!String(q.format).trim())warns.push(tag+": empty format label \u2014 topicErrors tracking will fragment.");
+  // v3.0 content-shape checks
+  if(!q.explanation||!String(q.explanation).trim())noExpl.push(tag);
+  if(/\b(rc|reading|passage|comprehension)\b/i.test(String(q.format||""))&&!(q.passage&&String(q.passage).trim()))noPassage.push(tag);
+  if(!rapid&&q.td!=null)strayTd.push(tag);
   if(adaptive){
    const dl=String(q.difficulty??"").trim().toLowerCase();
    if(["easy","medium","hard"].indexOf(dl)===-1)adBadDiff.push(tag+" ("+String(q.difficulty)+")");
@@ -378,8 +548,12 @@ function runAudit(meta,qs){
    const opts=q.options;
    if(!Array.isArray(opts)||opts.length!==4)R4.push(tag+" (options: "+(Array.isArray(opts)?opts.length:"none")+")");
    else{
+    const ot=opts.map(o=>String(o??"").trim());
+    if(ot.some(o=>!o))emptyOpt.push(tag);
+    if(new Set(ot.map(o=>o.toLowerCase())).size!==4)dupOpt.push(tag);
     if(!Number.isInteger(q.answerIndex)||q.answerIndex<0||q.answerIndex>3)R3.push(tag+" (answerIndex: "+String(q.answerIndex)+")");
     else if(String(opts[q.answerIndex]).trim()!==String(q.answer??"").trim())R3.push(tag+" (answer text \u2260 options[answerIndex])");
+    else{mcqN++;keyPos[q.answerIndex]++;const L=ot.map(o=>o.length);const mx=Math.max.apply(null,L);if(L[q.answerIndex]===mx&&L.filter(x=>x===mx).length===1)longestKey++}
     if(q.optionTags!=null){
      const ot=q.optionTags;
      if(!Array.isArray(ot)||ot.length!==4)errs.push(tag+": optionTags must be an array of 4.");
@@ -396,6 +570,17 @@ function runAudit(meta,qs){
  if(badSec.length)errs.push("Section not in meta.sections: "+badSec.join(" \u00b7 "));
  if(R4.length)errs.push("MCQ without exactly 4 options: "+R4.join(" \u00b7 "));
  if(R3.length)errs.push("answer/answerIndex mismatch: "+R3.join(" \u00b7 "));
+ // v3.0 content-shape results
+ if(emptyOpt.length)errs.push("Empty option text: "+emptyOpt.join(" \u00b7 "));
+ if(dupOpt.length)errs.push("Two options with the same text: "+dupOpt.join(" \u00b7 "));
+ if(noPassage.length)warns.push("RC-type question with no passage: "+noPassage.join(" \u00b7 "));
+ if(noExpl.length)warns.push("No explanation (review page and PDF will show none): "+noExpl.join(" \u00b7 "));
+ if(strayTd.length)warns.push("td present on "+strayTd.length+" question(s) but this is not a rapid test \u2014 it is ignored. Set meta.timerMode \u2018perQuestion\u2019 if a per-question clock was intended.");
+ if(!adaptive&&mcqN>=8){
+  const cap=Math.ceil(mcqN/4)+2;
+  if(keyPos.some(x=>x===0)||keyPos.some(x=>x>cap))warns.push("Key balance A/B/C/D = "+keyPos.join("/")+" across "+mcqN+" MCQs \u2014 students notice a lopsided key. Aim for roughly even, none above "+cap+".");
+  if(longestKey/mcqN>=0.4)warns.push("Longest-option tell: the key is the single longest option in "+longestKey+" of "+mcqN+" MCQs ("+Math.round(100*longestKey/mcqN)+"%). Students have reported this pattern; aim under 30%.");
+ }
 
  // Count check — the batch-drop catcher
  declared.forEach(sec=>{
@@ -428,7 +613,12 @@ function runAudit(meta,qs){
  if(rapid&&!errs.length){const bud=qs.reduce((a,q)=>a+(q.td||0),0);
   if(adaptive&&meta.adaptive&&Number.isInteger(meta.adaptive.serve)){const est=Math.round(bud/qs.length*meta.adaptive.serve);warns.push("Adaptive rapid: serves "+meta.adaptive.serve+" of "+qs.length+" \u00b7 starts "+String(meta.adaptive.start||"medium").toLowerCase()+" \u00b7 ~"+Math.floor(est/60)+"m"+String(est%60).padStart(2,"0")+"s at the pool's average td \u00b7 max "+(meta.adaptive.serve*cfg.marking.c)+".")}
   else warns.push("Rapid budget: "+Math.floor(bud/60)+"m"+String(bud%60).padStart(2,"0")+"s across "+qs.length+" Q \u2014 per-question clocks, no master timer.")}
- return {errs,warns,counts,examKey};
+ // v3.0: per-question index of every line that names a question id, for the desk cards
+ const byQ={};
+ const idsSorted=Array.from(new Set(qs.map(q=>q.id?String(q.id):null).filter(Boolean))).sort((a,b)=>b.length-a.length);
+ const attach=(list,sev)=>list.forEach(full=>{const msg=(full.length>140&&full.indexOf(" · ")!==-1)?full.split(/:\s/)[0]:full;let hit=false;idsSorted.forEach(id=>{if(full.indexOf(id)!==-1){(byQ[id]=byQ[id]||[]).push({sev,msg});hit=true}});if(!hit){const mi=full.match(/index (\d+)/);if(mi&&qs[+mi[1]]){const id=String(qs[+mi[1]].id||("index "+mi[1]));(byQ[id]=byQ[id]||[]).push({sev,msg})}}});
+ attach(errs,"e");attach(warns,"w");
+ return {errs,warns,counts,examKey,byQ,keyPos,mcqN,longestKey};
 }
 
 // ── Delivery derivation (timer / marks / nav from config) ─────
@@ -482,11 +672,23 @@ function deriveDelivery(){
 // ── Load envelope ─────────────────────────────────────────────
 function loadEnvelope(append){
  const box=document.getElementById("envbox");if(!box)return;
+ const ok=ingestText(box.value,append,"paste");
+ if(ok)box.value="";
+}
+// v3.0: one intake path for paste / file / drop / URL. Returns true when the desk changed.
+function ingestText(txt,append,src,force){
  S.err="";S.notice="";
- const env=parseLoose(box.value);
- if(!env||typeof env!=="object"||Array.isArray(env)){S.err="Could not parse \u2014 paste the full envelope object: {\"meta\":{...},\"questions\":[...]}.";render();return}
- if(!env.meta||!Array.isArray(env.questions)){S.err=Array.isArray(env.questions)===false&&!env.meta?"Envelope must contain both \u2018meta\u2019 and \u2018questions\u2019. A bare question array is no longer accepted \u2014 the project delivers the wrapped format (\u00a74 of its instructions).":"Envelope missing "+(!env.meta?"\u2018meta\u2019":"\u2018questions\u2019 array")+".";render();return}
- if(!env.questions.length){S.err="\u2018questions\u2019 is empty.";render();return}
+ const raw=parseLoose(txt);
+ if(!raw||typeof raw!=="object"){S.err="Could not parse "+(src||"the text")+" \u2014 it must be the full envelope object: {\"meta\":{...},\"questions\":[...]}.";render();return false}
+ if(Array.isArray(raw)){S.err="This is a bare question array. The envelope must contain both \u2018meta\u2019 and \u2018questions\u2019 \u2014 the project delivers the wrapped format (\u00a74 of its instructions).";render();return false}
+ const norm=normalizeEnvelope(raw);const env=norm.env;const fixes=norm.fixes.slice();
+ if(!env.meta||!Array.isArray(env.questions)){S.err="Envelope missing "+(!env.meta?"\u2018meta\u2019":"\u2018questions\u2019 array")+(fixes.length?" (auto-repair tried: "+fixes.join(" ")+")":"")+".";render();return false}
+ if(!env.questions.length){S.err="\u2018questions\u2019 is empty.";render();return false}
+ const stray=Object.keys(env).filter(k=>k!=="meta"&&k!=="questions");
+ if(stray.length)fixes.push("Ignored unexpected top-level key(s): "+stray.join(", ")+".");
+ return ingestEnvelope(env,append,fixes,force);
+}
+function ingestEnvelope(env,append,fixes,force){
  if(append&&S.qs.length&&S.meta){
   const curKey=resolveExam(S.meta.exam),newKey=resolveExam(env.meta.exam);
   if(!newKey||curKey!==newKey){S.err="Append blocked \u2014 this envelope is \u2018"+String(env.meta.exam)+"\u2019 but the desk holds "+curKey+". Clear the desk to switch exams.";render();return}
@@ -500,24 +702,59 @@ function loadEnvelope(append){
   }
   const qsNew=S.qs.concat(env.questions.map(q=>Object.assign({},q)));
   const report=runAudit(merged,qsNew);
-  S.meta=merged;S.qs=qsNew;S.report=report;S.editing=null;S.pasteOpen=false;box.value="";
-  if(report.errs.length)S.err="Merged \u00b7 "+qsNew.length+" question(s) on the desk \u00b7 "+report.errs.length+" audit issue(s) outstanding \u2014 normal until every batch is pasted; export stays locked until clean.";
-  else S.notice="Merged clean \u00b7 "+qsNew.length+" question(s) on the desk.";
-  render();return;
+  S.meta=merged;S.qs=qsNew;S.report=report;S.editing=null;S.pasteOpen=false;S.fixes=S.fixes.concat(fixes||[]);S.lastBuild=null;S.snippets=null;
+  const fxNote=(fixes&&fixes.length)?" \u00b7 "+fixes.length+" auto-repair(s)":"";
+  if(report.errs.length)S.err="Merged \u00b7 "+qsNew.length+" question(s) on the desk"+fxNote+" \u00b7 "+report.errs.length+" audit issue(s) outstanding \u2014 normal until every batch is pasted; export stays locked until clean.";
+  else S.notice="Merged clean \u00b7 "+qsNew.length+" question(s) on the desk"+fxNote+".";
+  render();return true;
  }
  const proceed=()=>{
   const report=runAudit(env.meta,env.questions);
-  S.meta=env.meta;S.qs=env.questions.map(q=>Object.assign({},q));S.report=report;S.editing=null;S.pasteOpen=false;
-  if(report.errs.length)S.err="Intake audit: "+report.errs.length+" blocking issue(s) \u2014 fix in the project and re-paste, or edit on the desk. Export stays locked until clean.";
-  else S.notice="Intake audit clean \u00b7 "+S.qs.length+" question(s) on the desk.";
+  S.meta=env.meta;S.qs=env.questions.map(q=>Object.assign({},q));S.report=report;S.editing=null;S.pasteOpen=false;S.fixes=(fixes||[]).slice();S.lastBuild=null;S.snippets=null;
+  const fxNote=(fixes&&fixes.length)?" \u00b7 "+fixes.length+" auto-repair(s), listed below":"";
+  if(report.errs.length)S.err="Intake audit: "+report.errs.length+" blocking issue(s)"+fxNote+" \u2014 fix in the project and re-paste, or edit on the desk. Export stays locked until clean.";
+  else S.notice="Intake audit clean \u00b7 "+S.qs.length+" question(s) on the desk"+fxNote+".";
   render();
  };
- if(S.qs.length){uiAsk("Replace the current desk ("+S.qs.length+" question(s)) with this envelope?",proceed);return}
- proceed();
+ if(S.qs.length&&!force){uiAsk("Replace the current desk ("+S.qs.length+" question(s)) with this envelope?",proceed);return true}
+ proceed();return true;
+}
+// v3.0: files (one or many), drag-and-drop, URL
+function readFilesSeq(files){
+ const list=Array.prototype.slice.call(files||[]).filter(f=>f&&f.size>0).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+ if(!list.length)return;
+ const texts=[];let i=0;
+ const next=()=>{
+  if(i>=list.length){ingestFileTexts(list,texts);return}
+  const f=list[i++],r=new FileReader();
+  r.onload=()=>{texts.push(String(r.result||""));next()};
+  r.onerror=()=>{texts.push("");next()};
+  r.readAsText(f);
+ };
+ next();
+}
+function ingestFileTexts(list,texts){
+ // first file replaces the desk, the rest append in name order; one confirm for the lot
+ const go=()=>{
+  if(!ingestText(texts[0],false,list[0].name,true))return;
+  for(let k=1;k<texts.length;k++){if(!ingestText(texts[k],true,list[k].name,true)){S.err=(S.err||"")+" (stopped at "+list[k].name+")";render();return}}
+  if(texts.length>1){const hadErr=S.err;S.notice="Loaded "+texts.length+" files in name order: "+list.map(f=>f.name).join(" \u2192 ")+" \u00b7 "+S.qs.length+" question(s) on the desk."+(hadErr?" "+hadErr:"");if(!(S.report&&S.report.errs.length))S.err="";render()}
+ };
+ if(S.qs.length)uiAsk("Replace the current desk ("+S.qs.length+" question(s)) with "+list.length+" file(s)?",go);else go();
+}
+function onFilePick(inp){readFilesSeq(inp.files);inp.value=""}
+function onDrop(e){e.preventDefault();e.stopPropagation();const z=document.getElementById("envbox");if(z)z.classList.remove("dropping");if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){readFilesSeq(e.dataTransfer.files);return}const t=e.dataTransfer?e.dataTransfer.getData("text"):"";if(t&&z){z.value=t}}
+function onDragOver(e){e.preventDefault();const z=document.getElementById("envbox");if(z)z.classList.add("dropping")}
+function onDragLeave(e){const z=document.getElementById("envbox");if(z)z.classList.remove("dropping")}
+function loadFromURL(){
+ const inp=document.getElementById("urlbox");if(!inp)return;const url=inp.value.trim();if(!url)return;
+ S.notice="Fetching "+url+" \u2026";S.err="";render();
+ fetch(url,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(t=>{const ok=ingestText(t,!!(S.qs.length&&document.getElementById("urlappend")&&document.getElementById("urlappend").checked),url);if(ok){const u=document.getElementById("urlbox");if(u)u.value=""}})
+ .catch(e=>{S.err="Could not load "+url+" \u2014 "+e.message+". The site must allow cross-origin reads (raw.githubusercontent.com does; a Google Drive share link does not \u2014 download it and use Open file).";render()});
 }
 
 // ── Desk actions (Gate 2 lives in the projects; desk = last-look) ──
-function delQ(id){S.qs=S.qs.filter(x=>x.id!==id);S.report=S.meta?runAudit(S.meta,S.qs):null;render()}
+function delQ(id){S.qs=S.qs.filter(x=>x.id!==id);S.report=S.meta?runAudit(S.meta,S.qs):null;S.lastBuild=null;S.snippets=null;render()}
 function startEdit(id){S.editing=id;render()}
 function saveEdit(id){
  const q=S.qs.find(x=>x.id===id);if(!q)return;
@@ -532,7 +769,7 @@ function saveEdit(id){
    q.optionTags=opts.map((o,j)=>{if(j===q.answerIndex)return null;const k=oldOpts.indexOf(o.trim());const t=k>=0?oldTags[k]:oldTags[j];return t||null});
   }
  }
- S.editing=null;S.report=runAudit(S.meta,S.qs);render();
+ S.editing=null;S.report=runAudit(S.meta,S.qs);S.lastBuild=null;S.snippets=null;render();
 }
 // ── In-app confirm (browser confirm() is blocked in sandboxed frames) ──
 function uiAsk(msg,onYes){
@@ -554,7 +791,7 @@ function uiAsk(msg,onYes){
 function clearDesk(){
  if(!S.qs.length)return;
  uiAsk("Clear the desk? All "+S.qs.length+" question(s) will be removed.",()=>{
-  S.meta=null;S.qs=[];S.report=null;S.editing=null;S.notice="";S.err="";S.pasteOpen=true;clearSaved();render();
+  S.meta=null;S.qs=[];S.report=null;S.editing=null;S.notice="";S.err="";S.pasteOpen=true;S.fixes=[];S.onlyProblems=false;S.deliv=Object.assign({},DELIV_DEFAULT);S.lastBuild=null;S.snippets=null;clearSaved();render();
  });
 }
 
@@ -586,8 +823,23 @@ function exportJSON(){
  const content=JSON.stringify({meta:S.meta,derived:{exam:d.cfg.name,minutes:d.minutes,marking:d.mk,maxMarks:d.max,navNote:d.navNote},exported:new Date().toISOString(),questions:S.qs},null,2);
  download(name,content,"application/json");openExportModal(name,content,"application/json");
 }
-function exportHTML(){
- const d=exportGate();if(!d)return;
+// \u2500\u2500 v3.0 build helpers: fingerprint, IST window maths \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+function fnv1a(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ("00000000"+h.toString(16)).slice(-8)}
+function istToMs(local){const m=String(local||"").match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);if(!m)return null;return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])-19800000}
+function istLabel(ms){if(ms==null)return "";return new Date(ms).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true})+" IST"}
+function dateUTCExpr(ms){const d=new Date(ms);return "Date.UTC("+d.getUTCFullYear()+","+d.getUTCMonth()+","+d.getUTCDate()+","+d.getUTCHours()+","+d.getUTCMinutes()+",0)"}
+function delivWindow(){
+ const dv=S.deliv||{};if(!dv.windowOn)return null;
+ const o=istToMs(dv.opensAt),c=istToMs(dv.closesAt);
+ if(o==null||c==null)return {error:"Availability window is on but opens/closes is not a full date and time."};
+ if(c<=o)return {error:"Availability window closes before it opens."};
+ return {opensAt:o,closesAt:c,openLabel:istLabel(o),closeLabel:istLabel(c)};
+}
+// Builds the export (or a preview) without downloading. Returns null if the gate blocks.
+function buildExport(preview){
+ const d=exportGate();if(!d)return null;
+ const win=delivWindow();
+ if(win&&win.error&&!preview){S.err="Export blocked \u2014 "+win.error;render();return null}
  let qsOut=S.qs,secPlan=null;
  if(d.sectional){
   qsOut=[];secPlan=[];
@@ -599,11 +851,147 @@ function exportHTML(){
  }
  const meta={title:d.title,exam:d.cfg.name,qcount:qsOut.length,minutes:d.minutes,c:d.mk.c,w:d.mk.w,titaW:d.mk.titaW,titaWSec:d.mk.titaWSec||null,max:d.max,navNote:/override/.test(d.navNote)?"free navigation":d.navNote, /* v2.8.1: the desk note is internal; students see plain wording */sectional:secPlan,rapid:!!d.rapid};
  if(d.adaptive)meta.adaptive=d.adaptive; // v2.9
+ meta.lock=!!(S.deliv&&S.deliv.lock);
+ meta.window=(win&&!win.error)?{opensAt:win.opensAt,closesAt:win.closesAt,openLabel:win.openLabel,closeLabel:win.closeLabel}:null;
+ meta.preview=!!preview;
  const name=d.examKey.toLowerCase()+"_"+slug(d.title)+".html";
+ const hash=fnv1a(JSON.stringify(qsOut)+"|"+JSON.stringify({title:meta.title,exam:meta.exam,minutes:meta.minutes,c:meta.c,w:meta.w,titaW:meta.titaW,titaWSec:meta.titaWSec,max:meta.max,sectional:meta.sectional,rapid:meta.rapid,adaptive:meta.adaptive||null}));
+ meta.build={studio:STUDIO_VERSION,at:new Date().toISOString(),hash:hash,n:qsOut.length};
  const content=buildTestHTML(meta,qsOut,name);
- download(name,content,"text/html");openExportModal(name,content,"text/html");
- S.notice="Exported \u00b7 "+S.qs.length+" Q \u00b7 "+d.minutes+" min ("+d.timerSrc+") \u00b7 max "+d.max+" \u00b7 "+d.navNote;
+ return {d,meta,qsOut,name,content,hash};
 }
+// v3.0 BUILD CHECK: read the test back out of its own HTML and compare with the desk
+function verifyBuild(b){
+ const lines=[];let ok=true;const fail=(m)=>{ok=false;lines.push("\u2717 "+m)};const pass=(m)=>lines.push("\u2713 "+m);
+ const c=b.content;
+ try{
+  if((c.match(/<!DOCTYPE html>/g)||[]).length!==1)fail("Expected exactly one <!DOCTYPE html>.");
+  if((c.match(/<\/body>/g)||[]).length!==1)fail("Expected exactly one </body> (nested documents break batch edits).");
+  if(!/<\/html>\s*$/.test(c))fail("File does not end with </html>.");
+  const qi=c.indexOf("var QUESTIONS=");const qe=c.indexOf(";\nvar SCRIPT_URL=",qi);
+  if(qi===-1||qe===-1)fail("Could not find the QUESTIONS array in the export.");
+  else{
+   const parsed=JSON.parse(c.slice(qi+14,qe));
+   if(JSON.stringify(parsed)!==JSON.stringify(b.qsOut))fail("QUESTIONS in the file differ from the desk (round-trip mismatch).");
+   else pass(parsed.length+" question(s) round-trip exactly \u2014 every field preserved (optionTags, titaTraps, fig, table, tags, archetype, verNote).");
+   const ids=new Set(parsed.map(q=>String(q.id)));if(ids.size!==parsed.length)fail("Duplicate ids inside the export.");
+   if(b.meta.sectional){b.meta.sectional.forEach(sp=>{for(let i=sp.start;i<=sp.end;i++){if(parsed[i].section!==sp.sec)fail("Section plan "+sp.sec+" covers Q"+(i+1)+" which is "+parsed[i].section+".")}});if(ok)pass("Sectional order "+b.meta.sectional.map(s=>s.sec+" "+(s.end-s.start+1)+"Q/"+s.minutes+"m").join(" \u2192 ")+".")}
+  }
+  const ci=c.indexOf("var CFG=");const ce=c.indexOf(";\nvar QUESTIONS=",ci);
+  if(ci===-1||ce===-1)fail("Could not find CFG in the export.");
+  else{
+   const cfg=JSON.parse(c.slice(ci+8,ce));
+   const want={testName:b.meta.title,maxMarks:b.meta.max,minutes:b.meta.minutes,c:b.meta.c,w:b.meta.w};
+   Object.keys(want).forEach(k=>{if(JSON.stringify(cfg[k])!==JSON.stringify(want[k]))fail("CFG."+k+" is "+JSON.stringify(cfg[k])+", desk says "+JSON.stringify(want[k])+".")});
+   if(!cfg.build||cfg.build.hash!==b.hash)fail("Build fingerprint missing from CFG.");
+   if(cfg.fileName!==b.name)fail("CFG.fileName \u2260 export name.");
+   if(ok)pass("CFG matches the desk \u00b7 "+cfg.minutes+" min \u00b7 +"+cfg.c+"/"+cfg.w+(cfg.hasTita?" \u00b7 TITA "+(cfg.titaWSec?JSON.stringify(cfg.titaWSec):cfg.titaW):"")+" \u00b7 max "+cfg.maxMarks+(cfg.lock?" \u00b7 LOCKED":"")+(cfg.window?" \u00b7 window set":"")+".");
+  }
+  const si=c.indexOf("var CFG=");const se=c.indexOf("<\/script>",si);
+  if(si!==-1&&se!==-1){try{new Function(c.slice(si,se));pass("Embedded test script compiles.")}catch(e){fail("Embedded test script has a syntax error: "+e.message)}}
+  if(c.indexOf("<!-- CEREBRUS BUILD")===-1)fail("Build stamp missing from the file head.");
+ }catch(e){fail("Build check crashed: "+e.message)}
+ return {ok,lines};
+}
+function logBuild(b){
+ try{
+  const log=JSON.parse(localStorage.getItem("tbs_builds")||"[]");
+  log.unshift({name:b.name,hash:b.hash,at:b.meta.build.at,n:b.qsOut.length,exam:b.meta.exam,title:b.meta.title,ids:b.qsOut.map(q=>String(q.id)),lock:!!b.meta.lock,window:b.meta.window?[b.meta.window.openLabel,b.meta.window.closeLabel]:null});
+  localStorage.setItem("tbs_builds",JSON.stringify(log.slice(0,40)));
+ }catch(e){}
+}
+function recentBuilds(){try{return JSON.parse(localStorage.getItem("tbs_builds")||"[]")}catch(e){return []}}
+function clearBuildLog(){uiAsk("Clear the recent-builds log?",()=>{try{localStorage.removeItem("tbs_builds")}catch(e){}render()})}
+function exportHTML(){
+ const b=buildExport(false);if(!b)return;
+ const chk=verifyBuild(b);
+ S.lastBuild={name:b.name,hash:b.hash,ok:chk.ok,lines:chk.lines,at:b.meta.build.at};
+ if(!chk.ok){S.err="Export blocked \u2014 the build check failed. Nothing was downloaded. See BUILD CHECK.";S.snippets=null;render();return}
+ logBuild(b);
+ S.snippets=makeSnippets(b);
+ download(b.name,b.content,"text/html");openExportModal(b.name,b.content,"text/html");
+ S.notice="Exported \u00b7 "+S.qs.length+" Q \u00b7 "+b.d.minutes+" min ("+b.d.timerSrc+") \u00b7 max "+b.d.max+" \u00b7 "+b.d.navNote+" \u00b7 build "+b.hash;
+}
+// v3.0: index.html snippets so nothing is typed by hand
+function makeSnippets(b){
+ const dv=S.deliv||{},m=b.meta;
+ const sub=(dv.sub&&dv.sub.trim())||(m.exam+" pattern \u00b7 "+m.qcount+" Qs \u00b7 "+(m.rapid?"per-question clock":m.minutes+" min")+" \u00b7 +"+m.c+"/"+(m.w<0?"\u2212"+(-m.w):m.w));
+ const leaf="{t:"+JSON.stringify(m.title)+", url:"+JSON.stringify(b.name)+", sheetName:"+JSON.stringify(m.title)+(dv.isNew?", isNew:true":"")+(m.window?", windowed:true":"")+"},";
+ let ev=null;
+ if(dv.card){
+  const now=Date.now();
+  const o=m.window?m.window.opensAt:now,c=m.window?m.window.closesAt:now+7*86400000;
+  ev="  { t:"+JSON.stringify(m.title)+",\n    sub:"+JSON.stringify(sub)+",\n    url:"+JSON.stringify(b.name)+",\n"+
+     (dv.hero?"    hero:true,"+(!m.window?" noWindow:true,":"")+(dv.flash?" flash:true,":"")+"\n":"")+
+     (dv.eyebrow&&dv.eyebrow.trim()?"    eyebrow:"+JSON.stringify(dv.eyebrow.trim())+",\n":"")+
+     "    opensAt: "+dateUTCExpr(o)+",   /* "+istLabel(o)+" */\n"+
+     "    closesAt: "+dateUTCExpr(c)+"   /* "+istLabel(c)+(m.window?"":" \u2014 card leaves the main screen; test stays in its sphere")+" */\n  },";
+ }
+ return {leaf,ev,file:b.name,hash:b.hash,lock:m.lock,window:m.window};
+}
+// ── v3.0 SELF-TEST: fixtures through intake → audit → build → check (desk untouched) ──
+function selfTestFixtures(){
+ const rc="Short passage for the self-test. The river rose each year with no regard for convenience.";
+ const messy={meta:{exam:"ipmat indore",testType:"Sectional",sections:"VARC",testName:" Self-test VA Sectional ",timerMinutes:"30",
+  questions:[
+   {id:"ST_VA_001",section:"VARC",format:"RC",kind:"MCQ",passage:rc,stem:"The river is described as",options:{A:"A. generous",B:"B. indifferent to people's needs",C:"C. dry",D:"D. tidal"},answer:"B",difficulty:"medium",explanation:"Para 1.",status:"Approved",verified:true,optionTags:["rc-reversal","KEY","rc-word-match","rc-scope-shift"]},
+   {id:"ST_VA_002",section:"VA",format:"Sentence Completion",kind:"mcq",stem:"The ___ of the plan was obvious.",options:["merit","demerit","meriting","merited"],answer:"merit",answerIndex:1,difficulty:"Easy",explanation:"Noun needed.",status:"approved",verified:"OK",optionTags:[null,"sc-antonym","sc-form","sc-form"]},
+   {id:"ST_VA_003",section:"VA",format:"Parajumble",kind:"sa",stem:"Arrange: 1. A 2. B 3. C 4. D",options:[],answer:1234,difficulty:"Hard",explanation:"Order.",status:"approved",verified:"ok",titaTraps:{"2134":"pj-time-order"}}
+  ]}};
+ const rapid={meta:{exam:"IPMAT_INDORE",testType:"sectional",sections:["VA"],testName:"Self-test Rapid",timerMode:"perQuestion",timerMinutes:null},questions:[1,2,3].map(i=>({id:"ST_RF_00"+i,section:"VA",format:"Vocabulary",kind:"mcq",stem:"Pick the synonym of word "+i+".",options:["alpha"+i,"beta"+i,"gamma"+i,"delta"+i],answer:["alpha","beta","gamma"][i-1]+i,answerIndex:i-1,td:30,difficulty:["Easy","Medium","Hard"][i-1],explanation:"x",status:"approved",verified:"ok"}))};
+ const broken={meta:{exam:"IPMAT_INDORE",testType:"sectional",sections:["VA"],testName:"Self-test Broken",timerMinutes:30},questions:[
+  {id:"ST_B_001",section:"VA",format:"Vocabulary",kind:"mcq",stem:"Dup options",options:["same","same","other","more"],answer:"other",answerIndex:2,difficulty:"Easy",explanation:"",status:"approved",verified:"ok"},
+  {id:"ST_B_002",section:"VA",format:"Vocabulary",kind:"mcq",stem:"Key mismatch",options:["a","b","c","d"],answer:"zzz",answerIndex:0,difficulty:"Easy",explanation:"x",status:"approved",verified:"ok"},
+  {id:"ST_B_002",section:"VA",format:"RC",kind:"mcq",stem:"No passage, dup id",options:["a","b","c","d"],answer:"a",answerIndex:0,difficulty:"Easy",explanation:"x",status:"approved",verified:"ok"}]};
+ const shortFull={meta:{exam:"IPMAT_INDORE",testType:"full",sections:["QA-SA","QA-MCQ","VA"],testName:"Self-test Full Short",timerMinutes:null},questions:[{id:"ST_F_001",section:"QA-SA",format:"Arithmetic",kind:"tita",stem:"2+2?",options:[],answer:"4",difficulty:"Easy",explanation:"x",status:"approved",verified:"ok"}]};
+ return {messy,rapid,broken,shortFull};
+}
+function runSelfTest(){
+ const keep={meta:S.meta,qs:S.qs,report:S.report,err:S.err,notice:S.notice,deliv:S.deliv,fixes:S.fixes,lastBuild:S.lastBuild,snippets:S.snippets,modal:S.modal,pasteOpen:S.pasteOpen};
+ const out=[];const ok=(m)=>out.push("✓ "+m),bad=(m)=>out.push("✗ "+m);
+ const F=selfTestFixtures();
+ const tryBuild=(label,env,deliv,expect)=>{
+  try{
+   const norm=normalizeEnvelope(JSON.parse(JSON.stringify(env)));
+   const e=norm.env;
+   if(!e.meta||!Array.isArray(e.questions)){bad(label+": envelope shape not recoverable");return}
+   const rep=runAudit(e.meta,e.questions);
+   if(expect==="errors"){if(rep.errs.length>=2)ok(label+": validator caught "+rep.errs.length+" error(s) as expected — "+rep.errs.slice(0,3).map(x=>x.split(":")[0]).join("; "));else bad(label+": expected ≥2 errors, got "+rep.errs.length);return}
+   if(rep.errs.length){bad(label+": audit errors — "+rep.errs.join(" | "));return}
+   ok(label+": "+norm.fixes.length+" auto-repair(s), audit clean"+(rep.warns.length?" ("+rep.warns.length+" warning(s))":""));
+   S.meta=e.meta;S.qs=e.questions;S.report=rep;S.deliv=Object.assign({},DELIV_DEFAULT,deliv||{});S.err="";
+   const b=buildExport(false);
+   if(!b){bad(label+": build gate blocked — "+S.err);return}
+   const chk=verifyBuild(b);
+   if(chk.ok)ok(label+": build check passed · "+b.name+" · "+b.hash+" · "+(b.content.length/1024).toFixed(0)+" KB");else chk.lines.filter(l=>l.charAt(0)==="✗").forEach(l=>bad(label+": "+l.slice(2)));
+   if(expect&&typeof expect==="function")expect(b,norm,rep);
+  }catch(x){bad(label+": crashed — "+x.message)}
+ };
+ tryBuild("Messy sectional",F.messy,{lock:true,windowOn:true,opensAt:"2026-12-20T20:00",closesAt:"2026-12-23T00:00",card:true,hero:true},(b,norm)=>{
+  const q=b.qsOut;
+  if(norm.fixes.length>=8)ok("Messy: "+norm.fixes.length+" repairs incl. nested questions, VARC→VA, sa→tita, verified true→ok, letter answer, A. prefixes, 1-based index");else bad("Messy: expected ≥8 repairs, got "+norm.fixes.length+" — "+norm.fixes.join(" | "));
+  if(q[0].answerIndex===1&&q[0].answer==="indifferent to people's needs"&&q[0].options[0]==="generous")ok("Messy: letter answer + option prefixes resolved to B");else bad("Messy: Q1 answer resolution wrong: "+JSON.stringify([q[0].answer,q[0].answerIndex,q[0].options]));
+  if(q[1].answerIndex===0)ok("Messy: 1-based answerIndex shifted");else bad("Messy: answerIndex not shifted ("+q[1].answerIndex+")");
+  if(q[2].kind==="tita"&&q[2].answer==="1234")ok("Messy: sa→tita, numeric answer stringified");else bad("Messy: TITA repair failed");
+  if(q[0].optionTags[1]===null)ok("Messy: KEY tag on the key nulled");else bad("Messy: optionTags key not nulled");
+  if(b.content.indexOf('"lock":true')!==-1&&b.content.indexOf('"window":{')!==-1)ok("Messy: lock + window written into CFG");else bad("Messy: lock/window missing from CFG");
+  const sn=makeSnippets(b);if(sn.ev&&/hero:true/.test(sn.ev)&&/windowed:true/.test(sn.leaf))ok("Messy: EVENTS card + windowed leaf generated");else bad("Messy: snippets wrong");
+ });
+ tryBuild("Rapid",F.rapid,null,(b)=>{if(b.meta.rapid&&b.content.indexOf('"rapid":true')!==-1)ok("Rapid: per-question export");else bad("Rapid: CFG.rapid missing")});
+ tryBuild("Broken (dup options, key mismatch, dup id, RC w/o passage)",F.broken,null,"errors");
+ tryBuild("Full mock with 1 question",F.shortFull,null,"errors");
+ // tamper test: the build check must notice a corrupted file
+ try{S.meta=F.rapid.meta;S.qs=F.rapid.questions;S.report=runAudit(S.meta,S.qs);S.deliv=Object.assign({},DELIV_DEFAULT);const b=buildExport(false);if(b){const t=Object.assign({},b,{content:b.content.replace('"answerIndex":0','"answerIndex":3')});const chk=verifyBuild(t);if(!chk.ok)ok("Tamper: a changed answerIndex in the file is caught");else bad("Tamper: corrupted file passed the build check")}}catch(x){bad("Tamper: crashed — "+x.message)}
+ Object.assign(S,keep);
+ const fails=out.filter(l=>l.charAt(0)==="✗").length;
+ out.unshift(fails?"✗ SELF-TEST: "+fails+" failure(s)":"✓ SELF-TEST: all "+out.length+" checks passed · Studio v"+STUDIO_VERSION);
+ S.selfTest=out;render();
+}
+function previewExport(){
+ const b=buildExport(true);if(!b)return;
+ S.modal={preview:true,name:b.name,content:b.content,qsOut:b.qsOut,meta:b.meta,view:"student"};render();
+}
+function previewView(v){if(S.modal&&S.modal.preview){S.modal.view=v;render()}}
 
 // ── v2.9 adaptive runtime (inserted into the export only when meta.adaptive is set) ──
 const AD_CSS=String.raw`
@@ -691,11 +1079,21 @@ function buildTestHTML(meta,qs,fileName){
  const data=JSON.stringify(qs).replace(/</g,"\\u003c");
  const hasTita=qs.some(q=>!(q.options&&q.options.length));
  const titaW=(meta.titaW!==undefined&&meta.titaW!==null)?meta.titaW:meta.w;
- const cfgO={testName:meta.title,examName:meta.exam,maxMarks:meta.max,minutes:meta.minutes,c:meta.c,w:meta.w,titaW:titaW,titaWSec:meta.titaWSec||null,hasTita:hasTita,navNote:meta.navNote||"free navigation",sectional:meta.sectional||null,fileName:fileName,snKey:"riim_session_"+slug(meta.title),bankPrefix:slug(meta.title),rapid:!!meta.rapid};
+ const PV=!!meta.preview; // v3.0 preview: nothing recorded, nothing sent
+ const cfgO={testName:meta.title,examName:meta.exam,maxMarks:meta.max,minutes:meta.minutes,c:meta.c,w:meta.w,titaW:titaW,titaWSec:meta.titaWSec||null,hasTita:hasTita,navNote:meta.navNote||"free navigation",sectional:meta.sectional||null,fileName:fileName,snKey:(PV?"preview_":"riim_session_")+slug(meta.title),bankPrefix:slug(meta.title),rapid:!!meta.rapid};
  const AD=meta.adaptive||null; // v2.9: every AD insert below is "" without it, so non-adaptive exports stay byte-identical
  if(AD)cfgO.adaptive=AD;
+ cfgO.lock=!!meta.lock;                       // v3.0 TEST LOCK (flip in the file: CFG.lock)
+ cfgO.window=meta.window||null;               // v3.0 availability window, UTC ms + IST labels
+ cfgO.build=meta.build||null;                 // v3.0 fingerprint
+ if(PV)cfgO.preview=true;
  const cfg=JSON.stringify(cfgO).replace(/</g,"\\u003c");
+ const B=meta.build||{};const cm=(x)=>String(x==null?"":x).replace(/--/g,"\u2013");
  return `<!DOCTYPE html>
+<!-- CEREBRUS BUILD · Test Builder Studio v${B.studio||STUDIO_VERSION} · built ${B.at||""} · pool ${B.hash||""} · ${qs.length} Q · ${cm(meta.title)}${PV?" · PREVIEW":""}
+     ids: ${cm(qs.map(q=>String(q.id)).join(", "))}
+     lock: ${meta.lock?"LOCKED (students see only the lock message; open with ?admin=1 as Admin to preview)":"open"} · window: ${meta.window?meta.window.openLabel+" → "+meta.window.closeLabel:"none"}
+     To change lock or window later: edit CFG.lock / CFG.window in the script below. -->
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -871,9 +1269,12 @@ details summary{cursor:pointer;color:var(--gold);margin-bottom:4px}
   <optgroup label="Admin"><option>Admin</option></optgroup>
  </select>
  <div id="loginErr"></div>
+ <div id="winBanner" style="display:none;margin-top:14px;padding:10px 12px;border:1px solid rgba(212,169,78,.5);border-radius:8px;background:rgba(212,169,78,.08);font-size:13px;line-height:1.5"></div>
+ <div id="lockMsg" style="display:none;margin-top:14px;padding:12px;border:1px solid rgba(192,85,85,.5);border-radius:8px;background:rgba(192,85,85,.1);font-size:14px;line-height:1.5"></div>
+ <div id="adminNote" style="display:none;margin-top:10px;font-family:'DM Mono';font-size:10.5px;color:var(--gold);letter-spacing:.06em"></div>
  <button id="loginBtn">Start Test</button>
  <div class="testMeta" id="lgMeta"></div>
-</div></div>
+</div></div>${PV?'\n<div id="pvBar" style="position:fixed;top:0;left:0;right:0;z-index:9000;background:#C9924B;color:#0B1220;font-family:DM Mono,monospace;font-size:11px;letter-spacing:.1em;text-align:center;padding:5px 10px">PREVIEW · NOTHING IS RECORDED OR SENT · WHITELIST, LOCK AND WINDOW ARE BYPASSED</div>':''}
 
 <div id="secBanner"><div class="inner"><h2 id="sbTitle"></h2><div class="mono" id="sbSub"></div></div></div>
 <div id="testScreen">
@@ -936,6 +1337,7 @@ var BLOCK_MSG="This PIN isn't on the active student list. Message Sahil Sir if y
 var WL_PROMISE=fetch("whitelist.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
 function normalizePin(pin){return String(pin).replace(/\\D/g,"").replace(/^0+/,"")}
 async function isWhitelisted(pin,batch){
+ if(CFG.preview)return true; /* v3.0 preview */
  var WL;try{WL=await WL_PROMISE}catch(e){WL=null}
  if(!WL)return true; /* FAIL-OPEN */
  try{
@@ -955,6 +1357,7 @@ function snReadJSON(key,fallback){try{var v=localStorage.getItem(key);return v?J
 function snWriteJSON(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
 function snUnqueue(id){var p=snReadJSON("riim_pending",[]);p=p.filter(function(x){return x.id!==id});snWriteJSON("riim_pending",p)}
 function snSendWithQueue(opts){
+ if(CFG.preview)return Promise.resolve(null); /* v3.0 preview: nothing is sent */
  var p=snReadJSON("riim_pending",[]);
  var id=Date.now()+"-"+Math.random().toString(36).slice(2);
  p.push({id:id,opts:{method:opts.method,mode:opts.mode,headers:opts.headers,body:opts.body}});
@@ -962,6 +1365,7 @@ function snSendWithQueue(opts){
  return fetch(SCRIPT_URL,opts).then(function(r){snUnqueue(id);return r});
 }
 function snFlushQueue(){
+ if(CFG.preview)return;
  var p=snReadJSON("riim_pending",[]);
  p.forEach(function(item){fetch(SCRIPT_URL,item.opts).then(function(){snUnqueue(item.id)}).catch(function(){})});
 }
@@ -1259,6 +1663,7 @@ function isCorrect(q,a){
 
 /* ==================== MISTAKE BANK (spaced repetition) ==================== */
 function bankMistakes(){
+ if(CFG.preview)return;
  try{
   var bank=snReadJSON("riim_mistakes",[]);
   var now=Date.now(),DAY=86400000;
@@ -1329,7 +1734,7 @@ function submitTest(){
 
  bankMistakes();
 
- try{
+ if(!CFG.preview)try{
   var res=snReadJSON("riim_results",[]);
   res.push({testName:TEST_NAME,score:score,correct:correctCount,wrong:wrongCount,skipped:skippedCount,maxMarks:MAX_MARKS,timeTaken:timeTakenStr,ts:Date.now()});
   if(res.length>200)res=res.slice(res.length-200);
@@ -1934,11 +2339,49 @@ function downloadPDF(){
 document.getElementById("lgTitle").textContent=TEST_NAME;
 var lgTime=CFG.rapid?("per-question clock \\u00b7 forward only \\u00b7 auto-advance at 0s \\u00b7 ~"+CFG.minutes+" min total"):SEC?(SEC.map(function(p){return p.sec+" "+p.minutes+"m"}).join(" \\u2192 ")+" \\u00b7 sectional lock \\u00b7 no return"):(CFG.minutes+" minutes \\u00b7 "+(CFG.navNote||"free navigation"));
 document.getElementById("lgMeta").innerHTML=NQ+" questions \\u00b7 +"+CFG.c+" / "+CFG.w+(CFG.hasTita?" \\u00b7 TITA wrong "+(CFG.titaWSec?QUESTIONS.filter(function(q){return !isMCQ(q)}).map(function(q){return q.section}).filter(function(v,i,a){return a.indexOf(v)===i}).map(function(sec){return sec+" "+titaWFor({section:sec})}).join(", "):CFG.titaW):"")+" \\u00b7 Max "+MAX_MARKS+"<br>"+lgTime+" \\u00b7 auto-submit at 00:00";
-document.getElementById("loginBtn").addEventListener("click",startTest);${AD?"\nadLoginNote();":""}
-snFlushQueue();
-snTryResume();
+${AD?"adLoginNote();\n":""}${PV?'document.getElementById("stuName").value="Preview";document.getElementById("stuPin").value="STU0000000000";document.getElementById("stuBatch").value="Admin";document.getElementById("lgMeta").innerHTML+="<br><span style=\\"color:#C9924B\\">preview \\u00b7 "+(CFG.lock?"LOCKED for students \\u00b7 ":"open \\u00b7 ")+(CFG.window?"window "+CFG.window.openLabel+" \\u2192 "+CFG.window.closeLabel:"no availability window")+"</span>";\n':''}if(CFG.build)document.getElementById("lgMeta").innerHTML+="<br><span style=\\"opacity:.55\\">build "+CFG.build.hash+"</span>";
+
+/* ==================== TEST LOCK (v3.0, from the Studio DELIVERY panel) ====================
+   CFG.lock=true: students who open this page see only LOCK_MSG and cannot start.
+   Admin preview: open the page with ?admin=1 and pick the Admin batch.
+   To open the test to students, set CFG.lock to false in CFG above. */
+var LOCKED=!!CFG.lock&&!CFG.preview;
+var LOCK_MSG="You are not authorized to view this test.";
+var ADMIN_VIEW=/[?&]admin(=|&|$)/.test(location.search)||!!CFG.preview;
+function applyLock(){
+ if(!LOCKED)return true;
+ if(ADMIN_VIEW){var an=document.getElementById("adminNote");an.textContent="ADMIN PREVIEW \\u00b7 locked for students \\u00b7 select the Admin batch to start";an.style.display="block";return true}
+ var card=document.querySelector(".loginCard");
+ Array.prototype.forEach.call(card.children,function(el){if(el.tagName!=="H1"&&el.id!=="lgTitle"&&el.id!=="lockMsg")el.style.display="none"});
+ var m=document.getElementById("lockMsg");m.textContent=LOCK_MSG;m.style.display="block";
+ return false;
+}
+
+/* ==================== AVAILABILITY WINDOW (v3.0, IST; from the Studio DELIVERY panel) ====================
+   CFG.window = {opensAt, closesAt} in UTC ms, or null for open-anytime.
+   To change the window later, edit CFG.window above (Date.UTC values; IST = UTC + 5:30). */
+var WINDOW=CFG.window||null;
+function windowState(){if(!WINDOW||CFG.preview)return "open";var n=Date.now();if(n<WINDOW.opensAt)return "before";if(n>=WINDOW.closesAt)return "after";return "open"}
+function enforceWindow(){
+ var st=windowState();
+ var b=document.getElementById("winBanner"),btn=document.getElementById("loginBtn");
+ if(st==="open"){if(b)b.style.display="none";if(btn&&!testOver&&!started){btn.disabled=false;btn.style.opacity="1";btn.textContent="Start Test"}return true}
+ var msg=st==="before"
+  ?"This test opens "+WINDOW.openLabel+" and closes "+WINDOW.closeLabel+"."
+  :"This test's window has closed (it ran "+WINDOW.openLabel+" to "+WINDOW.closeLabel+"). Scores are no longer accepted.";
+ if(b){b.style.display="block";b.textContent=msg}
+ if(btn){btn.disabled=true;btn.style.opacity=".45";btn.textContent=st==="before"?"Opens Soon":"Window Closed"}
+ return false;
+}
+document.getElementById("loginBtn").addEventListener("click",function(){if(applyLock()&&enforceWindow())startTest()});
+if(applyLock()){
+ enforceWindow();
+ if(WINDOW)setInterval(enforceWindow,30000);
+ snFlushQueue();
+ if(windowState()==="open")snTryResume();
+}
 <\/script>
-<script>/* RIIM usage ping v1 */try{fetch("https://script.google.com/macros/s/AKfycbx5Ojm_zp4LfsMeelx5e06KNjVH1wfsXdV0keS4407m4FO1HU4EpVb7GKj-ibAsxnspeA/exec?action=ping&type=open&page="+encodeURIComponent(document.title||location.pathname),{mode:"no-cors"});}catch(_){}<\/script>
+${PV?"":'<script>/* RIIM usage ping v1 */try{fetch("https://script.google.com/macros/s/AKfycbx5Ojm_zp4LfsMeelx5e06KNjVH1wfsXdV0keS4407m4FO1HU4EpVb7GKj-ibAsxnspeA/exec?action=ping&type=open&page="+encodeURIComponent(document.title||location.pathname),{mode:"no-cors"}).catch(function(){});}catch(_){}<\/script>'}
 </body>
 </html>`;
 }
@@ -1952,13 +2395,21 @@ function renderConsole(){
  h+='<div><div class="lbl">ENVELOPE INTAKE \u00b7 FROM A PROJECT SESSION</div>';
  h+='<div style="font-size:11.5px;color:var(--mut);margin-bottom:8px;line-height:1.5">Paste the approved <b style="color:var(--gold2)">{meta + questions}</b> JSON delivered by the exam project. The Studio audits, assembles, and exports \u2014 content never originates here. Batches merge here too: paste them one at a time and hit \u2295 Append \u2014 no model needed.</div>';
  if(S.pasteOpen||!S.qs.length){
-  h+='<textarea id="envbox" rows="7" placeholder=\'{"meta":{"exam":"UGAT_IIMB","testType":"full","sections":["QADI","LR","VA"],"testName":"UGAT Mock 002","timerMinutes":null},"questions":[...]}\'></textarea>';
+  h+='<textarea id="envbox" rows="7" ondrop="onDrop(event)" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" placeholder=\'Paste the envelope here, or drop .json files onto this box.\n{"meta":{"exam":"IPMAT_INDORE","testType":"sectional","sections":["VA"],"testName":"IPMAT Indore 06 VA Sectional","timerMinutes":null},"questions":[...]}\'></textarea>';
   h+='<button class="btn gold" style="margin-top:8px;width:100%" onclick="loadEnvelope()">\u2295 Load &amp; audit'+(S.qs.length?" (replace desk)":"")+'</button>';
   if(S.qs.length)h+='<button class="btn blue" style="margin-top:8px;width:100%" onclick="loadEnvelope(true)">\u2295 Append to desk \u00b7 merge batches</button>';
+  h+='<div style="display:flex;gap:6px;margin-top:8px;align-items:center"><label class="btn sm" style="flex:1;text-align:center;cursor:pointer">\ud83d\udcc2 Open file(s)<input type="file" accept=".json,.txt,application/json" multiple style="display:none" onchange="onFilePick(this)"></label><span style="font-size:10.5px;color:var(--mut);line-height:1.3">several files load in name order: first replaces, the rest append</span></div>';
+  h+='<div style="display:flex;gap:6px;margin-top:8px"><input type="text" id="urlbox" placeholder="https://raw.githubusercontent.com/\u2026/envelope.json" style="flex:1;font-size:12px"><button class="btn sm" onclick="loadFromURL()">Load URL</button></div>';
+  if(S.qs.length)h+='<label style="font-size:11px;color:var(--mut);display:block;margin-top:4px"><input type="checkbox" id="urlappend"> append the URL\u2019s envelope instead of replacing</label>';
  }else{
-  h+='<button class="btn sm" onclick="S.pasteOpen=true;render()">\u2295 Paste a new envelope</button>';
+  h+='<button class="btn sm" onclick="S.pasteOpen=true;render()">\u2295 Paste / open a new envelope</button>';
  }
  h+='</div>';
+ // v3.0 auto-repair log
+ if(S.fixes&&S.fixes.length){
+  h+='<div><details'+(S.fixes.length<=6?' open':'')+'><summary style="color:var(--amber)">AUTO-REPAIR \u00b7 '+S.fixes.length+' fix'+(S.fixes.length===1?'':'es')+' applied at intake</summary><div style="color:var(--mut);font-size:11.5px">'+S.fixes.map(f=>'\u2699 '+esc(f)).join('\n')+'</div></details>';
+  h+='<div style="font-size:10.5px;color:var(--mut);margin-top:4px;line-height:1.4">Shape fixes only \u2014 no wording changed. Fix the source in the project so the next envelope needs none.</div></div>';
+ }
  // Loaded test ribbon
  if(S.meta){
   const examKey=resolveExam(S.meta.exam),cfg=examKey?EXAM_CONFIG[examKey]:null;
@@ -1975,12 +2426,59 @@ function renderConsole(){
  }
  // Intake report
  if(S.report){
-  h+='<div><div class="lbl">INTAKE AUDIT \u00b7 GATE 1</div>';
-  if(!S.report.errs.length)h+='<div class="noticeline">\u2713 Clean \u2014 all questions verified:"ok", schema valid, counts consistent.</div>';
+  const ne=S.report.errs.length,nw=S.report.warns.length;
+  h+='<div><div class="lbl" style="display:flex;align-items:center;gap:8px">INTAKE AUDIT \u00b7 GATE 1 <span class="tag '+(ne?'':'gr')+'" style="'+(ne?'color:var(--red);border-color:rgba(192,85,85,.4);background:rgba(192,85,85,.1)':'')+'">'+ne+' error'+(ne===1?'':'s')+'</span><span class="tag a">'+nw+' warning'+(nw===1?'':'s')+'</span><button class="btn sm" style="margin-left:auto" onclick="copyReport()">Copy report</button></div>';
+  if(!ne)h+='<div class="noticeline">\u2713 Clean \u2014 all questions verified:"ok", schema valid, counts consistent.</div>';
   S.report.errs.forEach(e=>{h+='<div class="errline" style="margin-top:5px;line-height:1.45">\u2717 '+esc(e)+'</div>'});
   S.report.warns.forEach(w=>{h+='<div style="font-family:\'DM Mono\';font-size:11px;color:var(--amber);margin-top:5px;line-height:1.45">\u26a0 '+esc(w)+'</div>'});
+  if(S.report.mcqN>=4)h+='<div style="font-family:\'DM Mono\';font-size:10.5px;color:var(--mut);margin-top:6px">Key spread A/B/C/D = '+S.report.keyPos.join('/')+' \u00b7 key is the longest option in '+S.report.longestKey+' of '+S.report.mcqN+' MCQs</div>';
+  if(ne+nw>0)h+='<label style="font-size:11px;color:var(--mut);display:block;margin-top:6px"><input type="checkbox" '+(S.onlyProblems?'checked':'')+' onchange="S.onlyProblems=this.checked;render()"> show only questions with issues on the desk</label>';
   h+='</div>';
  }
+ // v3.0 delivery panel
+ if(S.meta&&S.qs.length){
+  const dv=S.deliv;const win=delivWindow();
+  h+='<div><div class="lbl">DELIVERY \u00b7 WRITTEN INTO THE EXPORT</div><div class="rfbox" style="gap:7px">';
+  h+='<label style="font-size:12.5px"><input type="checkbox" '+(dv.lock?'checked':'')+' onchange="setDeliv(\'lock\',this.checked)"> <b>Locked</b> \u2014 students see only \u201cYou are not authorized to view this test.\u201d (admin: ?admin=1)</label>';
+  h+='<label style="font-size:12.5px"><input type="checkbox" '+(dv.windowOn?'checked':'')+' onchange="setDeliv(\'windowOn\',this.checked)"> <b>Availability window</b> (IST) \u2014 login blocked before / after</label>';
+  if(dv.windowOn){
+   h+='<div class="editgrid" style="grid-template-columns:1fr 1fr"><div><div class="lbl">OPENS</div><input type="datetime-local" value="'+esc(dv.opensAt)+'" onchange="setDeliv(\'opensAt\',this.value)"></div><div><div class="lbl">CLOSES</div><input type="datetime-local" value="'+esc(dv.closesAt)+'" onchange="setDeliv(\'closesAt\',this.value)"></div></div>';
+   h+='<div style="font-size:11px;color:'+(win&&win.error?'var(--red)':'var(--mut)')+'">'+(win?(win.error?esc(win.error):esc(win.openLabel)+' \u2192 '+esc(win.closeLabel)):'')+'</div>';
+  }
+  h+='<label style="font-size:12.5px"><input type="checkbox" '+(dv.card?'checked':'')+' onchange="setDeliv(\'card\',this.checked)"> <b>Main-screen card</b> \u2014 generate the EVENTS entry for index.html on export</label>';
+  if(dv.card){
+   h+='<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px"><label><input type="checkbox" '+(dv.hero?'checked':'')+' onchange="setDeliv(\'hero\',this.checked)"> hero (gold, on top)</label><label><input type="checkbox" '+(dv.flash?'checked':'')+' onchange="setDeliv(\'flash\',this.checked)"> flash</label><label><input type="checkbox" '+(dv.isNew?'checked':'')+' onchange="setDeliv(\'isNew\',this.checked)"> isNew leaf badge</label></div>';
+   h+='<input type="text" placeholder="eyebrow, e.g. NEW \u00b7 IPMAT INDORE \u00b7 VA SECTIONAL (optional)" value="'+esc(dv.eyebrow)+'" onchange="setDeliv(\'eyebrow\',this.value)" style="font-size:12px">';
+   h+='<input type="text" placeholder="card sub-line (optional; a default is generated)" value="'+esc(dv.sub)+'" onchange="setDeliv(\'sub\',this.value)" style="font-size:12px">';
+  }
+  h+='</div></div>';
+ }
+ // v3.0 build check + snippets
+ if(S.lastBuild){
+  h+='<div><div class="lbl">BUILD CHECK \u00b7 '+esc(S.lastBuild.name)+' \u00b7 '+esc(S.lastBuild.hash)+'</div>';
+  S.lastBuild.lines.forEach(l=>{h+='<div style="font-family:\'DM Mono\';font-size:11px;line-height:1.45;margin-top:4px;color:'+(l.charAt(0)==='\u2713'?'var(--green)':'var(--red)')+'">'+esc(l)+'</div>'});
+  h+='</div>';
+ }
+ if(S.snippets){
+  const sn=S.snippets;
+  h+='<div><div class="lbl">INDEX.HTML SNIPPETS \u00b7 COPY, PASTE, COMMIT</div>';
+  h+='<div style="font-size:11px;color:var(--mut);margin-bottom:6px;line-height:1.45">1. Upload <b style="color:var(--gold2)">'+esc(sn.file)+'</b> to the repo. 2. Add the leaf to the right sphere/tab in MANIFEST_ALL.'+(sn.ev?' 3. Add the card to the EVENTS array (and set EVENTS_DISABLED = false).':'')+'</div>';
+  h+='<div class="lbl">SPHERE LEAF</div><textarea readonly rows="2" style="font-family:\'DM Mono\';font-size:10.5px" onclick="this.select()">'+esc(sn.leaf)+'</textarea><button class="btn sm" style="margin-top:4px" onclick="copyText('+esc(JSON.stringify(sn.leaf))+')">Copy leaf</button>';
+  if(sn.ev)h+='<div class="lbl" style="margin-top:8px">EVENTS CARD</div><textarea readonly rows="7" style="font-family:\'DM Mono\';font-size:10.5px" onclick="this.select()">'+esc(sn.ev)+'</textarea><button class="btn sm" style="margin-top:4px" onclick="copyText('+esc(JSON.stringify(sn.ev))+')">Copy card</button>';
+  h+='</div>';
+ }
+ // v3.0 recent builds
+ const rb=recentBuilds();
+ if(rb.length){
+  h+='<div><details><summary>RECENT BUILDS \u00b7 '+rb.length+' \u00b7 fingerprint lookup</summary><div style="font-size:11px">';
+  rb.slice(0,15).forEach(r=>{h+='<div style="margin-bottom:6px;line-height:1.4"><b style="color:var(--gold2);font-family:\'DM Mono\'">'+esc(r.hash)+'</b> \u00b7 '+esc(r.title)+' \u00b7 '+r.n+' Q \u00b7 '+esc(String(r.at).replace("T"," ").slice(0,16))+(r.lock?' \u00b7 LOCKED':'')+(r.window?' \u00b7 window':'')+'<br><span style="color:var(--mut);font-family:\'DM Mono\';font-size:10px">'+esc(r.name)+' \u00b7 <a href="#" style="color:var(--blue)" onclick="copyText('+esc(JSON.stringify((r.ids||[]).join(", ")))+');return false">copy ids</a></span></div>'});
+  h+='<button class="btn sm red" onclick="clearBuildLog()">Clear log</button></div></details></div>';
+ }
+ // v3.0 self-test
+ h+='<div><details'+(S.selfTest?' open':'')+'><summary>SELF-TEST \u00b7 fixtures through intake \u2192 audit \u2192 build \u2192 check</summary><div>';
+ h+='<button class="btn sm" onclick="runSelfTest()">Run self-test</button>';
+ if(S.selfTest)S.selfTest.forEach(l=>{h+='<div style="font-family:\'DM Mono\';font-size:11px;line-height:1.45;margin-top:4px;color:'+(l.charAt(0)==='\u2713'?'var(--green)':(l.charAt(0)==='\u2717'?'var(--red)':'var(--mut)'))+'">'+esc(l)+'</div>'});
+ h+='</div></details></div>';
  // Exam-config reference
  h+='<div style="margin-top:auto;border-top:1px solid var(--line);padding-top:12px"><div class="lbl">EXAM CONFIG TABLE \u00b7 v2 \u00b7 18 AUG 2026</div>';
  Object.entries(EXAM_CONFIG).forEach(([k,c])=>{
@@ -2000,12 +2498,18 @@ function renderDesk(){
  h+='<span class="tag m">GATE 2 \u00b7 IN PROJECTS</span><span class="tag m">GATE 3 \u00b7 BROWSER ON EXPORT</span><span class="tag gr">AUTOSAVE ON</span>';
  h+='<div class="exp">';
  if(S.qs.length>0)h+='<button class="btn sm red" onclick="clearDesk()">Clear desk</button>';
- h+='<button class="btn sm" '+(exportable?'':'disabled')+' onclick="exportJSON()">\u2193 JSON pool</button><button class="btn sm green" '+(exportable?'':'disabled')+' onclick="exportHTML()">\u2193 Portal test</button></div></div>';
- if(!S.qs.length){h+='<div class="empty"><b>The desk is clear.</b>Generate and approve questions in the exam\u2019s Claude Project, then paste the delivered envelope on the left. The Studio audits it, derives official timing and marking from the config table, and exports the portal test.<br><br><span style="font-family:\'DM Mono\';font-size:10.5px">Hard rule: nothing exports with verified \u2260 \u201cok\u201d or a count mismatch.</span></div>';}
+ h+='<button class="btn sm blue" '+(exportable?'':'disabled')+' onclick="previewExport()">\ud83d\udc41 Preview</button><button class="btn sm" '+(exportable?'':'disabled')+' onclick="exportJSON()">\u2193 JSON pool</button><button class="btn sm green" '+(exportable?'':'disabled')+' onclick="exportHTML()">\u2193 Portal test</button></div></div>';
+ if(!S.qs.length){h+='<div class="empty"><b>The desk is clear.</b>Generate and approve questions in the exam\u2019s Claude Project, then paste the delivered envelope on the left \u2014 or drop the .json file(s) onto the paste box. The Studio repairs known shape mistakes, audits, derives official timing and marking from the config table, lets you preview as a student, and exports the portal test with a build check.<br><br><span style="font-family:\'DM Mono\';font-size:10.5px">Hard rule: nothing exports with verified \u2260 \u201cok\u201d, a count mismatch, or a failed build check.</span></div>';}
+ const byQ=(S.report&&S.report.byQ)||{};
+ let hidden=0;
  S.qs.forEach((q,i)=>{
   const vOK=q.verified==="ok";
-  h+='<div class="card'+(vOK?' appr':'')+'"><div class="qhead"><span class="tag g">Q'+(i+1)+'</span><span class="tag m">'+esc(q.section)+' \u00b7 '+esc(q.format)+'</span><span class="tag a">'+esc(q.difficulty||"")+'</span>'+(q.kind==="tita"?'<span class="tag b">TITA</span>':'')+(vOK?'<span class="tag gr">VERIFIED \u2713</span>':'<span class="tag" style="color:var(--red);background:rgba(192,85,85,.12);border-color:rgba(192,85,85,.4)">VERIFIED: '+esc(String(q.verified))+'</span>');
+  const issues=byQ[String(q.id)]||[];
+  if(S.onlyProblems&&!issues.length){hidden++;return}
+  const hasE=issues.some(x=>x.sev==="e");
+  h+='<div class="card'+(vOK&&!hasE?' appr':'')+(hasE?' bad':'')+'"><div class="qhead"><span class="tag g">Q'+(i+1)+'</span><span class="tag m">'+esc(q.id)+'</span><span class="tag m">'+esc(q.section)+' \u00b7 '+esc(q.format)+'</span><span class="tag a">'+esc(q.difficulty||"")+'</span>'+(q.kind==="tita"?'<span class="tag b">TITA</span>':'')+(vOK?'<span class="tag gr">VERIFIED \u2713</span>':'<span class="tag" style="color:var(--red);background:rgba(192,85,85,.12);border-color:rgba(192,85,85,.4)">VERIFIED: '+esc(String(q.verified))+'</span>');
   h+='<div class="acts"><button class="btn sm blue" onclick="startEdit('+esc(JSON.stringify(String(q.id)))+')">\u270e Edit</button><button class="btn sm red" onclick="delQ('+esc(JSON.stringify(String(q.id)))+')">\u2715</button></div></div>';
+  if(issues.length)h+='<div class="issues">'+issues.map(x=>'<div class="'+(x.sev==="e"?'ie':'iw')+'">'+(x.sev==="e"?'\u2717':'\u26a0')+' '+esc(x.msg)+'</div>').join('')+'</div>';
   if(q.passage)h+='<details><summary>base passage / dataset</summary><div>'+esc(q.passage)+'</div></details>';
   if(S.editing===q.id){
    h+='<div style="display:flex;flex-direction:column;gap:8px"><textarea id="e_stem" rows="3">'+esc(q.stem)+'</textarea>';
@@ -2021,11 +2525,62 @@ function renderDesk(){
   }
   h+='</div>';
  });
+ if(hidden)h+='<div class="empty" style="padding:16px">'+hidden+' question(s) without issues hidden · <a href="#" style="color:var(--gold)" onclick="S.onlyProblems=false;render();return false">show all</a></div>';
  document.getElementById("desk").innerHTML=h;
+}
+// v3.0 small helpers for the panels
+function setDeliv(k,v){S.deliv[k]=v;S.lastBuild=null;S.snippets=null;render()}
+function copyText(t){const done=()=>{S.notice="Copied.";render()};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(()=>{fallbackCopy(t);done()})}else{fallbackCopy(t);done()}}
+function copyReport(){
+ if(!S.report)return;
+ const r=S.report;const L=[];
+ L.push("CEREBRUS v"+STUDIO_VERSION+" · intake audit · "+new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}));
+ L.push((S.meta&&S.meta.testName)||"");L.push(S.qs.length+" question(s) · "+r.errs.length+" error(s) · "+r.warns.length+" warning(s)");
+ if(S.fixes.length){L.push("");L.push("AUTO-REPAIRS ("+S.fixes.length+")");S.fixes.forEach(f=>L.push("  ⚙ "+f))}
+ if(r.errs.length){L.push("");L.push("ERRORS");r.errs.forEach(e=>L.push("  ✗ "+e))}
+ if(r.warns.length){L.push("");L.push("WARNINGS");r.warns.forEach(w=>L.push("  ⚠ "+w))}
+ copyText(L.join("\n"));
+}
+// v3.0 read-through exhibit renderer (Studio side; mirrors the template's renderExhibit)
+function exhibitHTML(q){
+ let h="";
+ if(q.fig){const f=String(q.fig).trim();if(f.slice(0,4).toLowerCase()==="<svg")h+='<div class="rtFig">'+f+'</div>';else if(/^(data:image|https?:)/.test(f))h+='<div class="rtFig"><img src="'+esc(f)+'" alt="figure"></div>'}
+ if(q.table!=null&&q.table!==""){const t=q.table;let rows=null,heads=null;
+  if(Array.isArray(t))rows=t;else if(t&&typeof t==="object"&&Array.isArray(t.rows)){rows=t.rows;heads=Array.isArray(t.headers)?t.headers:null}
+  if(rows&&rows.length&&Array.isArray(rows[0])){h+='<table class="rtT">'+(heads?'<tr>'+heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>':'')+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>'}
+  else if(typeof t==="string"&&t.trim().charAt(0)==="<")h+='<div class="rtTW">'+t+'</div>';
+  else h+='<pre class="rtPre">'+esc(typeof t==="string"?t:JSON.stringify(t,null,1))+'</pre>'}
+ return h;
+}
+function readThroughHTML(qs,meta){
+ let h='<div class="rt"><div class="rtHead"><b>'+esc(meta.title)+'</b> · '+esc(meta.exam)+' · '+qs.length+' Q · '+(meta.rapid?'per-question clock':meta.minutes+' min')+' · +'+meta.c+' / '+meta.w+' · max '+meta.max+(meta.build?' · build '+esc(meta.build.hash):'')+'</div>';
+ let lastPassage=null;
+ qs.forEach((q,i)=>{
+  const sec=meta.sectional?meta.sectional.find(s=>i>=s.start&&i<=s.end):null;
+  if(sec&&i===sec.start)h+='<div class="rtSec">SECTION '+esc(sec.sec)+' · '+(sec.end-sec.start+1)+' Q · '+sec.minutes+' min</div>';
+  if(q.passage&&q.passage!==lastPassage){h+='<div class="rtPass">'+esc(q.passage)+'</div>';lastPassage=q.passage}
+  if(!q.passage)lastPassage=null;
+  h+='<div class="rtQ"><div class="rtMeta">Q'+(i+1)+' · '+esc(q.id)+' · '+esc(q.section)+' · '+esc(q.format)+' · '+esc(q.difficulty||'')+(q.kind==="tita"?' · TITA':'')+(q.td?' · '+q.td+'s':'')+'</div>';
+  h+='<div class="rtStem">'+esc(q.stem).replace(/\[\[([\s\S]*?)\]\]/g,'<u>$1</u>')+'</div>'+exhibitHTML(q);
+  if(q.options&&q.options.length)h+='<ol class="rtOpts">'+q.options.map((o,j)=>'<li class="'+(j===q.answerIndex?'key':'')+'">'+esc(o)+(Array.isArray(q.optionTags)&&q.optionTags[j]?' <span class="rtTag">'+esc(q.optionTags[j])+'</span>':'')+'</li>').join('')+'</ol>';
+  else h+='<div class="rtKey">KEY: '+esc(q.answer)+(q.titaTraps?' · traps '+esc(Object.keys(q.titaTraps).join(', ')):'')+'</div>';
+  if(q.explanation)h+='<details class="rtExp"><summary>explanation</summary><div>'+esc(q.explanation)+'</div></details>';
+  h+='</div>';
+ });
+ return h+'</div>';
 }
 function renderModal(){
  const root=document.getElementById("modalRoot");
  if(!S.modal){root.innerHTML="";return}
+ if(S.modal.preview){
+  const M=S.modal;
+  root.innerHTML='<div class="modalwrap" style="padding:12px" onclick="if(event.target===this)closeModal()"><div class="modal pv">'+
+   '<div class="pvBar"><h3 style="margin:0">Preview · '+esc(M.meta.title)+'</h3><div class="scopegrid" style="width:260px"><button class="'+(M.view==="student"?"on":"")+'" onclick="previewView(\'student\')">Student view</button><button class="'+(M.view==="read"?"on":"")+'" onclick="previewView(\'read\')">Read-through</button></div><button class="btn sm" style="margin-left:auto" onclick="closeModal()">Close</button></div>'+
+   '<p style="margin:6px 0 8px">'+(M.view==="student"?'This is the exported file running inside Studio. Nothing is sent or saved: no payload, no ping, no whitelist, lock and window bypassed. Name, PIN and batch are pre-filled — press Start Test.':'Every question as exported, with passages shown once per set, figures and tables rendered, the key in green and trap tags on the distractors. Scan for a wrong key, a missing figure, a broken table or a longest-option tell.')+'</p>'+
+   (M.view==="student"?'<iframe class="pvFrame" sandbox="allow-scripts allow-same-origin allow-modals allow-downloads allow-popups allow-forms" srcdoc="'+esc(M.content)+'"></iframe>':'<div class="pvRead">'+readThroughHTML(M.qsOut,M.meta)+'</div>')+
+  '</div></div>';
+  return;
+ }
  root.innerHTML='<div class="modalwrap" onclick="if(event.target===this)closeModal()"><div class="modal">'+
   '<h3>Export ready</h3>'+
   '<p><span style="font-family:\'DM Mono\';color:var(--gold2)">'+esc(S.modal.name)+'</span><br>A download was triggered. If your browser blocked it (this happens inside Claude\'s preview), use the buttons below \u2014 your desk is untouched and autosaved either way.</p>'+
