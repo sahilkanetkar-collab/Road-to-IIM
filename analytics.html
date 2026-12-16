@@ -123,6 +123,7 @@ const median=a=>{if(!a.length)return NaN;const b=a.slice().sort((x,y)=>x-y);cons
 const quantile=(a,q)=>{if(!a.length)return NaN;const b=a.slice().sort((x,y)=>x-y);const p=(b.length-1)*q,lo=Math.floor(p),hi=Math.ceil(p);return b[lo]+(b[hi]-b[lo])*(p-lo)};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const normPin=p=>String(p||'').trim().toUpperCase().replace(/^(STU|IMS)/,'').replace(/\D/g,'');
+const J=(v,d)=>{let x=v;for(let i=0;i<2;i++){if(typeof x==='string'){const t=x.trim();if(!t)return d;try{x=JSON.parse(t)}catch(e){return d}}}return (x==null)?d:x};
 const monthKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const weekKey=d=>{const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-day);const y0=new Date(Date.UTC(x.getUTCFullYear(),0,1));return x.getUTCFullYear()+'-W'+String(Math.ceil((((x-y0)/864e5)+1)/7)).padStart(2,'0')};
 function parseTs(r){
@@ -136,6 +137,10 @@ function parseTs(r){
 function secsOf(r){
  if(typeof r.timeSecs==='number'&&r.timeSecs>0)return r.timeSecs;
  const t=String(r.timeTaken||'').trim();let m;
+ if((m=t.match(/1899 (\d{2}):(\d{2}):(\d{2})/))){ // Sheets duration serial: Dec 30 1899 = day 0. Day 31 adds 24 h.
+  const day=/Dec 31 1899/.test(t)?1:0;const h=+m[1]+24*day,mi=+m[2],se=+m[3];
+  return (h>0)?h*60+mi:(mi>0&&se===0?mi*60:mi*60+se); // h>0: client sent mm:ss stored as hh:mm; h=0: old "N mins" form
+ }
  if((m=t.match(/^(\d+)\s*min/i)))return +m[1]*60;
  if((m=t.match(/(\d{1,2}):(\d{2}):(\d{2})/))){const h=+m[1],mi=+m[2],se=+m[3];return se===0?h*60+mi:h*3600+mi*60+se}
  if((m=t.match(/^(\d{1,3}):(\d{2})$/)))return +m[1]*60+ +m[2];
@@ -171,13 +176,15 @@ async function loadAll(pin){
 function compute(){
  const rows=(S.raw.rows||[]).map((r,i)=>{
   const d=parseTs(r);const secs=secsOf(r);
-  const sa=Array.isArray(r.studentAnswers)?r.studentAnswers:[];const qt=Array.isArray(r.questionTimes)?r.questionTimes:[];
-  const wrongQ=Array.isArray(r.wrongQuestions)?r.wrongQuestions.map(w=>(w&&typeof w==='object')?(w.q||w.qNum):w).filter(x=>typeof x==='number'):[];
+  const saR=J(r.studentAnswers,[]),qtR=J(r.questionTimes,[]),wqR=J(r.wrongQuestions,[]);
+  const sa=Array.isArray(saR)?saR:[];const qt=Array.isArray(qtR)?qtR:[];
+  const wrongQ=Array.isArray(wqR)?wqR.map(w=>(w&&typeof w==='object')?(w.q||w.qNum):w).filter(x=>typeof x==='number'):[];
+  r.topicErrors=J(r.topicErrors,{});r.sectionErrors=J(r.sectionErrors,{});if(Array.isArray(r.topicErrors))r.topicErrors={};if(Array.isArray(r.sectionErrors))r.sectionErrors={};
   const nq=Math.max(sa.length,qt.length,(r.correct||0)+(r.wrong||0)+(r.skipped||0));
   const attempted=(r.correct||0)+(r.wrong||0);
   return Object.assign({},r,{i,ts:d,secs,sa,qt,wrongQ,nq,attempted,key:normPin(r.pin)||('name:'+String(r.name||'').trim().toLowerCase()),rapid:isRapid(r.testName),
    acc:attempted?(r.correct||0)/attempted:NaN,attRate:nq?attempted/nq:NaN,pctScore:r.maxMarks?(r.score||0)/r.maxMarks:NaN,
-   firstA:Array.isArray(r.firstAnswers)?r.firstAnswers:[]});
+   firstA:(function(){const f=J(r.firstAnswers,[]);return Array.isArray(f)?f:[]})()});
  }).filter(r=>r.testName);
  rows.sort((a,b)=>((a.ts?a.ts.getTime():0)-(b.ts?b.ts.getTime():0))||(a.i-b.i));
  // first attempt per (student,test) — the leaderboard rule; later attempts are retakes

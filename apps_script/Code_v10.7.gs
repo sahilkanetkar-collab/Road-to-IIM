@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════════════
-// ROAD TO IIM — APPS SCRIPT v10.7 (analytics-grade collection)
+// ROAD TO IIM — APPS SCRIPT v10.7.1 (analytics-grade collection)
 //
 // CHANGES FROM v10.6 (16 Dec 2026):
 //   - doPost(): three extra columns after the canonical 16 —
@@ -896,6 +896,16 @@ function timeToSeconds_(t, explicitSecs) {
     return Math.max(0, Math.round(Number(explicitSecs)));
   }
   if (t === undefined || t === null) return '';
+  if (t instanceof Date) {
+    // A duration cell: Sheets serial day 0 = 30 Dec 1899. Clients sent mm:ss which
+    // Sheets stored as hh:mm (minutes in the hour slot); old clients sent "N mins"
+    // which lands in the minute slot with hours = 0.
+    var ms = t.getTime() - Date.UTC(1899, 11, 30) - t.getTimezoneOffset() * 60000;
+    var totalMin = Math.round(ms / 60000);
+    var hh = Math.floor(totalMin / 60), mm = totalMin % 60;
+    if (isNaN(totalMin) || totalMin < 0) return '';
+    return hh > 0 ? hh * 60 + mm : mm * 60;
+  }
   if (typeof t === 'number' && isFinite(t)) return Math.max(0, Math.round(t));
   var s = String(t).trim();
   if (!s) return '';
