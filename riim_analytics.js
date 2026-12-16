@@ -35,7 +35,7 @@
      tracker_open         {view}
    ──────────────────────────────────────────────────────────────────── */
 (function (w) {
-  var POSTHOG_KEY  = '';                         // ← paste the project API key (phc_…) here
+  var POSTHOG_KEY  = 'phc_rUaT6pySyhxuWEMvpob2jbNxeVQYNZYBy7aZxX8Jjdca'; // PostHog EU project 403459 (write-only public token)
   var POSTHOG_HOST = 'https://eu.i.posthog.com'; // EU cloud; or your reverse-proxy URL
   var SALT         = 'riim-2026-v1';             // change ONCE before go-live, then never
 
