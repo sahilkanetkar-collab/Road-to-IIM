@@ -371,6 +371,7 @@ const MANIFEST_ALL = [
       {t:"Indore 03 VA Challenge", url:"ipmat_indore_va_challenge_mock_03.html", sheetName:"IPMAT Indore 03 VA Challenge Mock", windowed:true},
       {t:"Indore 04 VA Challenge", url:"ipmat_indore_va_challenge_mock_04.html", sheetName:"IPMAT Indore 04 VA Challenge Mock", windowed:true},
       {t:"Indore 05 VA Challenge", url:"ipmat_indore_va_challenge_mock_05.html", sheetName:"IPMAT Indore 05 VA Challenge Mock", windowed:true},
+      {t:"Indore Daily VA 06", url:"ipmat_indore_IPMAT_Indore_Daily_VA_06.html", sheetName:"IPMAT Indore Daily VA 06", isNew:true},
     ]},
   { id:"ugat", name:"UGAT", desc:"IIM Bangalore UG Admission Test pattern",
     tests:[
@@ -762,6 +763,8 @@ document.getElementById('signOut').addEventListener('click',()=>{
 /* TESTS DISABLED: no main-screen event cards while tests are off.
    Set EVENTS_DISABLED = false to bring the cards back. */
 const EVENTS_DISABLED = true;
+/* live:true on an EVENTS entry (16 Dec 2026) shows that one card even while EVENTS_DISABLED is true,
+   for a test switched back on by itself. */
 const EVENTS = [
   { t:"UGAT-B VA Challenge Mock",
     sub:"IIM Bangalore pattern · 15 Qs · 25 min · +3/−1",
@@ -868,6 +871,14 @@ const EVENTS = [
     opensAt: Date.UTC(2026,10,7,2,0,0),     /* Sat 7 Nov 2026, 07:30 IST */
     closesAt: Date.UTC(2026,10,14,18,30,0)  /* card leaves the main screen Sun 15 Nov 2026, 00:00 IST; test stays on its sphere */
   },
+  { t:"IPMAT Indore Daily VA 06",
+    sub:"IPMAT Indore pattern \u00b7 21 Qs \u00b7 19 min \u00b7 +4/\u22121",
+    url:"ipmat_indore_IPMAT_Indore_Daily_VA_06.html",
+    noWindow:true, flash:true, live:true,
+    eyebrow:"NEW \u00b7 IPMAT INDORE \u00b7 DAILY VA",
+    opensAt: Date.UTC(2026,11,16,12,0,0),   /* Wed 16 Dec 2026, 17:30 IST */
+    closesAt: Date.UTC(2026,11,22,18,30,0)  /* card leaves the main screen Wed 23 Dec 2026, 00:00 IST; test stays on its sphere */
+  },
 ];
 
 function fmtRemain(ms){
@@ -882,7 +893,7 @@ function updateEventCard(){
   /* one card per not-yet-closed event; hero cards first */
   const box=document.getElementById('eventCards');
   const now=Date.now();
-  const evs=EVENTS_DISABLED?[]:EVENTS.filter(e=>now < e.closesAt).sort((a,b)=>(b.hero?1:0)-(a.hero?1:0));
+  const evs=EVENTS.filter(e=>(!EVENTS_DISABLED||e.live) && now < e.closesAt).sort((a,b)=>(b.hero?1:0)-(a.hero?1:0));
   while(box.children.length>evs.length) box.removeChild(box.lastChild);
   evs.forEach((ev,i)=>{
     let card=box.children[i];
