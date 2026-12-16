@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Road to IIM · Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   ROAD TO IIM — ANALYTICS v1.0 (16 Dec 2026)
+   Admin-only. Reads every submission through the Apps Script
+   (action=getAnalytics, v10.7; falls back to the legacy admin path)
+   and computes, in the browser:
+     Overview   active students, cohort retention, engagement buckets,
+                visits → opens → submissions funnel
+     Tests      score distribution, reliability (KR-20), item analysis
+                (p-value, discrimination, point-biserial, distractors,
+                time), flagged items
+     Students   percentile-based progress, accuracy / attempt rate /
+                guessing tax, risk flags, drill-down with answer changes
+     Topics     cohort error heat-map batch × topic
+     Quality    duplicates, retakes, abandoned attempts, impossible
+                times, rows missing per-question data
+   Thresholds follow Ebel / UW ScorePak / Canvas item-analysis bands
+   (see analytics research report, Dec 2026). First attempt per
+   student per test is used for every cohort statistic.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{--bg:#0B1220;--panel:#111A2E;--panel2:#0E1628;--line:rgba(212,169,78,.18);--gold:#D4A94E;--gold2:#E8C97A;--ink:#E8E4D8;--mut:#8A8572;--green:#5FA876;--red:#C05555;--amber:#C9924B;--blue:#5B8DEF;--purple:#9b7bd6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.5;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(17,26,46,.8);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+header h1{font-family:Fraunces,serif;font-size:21px;color:var(--gold);font-weight:700}
+header .sub{font-family:'DM Mono';font-size:10.5px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+header .right{margin-left:auto;display:flex;gap:8px;align-items:center;font-family:'DM Mono';font-size:11px;color:var(--mut)}
+.btn{background:transparent;border:1px solid var(--line);color:var(--ink);padding:7px 12px;border-radius:7px;font-family:'DM Sans';font-size:12.5px;cursor:pointer}
+.btn:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.gold{background:var(--gold);color:#0B1220;border-color:var(--gold);font-weight:600}
+.btn.sm{padding:4px 9px;font-size:11.5px}
+nav{display:flex;gap:4px;padding:10px 22px 0;border-bottom:1px solid var(--line);background:var(--panel2);overflow-x:auto}
+nav button{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:8px 12px;font-family:'DM Sans';font-size:13px;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--gold2);border-bottom-color:var(--gold)}
+main{padding:18px 22px 60px;max-width:1500px;margin:0 auto}
+.login{max-width:420px;margin:70px auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+.login h2{font-family:Fraunces,serif;color:var(--gold);font-size:22px;margin-bottom:4px}
+.login p{color:var(--mut);font-size:12.5px;margin-bottom:16px}
+input,select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:8px;font-family:'DM Sans';font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.lbl{font-family:'DM Mono';font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:12px 0 5px}
+.err{color:var(--red);font-size:12.5px;margin-top:8px;min-height:18px}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{font-family:Fraunces,serif;color:var(--gold2);font-size:16px;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.card h3 .n{font-family:'DM Mono';font-size:10.5px;color:var(--mut);letter-spacing:.08em;font-weight:400}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .l{font-family:'DM Mono';font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.stat .v{font-family:Fraunces,serif;font-size:28px;color:var(--gold2);line-height:1.1;margin:4px 0 2px}
+.stat .s{font-size:11.5px;color:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.row select{width:auto;min-width:200px;padding:7px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-family:'DM Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:7px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+th.sorted{color:var(--gold2)}
+td{padding:6px 8px;border-bottom:1px solid rgba(232,228,216,.06);vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:rgba(212,169,78,.05)}
+.mono{font-family:'DM Mono';font-size:11.5px}
+.tag{display:inline-block;font-family:'DM Mono';font-size:10px;letter-spacing:.06em;padding:1px 7px;border-radius:5px;border:1px solid var(--line);color:var(--mut);margin:1px 2px 1px 0;white-space:nowrap}
+.tag.r{color:var(--red);border-color:rgba(192,85,85,.45);background:rgba(192,85,85,.1)}
+.tag.a{color:var(--amber);border-color:rgba(201,146,75,.45);background:rgba(201,146,75,.1)}
+.tag.g{color:var(--green);border-color:rgba(95,168,118,.45);background:rgba(95,168,118,.1)}
+.tag.b{color:var(--blue);border-color:rgba(91,141,239,.45);background:rgba(91,141,239,.1)}
+.tag.p{color:var(--purple);border-color:rgba(155,123,214,.45);background:rgba(155,123,214,.1)}
+.bar{height:8px;background:rgba(232,228,216,.08);border-radius:4px;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.note{font-size:12px;color:var(--mut);line-height:1.5;margin-top:8px}
+.note b{color:var(--ink);font-weight:500}
+svg text{font-family:'DM Mono';font-size:10px;fill:var(--mut)}
+.heat{display:grid;gap:2px;font-family:'DM Mono';font-size:10.5px}
+.heat .c{padding:5px 4px;border-radius:4px;text-align:center;color:var(--ink);min-width:44px}
+.heat .h{color:var(--mut);padding:4px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modalwrap{position:fixed;inset:0;background:rgba(5,9,18,.8);display:flex;align-items:flex-start;justify-content:center;padding:30px 16px;z-index:50;overflow-y:auto}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;max-width:1100px;width:100%}
+.modal h2{font-family:Fraunces,serif;color:var(--gold);font-size:22px}
+.empty{color:var(--mut);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+.scroll{overflow-x:auto}
+.hint{font-family:'DM Mono';font-size:10.5px;color:var(--mut)}
+.loading{display:flex;flex-direction:column;align-items:center;gap:14px;padding:60px;color:var(--mut)}
+.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-family:'DM Mono';font-size:11px}
+.pill.hi{background:rgba(95,168,118,.15);color:var(--green)}.pill.mid{background:rgba(201,146,75,.15);color:var(--amber)}.pill.lo{background:rgba(192,85,85,.15);color:var(--red)}
+details summary{cursor:pointer;color:var(--gold2);font-size:13px;margin:8px 0}
+@media (max-width:760px){main{padding:12px}.g2{grid-template-columns:1fr}header .sub{display:none}}
+</style>
+</head>
+<body>
+<header><h1>Road to IIM · Analytics</h1><span class="sub">cast-iron edition · v1.0 · admin only</span><div class="right" id="hdrRight"></div></header>
+<nav id="nav" style="display:none"></nav>
+<main id="main"></main>
+<div id="modalRoot"></div>
+<script src="riim_analytics.js"></script>
+<script>
+"use strict";
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbx5Ojm_zp4LfsMeelx5e06KNjVH1wfsXdV0keS4407m4FO1HU4EpVb7GKj-ibAsxnspeA/exec';
+const ADMIN_PINS=['IMS1111111111','IMS2222222222','IMS3333333333','IMS4444444444','IMS5555555555'];
+const PIN_REGEX=/^(STU|IMS)\d{10}$/;
+const MIN_N_ITEM=20;        // below this, item statistics are shown but labelled "tentative"
+const MIN_N_PCT=10;         // below this, percentiles are not computed for a test
+const ABANDON_FRAC=0.2;     // attempt with <20% of questions attempted = abandoned
+const RAPID_GUESS_SEC=3;    // per-question time below this = rapid guess (Wise & Kong)
+
+let S={pin:null,raw:null,usage:null,view:'overview',rows:[],byTest:{},byStu:{},tests:[],stus:{},quality:null,sort:{},testSel:null,stuSel:null,batchSel:'All',filterStu:'',modal:null,loadNote:''};
+
+// ───────────────────────────── helpers ─────────────────────────────
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fmt=(n,d=0)=>(n==null||isNaN(n))?'–':Number(n).toFixed(d);
+const pct=(n,d=0)=>(n==null||isNaN(n))?'–':(100*n).toFixed(d)+'%';
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN;
+const sd=a=>{if(a.length<2)return NaN;const m=mean(a);return Math.sqrt(a.reduce((s,x)=>s+(x-m)*(x-m),0)/(a.length-1))};
+const median=a=>{if(!a.length)return NaN;const b=a.slice().sort((x,y)=>x-y);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const quantile=(a,q)=>{if(!a.length)return NaN;const b=a.slice().sort((x,y)=>x-y);const p=(b.length-1)*q,lo=Math.floor(p),hi=Math.ceil(p);return b[lo]+(b[hi]-b[lo])*(p-lo)};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const normPin=p=>String(p||'').trim().toUpperCase().replace(/^(STU|IMS)/,'').replace(/\D/g,'');
+const monthKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const weekKey=d=>{const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-day);const y0=new Date(Date.UTC(x.getUTCFullYear(),0,1));return x.getUTCFullYear()+'-W'+String(Math.ceil((((x-y0)/864e5)+1)/7)).padStart(2,'0')};
+function parseTs(r){
+ if(r.tsIso){const d=new Date(r.tsIso);if(!isNaN(d))return d}
+ const t=String(r.timestamp||'').trim();if(!t)return null;
+ if(/^\d{4}-\d{2}-\d{2}/.test(t)){const d=new Date(t.replace(' ','T'));if(!isNaN(d))return d}
+ const m=t.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})[,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(am|pm)?/i);
+ if(m){let h=+m[4];const ap=(m[7]||'').toLowerCase();if(ap==='pm'&&h<12)h+=12;if(ap==='am'&&h===12)h=0;return new Date(+m[3],+m[2]-1,+m[1],h,+m[5],+(m[6]||0))}
+ const d=new Date(t);return isNaN(d)?null:d;
+}
+function secsOf(r){
+ if(typeof r.timeSecs==='number'&&r.timeSecs>0)return r.timeSecs;
+ const t=String(r.timeTaken||'').trim();let m;
+ if((m=t.match(/^(\d+)\s*min/i)))return +m[1]*60;
+ if((m=t.match(/(\d{1,2}):(\d{2}):(\d{2})/))){const h=+m[1],mi=+m[2],se=+m[3];return se===0?h*60+mi:h*3600+mi*60+se}
+ if((m=t.match(/^(\d{1,3}):(\d{2})$/)))return +m[1]*60+ +m[2];
+ if(/^[\d.]+$/.test(t))return Math.round(parseFloat(t));
+ return 0;
+}
+function fmtSecs(s){if(!s||isNaN(s))return '–';s=Math.round(s);return Math.floor(s/60)+'m'+String(s%60).padStart(2,'0')+'s'}
+function isRapid(name){return /rapid fire|speed ?test|adaptive/i.test(name)}
+function answered(a){return a!==null&&a!==undefined&&a!==''}
+function ansIdx(a){if(typeof a==='number')return a;if(typeof a==='string'&&/^[A-Da-d]$/.test(a))return 'ABCD'.indexOf(a.toUpperCase());return null}
+function dlCSV(name,rows){const csv=rows.map(r=>r.map(v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n');const b=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+// ───────────────────────────── loading ─────────────────────────────
+function jsonp(url){return new Promise((res,rej)=>{const cb='cb'+Date.now()+Math.floor(Math.random()*1e6);const s=document.createElement('script');const t=setTimeout(()=>{cleanup();rej(new Error('timeout'))},90000);function cleanup(){clearTimeout(t);delete window[cb];s.remove()}window[cb]=d=>{cleanup();res(d)};s.onerror=()=>{cleanup();rej(new Error('script error'))};s.src=url+(url.indexOf('?')===-1?'?':'&')+'callback='+cb;document.body.appendChild(s)})}
+async function loadAll(pin){
+ S.loadNote='Fetching submissions…';render();
+ let raw=null;
+ if(window.RIIM_DATA){raw=window.RIIM_DATA;S.usage=window.RIIM_USAGE||null}
+ else{
+  try{const d=await jsonp(SCRIPT_URL+'?action=getAnalytics&pin='+encodeURIComponent(pin));if(d&&d.ok)raw=d}catch(e){}
+  if(!raw){ // legacy admin path (Apps Script < 10.7)
+   S.loadNote='Apps Script v10.7 route not available — using the legacy admin feed.';render();
+   const r=await fetch(SCRIPT_URL+'?pin='+encodeURIComponent(pin)+'&batch=Admin');const d=await r.json();
+   if(d&&d.status==='success')raw={ok:true,rows:(d.data||[]).filter(x=>x.batch!=='Admin'&&ADMIN_PINS.indexOf(x.pin)===-1),legacy:true};
+  }
+  if(!raw)throw new Error('could not load data');
+  try{const u=await jsonp(SCRIPT_URL+'?action=getUsage&pin='+encodeURIComponent(pin));if(u&&u.ok)S.usage=u}catch(e){S.usage=null}
+ }
+ S.raw=raw;compute();S.loadNote='';
+}
+
+// ───────────────────────────── compute ─────────────────────────────
+function compute(){
+ const rows=(S.raw.rows||[]).map((r,i)=>{
+  const d=parseTs(r);const secs=secsOf(r);
+  const sa=Array.isArray(r.studentAnswers)?r.studentAnswers:[];const qt=Array.isArray(r.questionTimes)?r.questionTimes:[];
+  const wrongQ=Array.isArray(r.wrongQuestions)?r.wrongQuestions.map(w=>(w&&typeof w==='object')?(w.q||w.qNum):w).filter(x=>typeof x==='number'):[];
+  const nq=Math.max(sa.length,qt.length,(r.correct||0)+(r.wrong||0)+(r.skipped||0));
+  const attempted=(r.correct||0)+(r.wrong||0);
+  return Object.assign({},r,{i,ts:d,secs,sa,qt,wrongQ,nq,attempted,key:normPin(r.pin)||('name:'+String(r.name||'').trim().toLowerCase()),rapid:isRapid(r.testName),
+   acc:attempted?(r.correct||0)/attempted:NaN,attRate:nq?attempted/nq:NaN,pctScore:r.maxMarks?(r.score||0)/r.maxMarks:NaN,
+   firstA:Array.isArray(r.firstAnswers)?r.firstAnswers:[]});
+ }).filter(r=>r.testName);
+ rows.sort((a,b)=>((a.ts?a.ts.getTime():0)-(b.ts?b.ts.getTime():0))||(a.i-b.i));
+ // first attempt per (student,test) — the leaderboard rule; later attempts are retakes
+ const seen={};rows.forEach(r=>{const k=r.key+'|'+r.testName;if(seen[k]){r.retake=true;r.attemptNo=++seen[k]}else{seen[k]=1;r.attemptNo=1;r.retake=false}});
+ // quality flags per row
+ rows.forEach(r=>{
+  const f=[];
+  if(!r.ts)f.push('no-timestamp');
+  if(r.nq&&r.attempted/r.nq<ABANDON_FRAC)f.push('abandoned');
+  if(r.secs&&r.nq&&r.secs/Math.max(1,r.attempted)<RAPID_GUESS_SEC&&r.attempted>=5)f.push('impossible-time');
+  if(!r.secs)f.push('no-time');
+  if(!r.sa.length)f.push('no-per-question');
+  if(/^[\d.]+e\+\d+$/i.test(String(r.batch)))f.push('batch-coerced');
+  if(!normPin(r.pin))f.push('bad-pin');
+  const recomputed=(r.correct||0)*4-(r.wrong||0)*1;
+  if(r.maxMarks===180&&Math.abs(recomputed-(r.score||0))>0&&!r.rapid&&r.sa.length)f.push('score-mismatch');
+  r.flags=f;r.valid=!f.includes('abandoned')&&!f.includes('impossible-time')&&!f.includes('bad-pin');
+ });
+ S.rows=rows;
+ // by test
+ const byTest={};rows.forEach(r=>{(byTest[r.testName]=byTest[r.testName]||[]).push(r)});
+ S.byTest=byTest;
+ S.tests=Object.keys(byTest).map(t=>{const all=byTest[t];const first=all.filter(r=>!r.retake&&r.valid);const scores=first.map(r=>r.score);
+  const last=all.reduce((m,r)=>r.ts&&(!m||r.ts>m)?r.ts:m,null);
+  return {name:t,n:all.length,nFirst:first.length,mean:mean(scores),sd:sd(scores),median:median(scores),max:first[0]?first[0].maxMarks:180,last,rapid:isRapid(t),nq:first[0]?first[0].nq:0}}).sort((a,b)=>(b.last?b.last.getTime():0)-(a.last?a.last.getTime():0));
+ // percentile within test (first valid attempts, n>=MIN_N_PCT) → every row gets pctl & z
+ S.tests.forEach(T=>{const first=byTest[T.name].filter(r=>!r.retake&&r.valid);const sc=first.map(r=>r.score).sort((a,b)=>a-b);const m=T.mean,s=T.sd;
+  byTest[T.name].forEach(r=>{if(sc.length>=MIN_N_PCT){let below=0,eq=0;for(const x of sc){if(x<r.score)below++;else if(x===r.score)eq++}r.pctl=100*(below+0.5*eq)/sc.length;r.z=(s>0)?(r.score-m)/s:0}else{r.pctl=null;r.z=null}})});
+ // by student
+ const byStu={};rows.forEach(r=>{(byStu[r.key]=byStu[r.key]||[]).push(r)});
+ S.byStu=byStu;
+ const now=rows.reduce((m,r)=>r.ts&&r.ts>m?r.ts:m,new Date(0));S.dataEnd=now;
+ S.stus=Object.fromEntries(Object.entries(byStu).map(([k,all])=>{
+  const v=all.filter(r=>r.valid&&!r.rapid);const first=v.filter(r=>!r.retake);
+  const latest=all[all.length-1];const dates=all.filter(r=>r.ts).map(r=>r.ts);
+  const firstTs=dates.length?dates[0]:null,lastTs=dates.length?dates[dates.length-1]:null;
+  const pcts=first.filter(r=>r.pctl!=null).map(r=>r.pctl);
+  const recent=pcts.slice(-4),prior=pcts.slice(-8,-4);
+  const trend=(recent.length>=2&&prior.length>=2)?mean(recent)-mean(prior):null;
+  const corr=v.reduce((s,r)=>s+(r.correct||0),0),wr=v.reduce((s,r)=>s+(r.wrong||0),0),sk=v.reduce((s,r)=>s+(r.skipped||0),0);
+  const acc=(corr+wr)?corr/(corr+wr):NaN,attRate=(corr+wr+sk)?(corr+wr)/(corr+wr+sk):NaN;
+  // last 5 non-rapid first attempts for the "recent" numbers
+  const l5=first.slice(-5);const c5=l5.reduce((s,r)=>s+(r.correct||0),0),w5=l5.reduce((s,r)=>s+(r.wrong||0),0);
+  const daysSince=lastTs?Math.round((now-lastTs)/864e5):null;
+  const gaps=[];for(let i=1;i<dates.length;i++)gaps.push((dates[i]-dates[i-1])/864e5);
+  const medGap=gaps.length?median(gaps):null;
+  // topic errors, recency-weighted (half-life ~ 4 tests)
+  const topics={};v.slice().reverse().forEach((r,age)=>{const w=Math.pow(0.84,age);Object.entries(r.topicErrors||{}).forEach(([t,n])=>{topics[t]=(topics[t]||0)+w*(+n||0)})});
+  const sects={};v.forEach(r=>Object.entries(r.sectionErrors||{}).forEach(([t,n])=>{sects[t]=(sects[t]||0)+(+n||0)}));
+  // engagement bucket (Duolingo-style, weekly)
+  let bucket='new';
+  if(all.length>=2){if(daysSince==null)bucket='unknown';else if(daysSince<=7)bucket='current';else if(daysSince<=14)bucket='at-risk';else if(daysSince<=35)bucket='lapsed';else bucket='dormant'}
+  else if(daysSince!=null&&daysSince>14)bucket='one-and-done';
+  // risk flags
+  const flags=[];
+  if(pcts.length>=4&&trend!=null&&trend<=-12)flags.push({k:'decline',s:'r',t:'Percentile down '+fmt(-trend)+' pts'});
+  if(pcts.length>=3){const last=pcts[pcts.length-1],base=mean(pcts.slice(-4,-1));if(base-last>=20)flags.push({k:'crash',s:'r',t:'Latest test '+fmt(last)+'th pct vs '+fmt(base)+'th usual'})}
+  if(l5.length>=3&&(c5+w5)&&c5/(c5+w5)<0.5)flags.push({k:'lowacc',s:'a',t:'Accuracy '+pct(c5/(c5+w5))+' on recent tests — guessing tax'});
+  if(l5.length>=3){const skips=l5.reduce((s,r)=>s+(r.skipped||0),0)/l5.length;const nq=l5.reduce((s,r)=>s+(r.nq||0),0)/l5.length;if(nq&&skips/nq>0.35)flags.push({k:'avoid',s:'a',t:'Skips '+pct(skips/nq)+' of questions'})}
+  if(bucket==='at-risk')flags.push({k:'atrisk',s:'a',t:'No activity for '+daysSince+' days'});
+  if(bucket==='lapsed'||bucket==='dormant')flags.push({k:'gone',s:'r',t:'Inactive '+daysSince+' days'});
+  if(pcts.length>=4&&trend!=null&&trend>=12)flags.push({k:'rising',s:'g',t:'Percentile up '+fmt(trend)+' pts'});
+  const retakes=all.filter(r=>r.retake).length;
+  return [k,{key:k,name:latest.name,pin:latest.pin,batch:latest.batch,n:all.length,nValid:v.length,retakes,firstTs,lastTs,daysSince,medGap,avgPctl:pcts.length?mean(pcts):null,lastPctl:pcts.length?pcts[pcts.length-1]:null,trend,acc,attRate,acc5:(c5+w5)?c5/(c5+w5):NaN,tax5:w5,topics,sects,bucket,flags,rapidN:all.filter(r=>r.rapid).length}];
+ }));
+ S.quality=computeQuality(rows);
+}
+function computeQuality(rows){
+ const c={};rows.forEach(r=>r.flags.forEach(f=>c[f]=(c[f]||0)+1));
+ const retakes=rows.filter(r=>r.retake).length;
+ const dupExact={};rows.forEach(r=>{const k=r.key+'|'+r.testName+'|'+r.score+'|'+(r.ts?Math.round(r.ts.getTime()/60000):'')+'|'+r.secs;dupExact[k]=(dupExact[k]||0)+1});
+ const exactDup=Object.values(dupExact).filter(v=>v>1).reduce((s,v)=>s+v-1,0);
+ const months={};rows.forEach(r=>{if(!r.ts)return;const k=monthKey(r.ts);months[k]=months[k]||{n:0,pq:0};months[k].n++;if(r.sa.length)months[k].pq++});
+ return {flags:c,retakes,exactDup,months,total:rows.length,valid:rows.filter(r=>r.valid).length};
+}
+
+// ───────────────────────────── item analysis ─────────────────────────
+// Uses first valid attempts of one test. Correctness per question is derived
+// from wrongQuestions (1-based) + studentAnswers (answered or not).
+function itemAnalysis(testName){
+ const all=(S.byTest[testName]||[]).filter(r=>!r.retake&&r.valid&&r.sa.length);
+ if(!all.length)return null;
+ const nq=Math.max.apply(null,all.map(r=>r.sa.length));
+ const N=all.length;
+ // per-student correctness matrix
+ const mat=all.map(r=>{const w=new Set(r.wrongQ);const row=[];for(let q=1;q<=nq;q++){const a=r.sa[q-1];row.push(!answered(a)?0:(w.has(q)?0:1))}return row});
+ const totals=mat.map(row=>row.reduce((s,x)=>s+x,0));
+ const order=totals.map((t,i)=>[t,i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+ const k=Math.max(1,Math.round(N*0.27));const upper=new Set(order.slice(0,k)),lower=new Set(order.slice(-k));
+ const mT=mean(totals),sT=sd(totals);
+ const items=[];let sumPQ=0;
+ for(let q=0;q<nq;q++){
+  const col=mat.map(row=>row[q]);const correct=col.reduce((s,x)=>s+x,0);
+  const att=all.filter(r=>answered(r.sa[q])).length;const skip=N-att;
+  const p=correct/N;const pAtt=att?correct/att:NaN;
+  const pU=mean([...upper].map(i=>mat[i][q])),pL=mean([...lower].map(i=>mat[i][q]));const D=pU-pL;
+  // point-biserial
+  const mR=mean(totals.filter((t,i)=>mat[i][q]===1)),mW=mean(totals.filter((t,i)=>mat[i][q]===0));
+  const rpb=(sT>0&&!isNaN(mR)&&!isNaN(mW))?((mR-mW)/sT)*Math.sqrt(p*(1-p)):NaN;
+  sumPQ+=p*(1-p);
+  // distractors
+  const dist={0:0,1:0,2:0,3:0,other:0};const distU={0:0,1:0,2:0,3:0};const keyVotes={0:0,1:0,2:0,3:0};
+  all.forEach((r,i)=>{const a=r.sa[q];if(!answered(a))return;const ix=ansIdx(a);if(ix==null){dist.other++;return}dist[ix]++;if(upper.has(i))distU[ix]++;if(mat[i][q]===1)keyVotes[ix]++});
+  const keyIdx=Object.entries(keyVotes).sort((a,b)=>b[1]-a[1])[0];const key=(keyIdx&&keyIdx[1]>0)?+keyIdx[0]:null;
+  const times=all.map(r=>+r.qt[q]||0).filter(t=>t>0);const tMed=median(times);
+  const rapidGuess=all.filter(r=>answered(r.sa[q])&&(+r.qt[q]||0)>0&&(+r.qt[q])<RAPID_GUESS_SEC).length;
+  // answer changes (only when firstAnswers exist)
+  let chg={rw:0,wr:0,ww:0};all.forEach((r,i)=>{const f=r.firstA[q];const a=r.sa[q];if(!answered(f)||!answered(a)||f===a||key==null)return;const fi=ansIdx(f),ai=ansIdx(a);if(fi===key&&ai!==key)chg.rw++;else if(fi!==key&&ai===key)chg.wr++;else chg.ww++});
+  const flags=[];
+  if(p<0.30)flags.push(['r','hard']);else if(p>0.85)flags.push(['b','easy']);
+  if(!isNaN(D)){if(D<0)flags.push(['r','check key']);else if(D<0.20)flags.push(['a','weak D']);else if(D>=0.40)flags.push(['g','strong D'])}
+  if(key!=null){Object.keys(distU).forEach(ix=>{if(+ix!==key&&distU[ix]>distU[key]&&att>=MIN_N_ITEM)flags.push(['r','top group picks '+'ABCD'[ix]])});Object.keys(dist).forEach(ix=>{if(ix!=='other'&&+ix!==key&&dist[ix]===0&&att>=MIN_N_ITEM)flags.push(['a','dead option '+'ABCD'[ix]])})}
+  if(skip/N>0.5)flags.push(['a','skipped by '+pct(skip/N)]);
+  items.push({q:q+1,N,att,skip,correct,p,pAtt,D,rpb,key,dist,distU,tMed,rapidGuess,chg,flags});
+ }
+ const varT=sT*sT;const kr20=(nq>1&&varT>0)?(nq/(nq-1))*(1-sumPQ/varT):NaN;
+ const sem=(!isNaN(kr20)&&sT)?sT*Math.sqrt(1-kr20):NaN;
+ const tAll=all.map(r=>r.secs).filter(x=>x>0);
+ return {items,N,nq,kr20,sem,mT,sT,totals,tMed:median(tAll),tentative:N<MIN_N_ITEM,hasFirst:all.some(r=>r.firstA.length)};
+}
+
+// ───────────────────────────── charts (inline SVG) ───────────────────
+function barChart(data,opts){ // data [{l,v}], opts {w,h,color,fmt}
+ const w=opts.w||520,h=opts.h||160,P=26,color=opts.color||'var(--gold)';const mx=Math.max(1,...data.map(d=>d.v));
+ const bw=(w-2*P)/Math.max(1,data.length);
+ let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-height:${h}px">`;
+ data.forEach((d,i)=>{const bh=(h-P-14)*(d.v/mx);const x=P+i*bw,y=h-P-bh;s+=`<rect x="${x+1}" y="${y}" width="${Math.max(1,bw-2)}" height="${bh}" rx="2" fill="${d.c||color}" opacity=".85"><title>${esc(d.l)}: ${esc(opts.fmt?opts.fmt(d.v):d.v)}</title></rect>`;
+  if(data.length<=16||i%Math.ceil(data.length/12)===0)s+=`<text x="${x+bw/2}" y="${h-P+11}" text-anchor="middle">${esc(d.l)}</text>`;
+  if(data.length<=16)s+=`<text x="${x+bw/2}" y="${y-3}" text-anchor="middle" style="fill:var(--ink)">${esc(opts.fmt?opts.fmt(d.v):d.v)}</text>`});
+ return s+'</svg>';
+}
+function lineChart(series,opts){ // series [{name,pts:[{x,y}],color}], x categorical labels in opts.labels
+ const w=opts.w||520,h=opts.h||170,P=28;const labels=opts.labels;const n=labels.length;
+ const ys=series.flatMap(s=>s.pts.map(p=>p.y)).filter(y=>y!=null&&!isNaN(y));const mx=opts.max||Math.max(1,...ys),mn=opts.min!=null?opts.min:0;
+ const X=i=>P+i*(w-2*P)/Math.max(1,n-1),Y=v=>h-P-((v-mn)/(mx-mn||1))*(h-2*P);
+ let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-height:${h}px">`;
+ [0,.5,1].forEach(f=>{const v=mn+f*(mx-mn);s+=`<line x1="${P}" x2="${w-P}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(232,228,216,.08)"/><text x="${P-4}" y="${Y(v)+3}" text-anchor="end">${fmt(v,opts.dec||0)}</text>`});
+ series.forEach(sr=>{const pts=sr.pts.map((p,i)=>(p.y==null||isNaN(p.y))?null:[X(i),Y(p.y)]).filter(Boolean);if(pts.length)s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${sr.color||'var(--gold)'}" stroke-width="2" stroke-linejoin="round"/>`;pts.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="${sr.color||'var(--gold)'}"/>`)});
+ labels.forEach((l,i)=>{if(n<=12||i%Math.ceil(n/10)===0)s+=`<text x="${X(i)}" y="${h-P+12}" text-anchor="middle">${esc(l)}</text>`});
+ return s+'</svg>';
+}
+function hist(values,bins,max){const b=new Array(bins).fill(0);values.forEach(v=>{const i=clamp(Math.floor(v/max*bins),0,bins-1);b[i]++});return b.map((v,i)=>({l:Math.round(i*max/bins)+'',v}))}
+function heatColor(v,mx){if(!v)return 'rgba(232,228,216,.04)';const t=clamp(v/(mx||1),0,1);return `rgba(192,${Math.round(150-90*t)},${Math.round(80-40*t)},${0.15+0.6*t})`}
+
+// ───────────────────────────── views ─────────────────────────────
+function render(){
+ const main=document.getElementById('main');
+ document.getElementById('hdrRight').innerHTML=S.pin?`<span>${S.rows.length} submissions · ${Object.keys(S.stus).length} students · ${S.tests.length} tests${S.raw&&S.raw.legacy?' · legacy feed':''}</span><button class="btn sm" onclick="reload()">Reload</button><button class="btn sm" onclick="logout()">Logout</button>`:'';
+ if(!S.pin){document.getElementById('nav').style.display='none';main.innerHTML=`<div class="login"><h2>Analytics</h2><p>Admin PIN only. Everything is computed in your browser from the tracker sheet; nothing is stored.</p><div class="lbl">Admin PIN</div><input id="pinIn" placeholder="IMS##########" autocomplete="off"><div class="err" id="pinErr"></div><button class="btn gold" style="width:100%;margin-top:8px" onclick="doLogin()">Open analytics</button></div>`;const el=document.getElementById('pinIn');el.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});el.focus();return}
+ if(!S.raw){main.innerHTML=`<div class="loading"><div class="spin"></div><div>${esc(S.loadNote||'Loading…')}</div><div class="hint">5,000+ rows with per-question data take 10–20 s from Apps Script</div></div>`;return}
+ const nav=document.getElementById('nav');nav.style.display='flex';
+ const tabs=[['overview','Overview'],['tests','Tests & items'],['students','Students'],['topics','Topics'],['quality','Data quality']];
+ nav.innerHTML=tabs.map(([k,l])=>`<button class="${S.view===k?'on':''}" onclick="S.view='${k}';render()">${l}</button>`).join('');
+ main.innerHTML=({overview:viewOverview,tests:viewTests,students:viewStudents,topics:viewTopics,quality:viewQuality})[S.view]();
+ renderModal();
+}
+function batchOptions(sel){const bs=[...new Set(S.rows.map(r=>r.batch))].sort();return `<select onchange="S.batchSel=this.value;render()"><option value="All"${sel==='All'?' selected':''}>All batches</option>${bs.map(b=>`<option${b===sel?' selected':''}>${esc(b)}</option>`).join('')}</select>`}
+function inBatch(r){return S.batchSel==='All'||r.batch===S.batchSel}
+
+// OVERVIEW
+function viewOverview(){
+ const rows=S.rows.filter(inBatch);
+ const months=[...new Set(rows.filter(r=>r.ts).map(r=>monthKey(r.ts)))].sort();
+ const active=months.map(m=>({l:m.slice(2),v:new Set(rows.filter(r=>r.ts&&monthKey(r.ts)===m).map(r=>r.key)).size}));
+ const subs=months.map(m=>({l:m.slice(2),v:rows.filter(r=>r.ts&&monthKey(r.ts)===m).length}));
+ const newStu=months.map(m=>({l:m.slice(2),v:Object.values(S.stus).filter(s=>s.firstTs&&monthKey(s.firstTs)===m&&(S.batchSel==='All'||s.batch===S.batchSel)).length}));
+ // cohort retention: first month × months since
+ const cohorts={};Object.values(S.stus).filter(s=>s.firstTs&&(S.batchSel==='All'||s.batch===S.batchSel)).forEach(s=>{const c=monthKey(s.firstTs);cohorts[c]=cohorts[c]||{n:0,act:{}};cohorts[c].n++;const act=new Set((S.byStu[s.key]||[]).filter(r=>r.ts).map(r=>monthKey(r.ts)));act.forEach(m=>{const d=(+m.slice(0,4)-+c.slice(0,4))*12+(+m.slice(5)-+c.slice(5));cohorts[c].act[d]=(cohorts[c].act[d]||0)+1})});
+ const cks=Object.keys(cohorts).sort();const maxD=Math.max(0,...cks.map(c=>Math.max(0,...Object.keys(cohorts[c].act).map(Number))));
+ let ret=`<div class="scroll"><table><thead><tr><th>Cohort (first test)</th><th>Students</th>${Array.from({length:maxD+1},(_,d)=>`<th>M+${d}</th>`).join('')}</tr></thead><tbody>`;
+ cks.forEach(c=>{ret+=`<tr><td class="mono">${c}</td><td class="mono">${cohorts[c].n}</td>${Array.from({length:maxD+1},(_,d)=>{const v=cohorts[c].act[d]||0;const f=v/cohorts[c].n;const future=(+c.slice(0,4)*12+ +c.slice(5)+d)>(S.dataEnd.getFullYear()*12+S.dataEnd.getMonth()+1);return `<td style="background:${future?'transparent':heatColor(f,1)};text-align:center" class="mono">${future?'':(d===0?'100%':pct(f))}</td>`}).join('')}</tr>`});
+ ret+='</tbody></table></div>';
+ // engagement buckets
+ const bk={};Object.values(S.stus).filter(s=>S.batchSel==='All'||s.batch===S.batchSel).forEach(s=>bk[s.bucket]=(bk[s.bucket]||0)+1);
+ const bkOrder=[['current','Active (≤7 d)','g'],['at-risk','At risk (8–14 d)','a'],['lapsed','Lapsed (15–35 d)','a'],['dormant','Dormant (>35 d)','r'],['one-and-done','One test, gone','r'],['new','New (1 test, recent)','b']];
+ // funnel from usage log
+ let funnel='';
+ if(S.usage&&S.usage.rows&&S.usage.rows.length){
+  const u=S.usage.rows.map(x=>({ts:new Date(x.tsIso),type:x.type,page:x.page,pin:x.pin})).filter(x=>!isNaN(x.ts));
+  const um=[...new Set(u.map(x=>monthKey(x.ts)))].sort();
+  const rowsF=um.map(m=>{const inM=u.filter(x=>monthKey(x.ts)===m);const visits=inM.filter(x=>x.type==='visit').length,opens=inM.filter(x=>x.type==='open').length;const subsM=S.rows.filter(r=>r.ts&&monthKey(r.ts)===m).length;const vaultOpens=inM.filter(x=>x.type==='open'&&/vault/i.test(x.page)).length;const testOpens=opens-vaultOpens-inM.filter(x=>x.type==='open'&&/tracker|dashboard|analytics/i.test(x.page)).length;return {m,visits,opens,vaultOpens,testOpens,subsM,conv:testOpens?subsM/testOpens:NaN}});
+  const pages={};u.filter(x=>x.type==='open').forEach(x=>pages[x.page]=(pages[x.page]||0)+1);const topPages=Object.entries(pages).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  funnel=`<div class="card"><h3>Funnel · homepage visits → test opens → submissions <span class="n">Usage_Log since Sep 2026</span></h3><div class="scroll"><table><thead><tr><th>Month</th><th>Visits</th><th>All opens</th><th>Test opens</th><th>Vault opens</th><th>Submissions</th><th>Open → submit</th></tr></thead><tbody>${rowsF.map(r=>`<tr><td class="mono">${r.m}</td><td class="mono">${r.visits}</td><td class="mono">${r.opens}</td><td class="mono">${r.testOpens}</td><td class="mono">${r.vaultOpens}</td><td class="mono">${r.subsM}</td><td class="mono">${pct(r.conv)}</td></tr>`).join('')}</tbody></table></div><div class="note">Open → submit below ~60% means students open tests and leave: check the window, the login gate, or the length. Vault opens are shown separately because the Vault is the most-used page on the portal.</div><details><summary>Most-opened pages</summary><table>${topPages.map(([p,n])=>`<tr><td>${esc(p)}</td><td class="mono">${n}</td></tr>`).join('')}</table></details></div>`;
+ }
+ const totalStu=Object.values(S.stus).filter(s=>S.batchSel==='All'||s.batch===S.batchSel).length;
+ const oneDone=Object.values(S.stus).filter(s=>(S.batchSel==='All'||s.batch===S.batchSel)&&s.n===1).length;
+ const activeNow=bk.current||0;
+ return `<div class="row">${batchOptions(S.batchSel)}<span class="hint">data to ${S.dataEnd.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span></div>
+ <div class="grid g4" style="margin-bottom:12px">
+  <div class="stat"><div class="l">Students ever</div><div class="v">${totalStu}</div><div class="s">${oneDone} took exactly one test (${pct(oneDone/Math.max(1,totalStu))})</div></div>
+  <div class="stat"><div class="l">Active last 7 days</div><div class="v">${activeNow}</div><div class="s">${bk['at-risk']||0} at risk · ${(bk.lapsed||0)+(bk.dormant||0)} lapsed or dormant</div></div>
+  <div class="stat"><div class="l">Submissions</div><div class="v">${rows.length}</div><div class="s">${rows.filter(r=>r.retake).length} retakes · ${rows.filter(r=>!r.valid).length} excluded as invalid</div></div>
+  <div class="stat"><div class="l">Median tests per student</div><div class="v">${fmt(median(Object.values(S.stus).filter(s=>S.batchSel==='All'||s.batch===S.batchSel).map(s=>s.n)))}</div><div class="s">mean ${fmt(mean(Object.values(S.stus).filter(s=>S.batchSel==='All'||s.batch===S.batchSel).map(s=>s.n)),1)}</div></div>
+ </div>
+ <div class="grid g2" style="margin-bottom:12px">
+  <div class="card"><h3>Active students by month <span class="n">distinct PINs with ≥1 submission</span></h3>${barChart(active,{h:170})}</div>
+  <div class="card"><h3>Submissions and new students by month</h3>${lineChart([{name:'submissions',pts:subs.map(d=>({y:d.v})),color:'var(--gold)'},{name:'new',pts:newStu.map(d=>({y:d.v})),color:'var(--blue)'}],{labels:subs.map(d=>d.l),h:170})}<div class="note"><span style="color:var(--gold)">■</span> submissions &nbsp; <span style="color:var(--blue)">■</span> first-time students</div></div>
+ </div>
+ <div class="card" style="margin-bottom:12px"><h3>Cohort retention <span class="n">share of each first-month cohort active in later months</span></h3>${ret}<div class="note">Read across a row: of the students who started in that month, what share came back one, two, three months later. The drop between M+0 and M+1 is the number that matters most for Camp Verbal — it is the "did they come back once" rate.</div></div>
+ <div class="grid g2" style="margin-bottom:12px">
+  <div class="card"><h3>Engagement buckets <span class="n">by days since last submission</span></h3><table>${bkOrder.map(([k,l,c])=>`<tr><td><span class="tag ${c}">${l}</span></td><td class="mono" style="text-align:right">${bk[k]||0}</td><td style="width:45%"><div class="bar"><i style="width:${100*(bk[k]||0)/Math.max(1,totalStu)}%"></i></div></td></tr>`).join('')}</table><div class="note">The dropout research says login frequency and the gap between sessions predict leaving far better than scores do. "At risk" is the list to message this week.</div></div>
+  ${funnel||'<div class="card"><h3>Funnel</h3><div class="empty">Usage_Log not available (needs Apps Script v10.7).</div></div>'}
+ </div>`;
+}
+
+// TESTS
+function viewTests(){
+ const tests=S.tests;if(!tests.length)return '<div class="empty">No tests.</div>';
+ if(!S.testSel||!S.byTest[S.testSel])S.testSel=tests[0].name;
+ const T=tests.find(t=>t.name===S.testSel);
+ const IA=itemAnalysis(T.name);
+ const first=S.byTest[T.name].filter(r=>!r.retake&&r.valid);
+ const scores=first.map(r=>r.score);
+ const h=hist(scores,12,T.max+1);
+ const accs=first.map(r=>r.acc).filter(x=>!isNaN(x)),atts=first.map(r=>r.attRate).filter(x=>!isNaN(x));
+ const summary=`<div class="grid g4" style="margin-bottom:12px">
+  <div class="stat"><div class="l">First attempts</div><div class="v">${T.nFirst}</div><div class="s">${T.n-T.nFirst} retakes/invalid excluded</div></div>
+  <div class="stat"><div class="l">Mean · SD</div><div class="v">${fmt(T.mean,1)}</div><div class="s">SD ${fmt(T.sd,1)} · median ${fmt(T.median)} · max ${T.max}</div></div>
+  <div class="stat"><div class="l">Accuracy · attempt rate</div><div class="v">${pct(median(accs))}</div><div class="s">median attempt rate ${pct(median(atts))}</div></div>
+  <div class="stat"><div class="l">Reliability (KR-20)</div><div class="v">${IA?fmt(IA.kr20,2):'–'}</div><div class="s">${IA?'SEM ±'+fmt(IA.sem,1)+' marks · '+(IA.kr20>=0.8?'good':IA.kr20>=0.7?'acceptable':IA.kr20>=0.6?'weak':'poor')+(IA.tentative?' · tentative (n<'+MIN_N_ITEM+')':''):'needs per-question data'}</div></div>
+ </div>`;
+ let itemsHtml='';
+ if(IA){
+  const sortK=S.sort.items||'q';
+  const items=IA.items.slice().sort((a,b)=>{const k=sortK;const av=a[k],bv=b[k];if(k==='q')return a.q-b.q;return (isNaN(bv)?-9:bv)-(isNaN(av)?-9:av)});
+  const th=(k,l)=>`<th class="${sortK===k?'sorted':''}" onclick="S.sort.items='${k}';render()">${l}</th>`;
+  itemsHtml=`<div class="card" style="margin-bottom:12px"><h3>Item analysis <span class="n">n=${IA.N} first attempts · ${IA.nq} questions${IA.tentative?' · TENTATIVE, n below '+MIN_N_ITEM:''}</span><button class="btn sm" style="margin-left:auto" onclick="exportItems()">CSV</button></h3>
+  <div class="scroll"><table><thead><tr>${th('q','Q')}${th('p','p (correct/N)')}${th('pAtt','acc. if attempted')}${th('skip','skipped')}${th('D','Discrim. D')}${th('rpb','r<sub>pb</sub>')}<th>Key?</th><th>A · B · C · D (top 27%)</th>${th('tMed','median time')}${th('rapidGuess','rapid guesses')}${IA.hasFirst?'<th>Changed R→W / W→R</th>':''}<th>Flags</th></tr></thead><tbody>
+  ${items.map(it=>`<tr><td class="mono">${it.q}</td><td class="mono"><span class="pill ${it.p>0.85?'hi':it.p<0.3?'lo':'mid'}">${pct(it.p)}</span></td><td class="mono">${pct(it.pAtt)}</td><td class="mono">${it.skip}</td><td class="mono" style="color:${it.D<0?'var(--red)':it.D<0.2?'var(--amber)':it.D>=0.4?'var(--green)':'inherit'}">${fmt(it.D,2)}</td><td class="mono">${fmt(it.rpb,2)}</td><td class="mono">${it.key==null?'?':'ABCD'[it.key]}</td><td class="mono">${[0,1,2,3].map(ix=>`<span style="${ix===it.key?'color:var(--green);font-weight:600':''}">${it.dist[ix]}<span style="opacity:.5">/${it.distU[ix]}</span></span>`).join(' · ')}</td><td class="mono">${fmtSecs(it.tMed)}</td><td class="mono">${it.rapidGuess||''}</td>${IA.hasFirst?`<td class="mono">${it.chg.rw} / ${it.chg.wr}</td>`:''}<td>${it.flags.map(f=>`<span class="tag ${f[0]}">${f[1]}</span>`).join('')}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="note"><b>p</b> = share of all first attempts that got it right (skips count as wrong). UW/Canvas bands: &lt;30% hard, &gt;85% easy, ~74% ideal for 4 options. <b>D</b> = p(top 27% by total) − p(bottom 27%): ≥0.40 very good, 0.20–0.39 fair, &lt;0.20 weak, negative = the key may be wrong or the item misleads strong students. <b>r<sub>pb</sub></b> = point-biserial item–total correlation (≥0.20 acceptable). <b>Key?</b> is inferred from what correct students chose. <b>A·B·C·D</b> shows how many picked each option, and after the slash how many of the top-27% group did — a distractor the top group prefers over the key is a problem item. <b>Rapid guesses</b> = answered in under ${RAPID_GUESS_SEC}s. Below n=${MIN_N_ITEM} treat every number as a hint, not a verdict.</div></div>`;
+ }else itemsHtml=`<div class="card" style="margin-bottom:12px"><h3>Item analysis</h3><div class="empty">No per-question data for this test (older tests before July 2026 did not send answers).</div></div>`;
+ // time vs score scatter (per student)
+ const sc=first.filter(r=>r.secs>0).map(r=>({x:r.secs/60,y:r.pctScore*100,name:r.name}));
+ let scatter='';
+ if(sc.length>=5){const w=520,h=200,P=30;const mx=Math.max(...sc.map(p=>p.x))||1;scatter=`<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-height:${h}px">${[0,25,50,75,100].map(v=>`<line x1="${P}" x2="${w-P}" y1="${h-P-(v/100)*(h-2*P)}" y2="${h-P-(v/100)*(h-2*P)}" stroke="rgba(232,228,216,.08)"/><text x="${P-4}" y="${h-P-(v/100)*(h-2*P)+3}" text-anchor="end">${v}%</text>`).join('')}${sc.map(p=>`<circle cx="${P+(p.x/mx)*(w-2*P)}" cy="${h-P-(p.y/100)*(h-2*P)}" r="3.5" fill="var(--gold)" opacity=".7"><title>${esc(p.name)} · ${fmt(p.x,1)} min · ${fmt(p.y)}%</title></circle>`).join('')}<text x="${w/2}" y="${h-4}" text-anchor="middle">minutes taken</text></svg>`}
+ return `<div class="row"><select onchange="S.testSel=this.value;S.sort.items='q';render()">${tests.map(t=>`<option${t.name===S.testSel?' selected':''}>${esc(t.name)}</option>`).join('')}</select><span class="hint">${T.last?'last taken '+T.last.toLocaleDateString('en-IN',{day:'numeric',month:'short'}):''}${T.rapid?' · rapid / adaptive':''}</span><button class="btn sm" style="margin-left:auto" onclick="exportAttempts()">All attempts CSV</button></div>
+ ${summary}
+ <div class="grid g2" style="margin-bottom:12px">
+  <div class="card"><h3>Score distribution <span class="n">first attempts</span></h3>${barChart(h,{h:170})}</div>
+  <div class="card"><h3>Time taken vs score</h3>${scatter||'<div class="empty">Not enough timed attempts.</div>'}<div class="note">Dots low-left are rushing; dots low-right spent the time and still scored low — the ones who need teaching, not pacing advice.</div></div>
+ </div>
+ ${itemsHtml}
+ <div class="card"><h3>Leaderboard <span class="n">first attempts · percentile within this test</span></h3><div class="scroll"><table><thead><tr><th>#</th><th>Name</th><th>Batch</th><th>Score</th><th>Pctl</th><th>✓</th><th>✗</th><th>—</th><th>Acc.</th><th>Time</th></tr></thead><tbody>${first.slice().sort((a,b)=>b.score-a.score).map((r,i)=>`<tr class="click" onclick="openStu('${esc(r.key)}')"><td class="mono">${i+1}</td><td>${esc(r.name)}</td><td class="mono">${esc(r.batch)}</td><td class="mono">${r.score}/${r.maxMarks}</td><td class="mono">${r.pctl==null?'–':fmt(r.pctl)}</td><td class="mono">${r.correct}</td><td class="mono">${r.wrong}</td><td class="mono">${r.skipped}</td><td class="mono">${pct(r.acc)}</td><td class="mono">${fmtSecs(r.secs)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function exportItems(){const IA=itemAnalysis(S.testSel);if(!IA)return;const rows=[['test','q','N','attempted','skipped','correct','p','acc_if_attempted','D','rpb','key','A','B','C','D','A_top','B_top','C_top','D_top','median_secs','rapid_guesses','flags']];IA.items.forEach(it=>rows.push([S.testSel,it.q,it.N,it.att,it.skip,it.correct,fmt(it.p,3),fmt(it.pAtt,3),fmt(it.D,3),fmt(it.rpb,3),it.key==null?'':'ABCD'[it.key],it.dist[0],it.dist[1],it.dist[2],it.dist[3],it.distU[0],it.distU[1],it.distU[2],it.distU[3],fmt(it.tMed),it.rapidGuess,it.flags.map(f=>f[1]).join('; ')]));dlCSV('items_'+S.testSel.replace(/[^\w]+/g,'_')+'.csv',rows)}
+function exportAttempts(){const rows=[['timestamp','test','name','pin','batch','score','max','correct','wrong','skipped','secs','attempt_no','valid','flags','pctl','z']];S.rows.forEach(r=>rows.push([r.ts?r.ts.toISOString():'',r.testName,r.name,r.pin,r.batch,r.score,r.maxMarks,r.correct,r.wrong,r.skipped,r.secs,r.attemptNo,r.valid?1:0,r.flags.join(';'),r.pctl==null?'':fmt(r.pctl,1),r.z==null?'':fmt(r.z,2)]));dlCSV('attempts_clean.csv',rows)}
+
+// STUDENTS
+function viewStudents(){
+ const sortK=S.sort.stu||'flags';
+ let list=Object.values(S.stus).filter(s=>(S.batchSel==='All'||s.batch===S.batchSel)&&(!S.filterStu||(s.name+' '+s.pin+' '+s.batch).toLowerCase().includes(S.filterStu.toLowerCase())));
+ const sev=s=>s.flags.reduce((m,f)=>Math.max(m,f.s==='r'?3:f.s==='a'?2:f.s==='g'?1:0),0);
+ list.sort((a,b)=>{if(sortK==='flags')return sev(b)-sev(a)||(b.lastTs||0)-(a.lastTs||0);if(sortK==='name')return a.name.localeCompare(b.name);const av=a[sortK],bv=b[sortK];return ((bv==null||isNaN(bv))?-1e9:bv)-((av==null||isNaN(av))?-1e9:av)});
+ const th=(k,l)=>`<th class="${sortK===k?'sorted':''}" onclick="S.sort.stu='${k}';render()">${l}</th>`;
+ const red=list.filter(s=>sev(s)===3).length,amb=list.filter(s=>sev(s)===2).length;
+ return `<div class="row">${batchOptions(S.batchSel)}<input placeholder="search name / PIN" value="${esc(S.filterStu)}" style="width:220px" oninput="S.filterStu=this.value;render();this.focus();this.setSelectionRange(this.value.length,this.value.length)"><span class="hint">${list.length} students · <span style="color:var(--red)">${red} urgent</span> · <span style="color:var(--amber)">${amb} watch</span></span><button class="btn sm" style="margin-left:auto" onclick="exportStudents()">CSV</button></div>
+ <div class="card"><div class="scroll"><table><thead><tr>${th('name','Name')}<th>Batch</th>${th('n','Tests')}${th('avgPctl','Avg pctl')}${th('lastPctl','Last pctl')}${th('trend','Trend')}${th('acc','Accuracy')}${th('attRate','Attempt rate')}${th('daysSince','Days since')}${th('medGap','Median gap')}${th('flags','Flags')}</tr></thead><tbody>
+ ${list.map(s=>`<tr class="click" onclick="openStu('${esc(s.key)}')"><td>${esc(s.name)}</td><td class="mono">${esc(s.batch)}</td><td class="mono">${s.n}${s.retakes?`<span style="opacity:.5"> +${s.retakes}r</span>`:''}</td><td class="mono">${s.avgPctl==null?'–':fmt(s.avgPctl)}</td><td class="mono">${s.lastPctl==null?'–':fmt(s.lastPctl)}</td><td class="mono" style="color:${s.trend==null?'inherit':s.trend>=5?'var(--green)':s.trend<=-5?'var(--red)':'inherit'}">${s.trend==null?'–':(s.trend>0?'+':'')+fmt(s.trend)}</td><td class="mono">${pct(s.acc)}</td><td class="mono">${pct(s.attRate)}</td><td class="mono">${s.daysSince==null?'–':s.daysSince}</td><td class="mono">${s.medGap==null?'–':fmt(s.medGap)+'d'}</td><td>${s.flags.map(f=>`<span class="tag ${f.s}">${esc(f.t)}</span>`).join('')||'<span class="tag">steady</span>'}</td></tr>`).join('')}
+ </tbody></table></div>
+ <div class="note"><b>Pctl</b> = percentile within each test's cohort (first attempts), so a 40-mark test and a 180-mark test compare fairly. <b>Trend</b> = mean percentile of the last 4 tests minus the 4 before — ±12 points is the flag threshold, so one bad day does not trigger it. <b>Attempt rate</b> under ~70% with accuracy over 70% means the student is leaving marks on the table; accuracy under 50% means attempts are costing marks under +4/−1 (break-even is 20% per attempt, but sustained 50% means guessing). <b>Days since</b> and <b>gap</b> are the dropout predictors.</div></div>`;
+}
+function exportStudents(){const rows=[['name','pin','batch','tests','retakes','avg_pctl','last_pctl','trend','accuracy','attempt_rate','days_since','median_gap_days','bucket','flags']];Object.values(S.stus).forEach(s=>rows.push([s.name,s.pin,s.batch,s.n,s.retakes,fmt(s.avgPctl,1),fmt(s.lastPctl,1),fmt(s.trend,1),fmt(s.acc,3),fmt(s.attRate,3),s.daysSince,fmt(s.medGap,1),s.bucket,s.flags.map(f=>f.t).join('; ')]));dlCSV('students.csv',rows)}
+function openStu(key){S.modal={stu:key};render()}
+function closeModal(){S.modal=null;render()}
+function renderModal(){
+ const root=document.getElementById('modalRoot');if(!S.modal){root.innerHTML='';return}
+ const s=S.stus[S.modal.stu];const all=(S.byStu[S.modal.stu]||[]);if(!s){root.innerHTML='';return}
+ const nonRapid=all.filter(r=>!r.rapid&&r.valid);
+ const pts=nonRapid.filter(r=>!r.retake).map(r=>({y:r.pctl}));
+ const labels=nonRapid.filter(r=>!r.retake).map(r=>r.ts?r.ts.toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'');
+ const topics=Object.entries(s.topics).sort((a,b)=>b[1]-a[1]).slice(0,8);const mxT=topics.length?topics[0][1]:1;
+ // answer-change summary across tests with firstAnswers
+ let chg=null;const withFirst=all.filter(r=>r.firstA.length&&r.sa.length);
+ if(withFirst.length){chg={rw:0,wr:0,ww:0,n:0};withFirst.forEach(r=>{const IA=itemAnalysis(r.testName);if(!IA)return;r.sa.forEach((a,q)=>{const f=r.firstA[q];const key=IA.items[q]&&IA.items[q].key;if(!answered(f)||!answered(a)||f===a||key==null)return;chg.n++;const fi=ansIdx(f),ai=ansIdx(a);if(fi===key&&ai!==key)chg.rw++;else if(fi!==key&&ai===key)chg.wr++;else chg.ww++})})}
+ root.innerHTML=`<div class="modalwrap" onclick="if(event.target===this)closeModal()"><div class="modal">
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h2>${esc(s.name)}</h2><span class="mono" style="color:var(--mut)">${esc(s.batch)} · ${esc(s.pin)}</span><span class="tag ${s.bucket==='current'?'g':/risk|lapsed|dormant|one/.test(s.bucket)?'r':'b'}">${s.bucket}</span><button class="btn sm" style="margin-left:auto" onclick="closeModal()">Close</button></div>
+  <div style="margin:8px 0 12px">${s.flags.map(f=>`<span class="tag ${f.s}">${esc(f.t)}</span>`).join('')}</div>
+  <div class="grid g4" style="margin-bottom:12px">
+   <div class="stat"><div class="l">Tests</div><div class="v">${s.n}</div><div class="s">${s.rapidN} rapid · ${s.retakes} retakes · first ${s.firstTs?s.firstTs.toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'–'}</div></div>
+   <div class="stat"><div class="l">Average percentile</div><div class="v">${s.avgPctl==null?'–':fmt(s.avgPctl)}</div><div class="s">last ${s.lastPctl==null?'–':fmt(s.lastPctl)} · trend ${s.trend==null?'–':(s.trend>0?'+':'')+fmt(s.trend)}</div></div>
+   <div class="stat"><div class="l">Accuracy · attempt rate</div><div class="v">${pct(s.acc)}</div><div class="s">attempts ${pct(s.attRate)} · recent accuracy ${pct(s.acc5)}</div></div>
+   <div class="stat"><div class="l">Rhythm</div><div class="v">${s.medGap==null?'–':fmt(s.medGap)+'d'}</div><div class="s">median gap between tests · last seen ${s.daysSince==null?'–':s.daysSince+' d ago'}</div></div>
+  </div>
+  <div class="grid g2" style="margin-bottom:12px">
+   <div class="card"><h3>Percentile over time <span class="n">first attempts, non-rapid</span></h3>${pts.length>=2?lineChart([{pts,color:'var(--gold)'}],{labels,h:160,max:100}):'<div class="empty">Fewer than two ranked tests.</div>'}</div>
+   <div class="card"><h3>Where the errors are <span class="n">topic errors, recent tests weighted more</span></h3>${topics.length?`<table>${topics.map(([t,v])=>`<tr><td>${esc(t)}</td><td style="width:50%"><div class="bar"><i style="width:${100*v/mxT}%"></i></div></td><td class="mono">${fmt(v,1)}</td></tr>`).join('')}</table>`:'<div class="empty">No topic tags yet.</div>'}${chg&&chg.n?`<div class="note"><b>Changed answers:</b> right→wrong ${chg.rw} · wrong→right ${chg.wr} · wrong→wrong ${chg.ww}. ${chg.rw>chg.wr?'Second-guessing is costing marks — first instinct is better for this student.':'Changes are net positive — reviewing flagged questions works for this student.'}</div>`:''}</div>
+  </div>
+  <div class="card"><h3>All attempts</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Test</th><th>Score</th><th>Pctl</th><th>✓</th><th>✗</th><th>—</th><th>Acc.</th><th>Time</th><th></th></tr></thead><tbody>${all.slice().reverse().map(r=>`<tr><td class="mono">${r.ts?r.ts.toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'–'}</td><td>${esc(r.testName)}${r.retake?' <span class="tag">retake '+r.attemptNo+'</span>':''}</td><td class="mono">${r.score}/${r.maxMarks}</td><td class="mono">${r.pctl==null?'–':fmt(r.pctl)}</td><td class="mono">${r.correct}</td><td class="mono">${r.wrong}</td><td class="mono">${r.skipped}</td><td class="mono">${pct(r.acc)}</td><td class="mono">${fmtSecs(r.secs)}</td><td>${r.flags.map(f=>`<span class="tag a">${f}</span>`).join('')}</td></tr>`).join('')}</tbody></table></div></div>
+ </div></div>`;
+}
+
+// TOPICS
+function viewTopics(){
+ const rows=S.rows.filter(r=>r.valid&&!r.rapid);
+ const batches=[...new Set(rows.map(r=>r.batch))].sort();
+ const topics={};rows.forEach(r=>Object.entries(r.topicErrors||{}).forEach(([t,n])=>{topics[t]=(topics[t]||0)+(+n||0)}));
+ const topTopics=Object.entries(topics).sort((a,b)=>b[1]-a[1]).slice(0,18).map(x=>x[0]);
+ if(!topTopics.length)return '<div class="empty">No topic tags in the data.</div>';
+ // errors per 100 attempts by batch × topic
+ const cell={};const attB={};rows.forEach(r=>{attB[r.batch]=(attB[r.batch]||0)+r.attempted;Object.entries(r.topicErrors||{}).forEach(([t,n])=>{cell[r.batch+'|'+t]=(cell[r.batch+'|'+t]||0)+(+n||0)})});
+ const vals=[];batches.forEach(b=>topTopics.forEach(t=>{const v=attB[b]?100*(cell[b+'|'+t]||0)/attB[b]:0;cell[b+'|'+t+'|r']=v;vals.push(v)}));const mx=Math.max(...vals,1);
+ const cols=`90px repeat(${topTopics.length},minmax(44px,1fr))`;
+ let g=`<div class="heat" style="grid-template-columns:${cols}"><div></div>${topTopics.map(t=>`<div class="h" title="${esc(t)}">${esc(t.length>9?t.slice(0,8)+'…':t)}</div>`).join('')}`;
+ batches.forEach(b=>{g+=`<div class="h">${esc(b)}</div>`+topTopics.map(t=>{const v=cell[b+'|'+t+'|r'];return `<div class="c" style="background:${heatColor(v,mx)}" title="${esc(b)} · ${esc(t)} · ${fmt(v,1)} errors per 100 attempts">${v?fmt(v,1):''}</div>`}).join('')});
+ g+='</div>';
+ const sec={};rows.forEach(r=>Object.entries(r.sectionErrors||{}).forEach(([t,n])=>{sec[t]=(sec[t]||0)+(+n||0)}));const secTop=Object.entries(sec).sort((a,b)=>b[1]-a[1]).slice(0,10);const mxS=secTop.length?secTop[0][1]:1;
+ return `<div class="card" style="margin-bottom:12px"><h3>Cohort error heat-map <span class="n">errors per 100 attempted questions · batch × topic</span></h3><div class="scroll">${g}</div><div class="note">Darker = more errors relative to how much that batch attempts. Read down a column to see which batch needs a topic re-taught; read across a row to plan a batch's revision order. Topic labels come from the test files' format tags, so older tests and project-generated tests use slightly different vocabularies.</div></div>
+ <div class="card"><h3>Section errors overall</h3><table>${secTop.map(([t,v])=>`<tr><td>${esc(t)}</td><td style="width:50%"><div class="bar"><i style="width:${100*v/mxS}%"></i></div></td><td class="mono">${v}</td></tr>`).join('')}</table></div>`;
+}
+
+// QUALITY
+function viewQuality(){
+ const q=S.quality;const f=q.flags;
+ const ms=Object.keys(q.months).sort();
+ const bad=S.rows.filter(r=>!r.valid||r.flags.length).slice(0,200);
+ return `<div class="grid g4" style="margin-bottom:12px">
+  <div class="stat"><div class="l">Rows</div><div class="v">${q.total}</div><div class="s">${q.valid} used for statistics</div></div>
+  <div class="stat"><div class="l">Retakes</div><div class="v">${q.retakes}</div><div class="s">later attempts of the same test — kept, but excluded from cohort stats</div></div>
+  <div class="stat"><div class="l">Exact duplicates</div><div class="v">${q.exactDup}</div><div class="s">same student, test, score, minute — a double-submit (v10.7 blocks these)</div></div>
+  <div class="stat"><div class="l">Per-question data</div><div class="v">${pct(S.rows.filter(r=>r.sa.length).length/Math.max(1,q.total))}</div><div class="s">rows carrying answers and times</div></div>
+ </div>
+ <div class="grid g2" style="margin-bottom:12px">
+  <div class="card"><h3>Flags</h3><table>${Object.entries(f).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td><span class="tag ${/abandon|impossible|bad-pin|mismatch|coerced/.test(k)?'r':'a'}">${k}</span></td><td class="mono">${v}</td><td style="font-size:12px;color:var(--mut)">${({'abandoned':'fewer than '+Math.round(ABANDON_FRAC*100)+'% of questions attempted — excluded','impossible-time':'under '+RAPID_GUESS_SEC+' s per attempted question — excluded','no-time':'time missing or unreadable','no-per-question':'no answers/times (pre-July 2026 tests)','no-timestamp':'timestamp unreadable','batch-coerced':'Sheets turned the batch code into a number (fixed in v10.7)','bad-pin':'PIN not in STU/IMS + 10 digits — excluded','score-mismatch':'score ≠ 4×correct − wrong on a 180-mark test'})[k]||''}</td></tr>`).join('')}</table></div>
+  <div class="card"><h3>Per-question coverage by month</h3><table><thead><tr><th>Month</th><th>Rows</th><th>With answers</th><th></th></tr></thead><tbody>${ms.map(m=>`<tr><td class="mono">${m}</td><td class="mono">${q.months[m].n}</td><td class="mono">${q.months[m].pq}</td><td style="width:40%"><div class="bar"><i style="width:${100*q.months[m].pq/Math.max(1,q.months[m].n)}%"></i></div></td></tr>`).join('')}</tbody></table></div>
+ </div>
+ <div class="card"><h3>Flagged rows <span class="n">first ${bad.length}</span></h3><div class="scroll"><table><thead><tr><th>Row</th><th>Date</th><th>Name</th><th>Batch</th><th>Test</th><th>Score</th><th>✓/✗/—</th><th>Time</th><th>Flags</th></tr></thead><tbody>${bad.map(r=>`<tr><td class="mono">${r.row||''}</td><td class="mono">${r.ts?r.ts.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'2-digit'}):'–'}</td><td>${esc(r.name)}</td><td class="mono">${esc(r.batch)}</td><td>${esc(r.testName)}</td><td class="mono">${r.score}</td><td class="mono">${r.correct}/${r.wrong}/${r.skipped}</td><td class="mono">${fmtSecs(r.secs)}</td><td>${r.flags.map(x=>`<span class="tag a">${x}</span>`).join('')}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+// ───────────────────────────── auth / boot ─────────────────────────────
+function doLogin(){const pin=(document.getElementById('pinIn').value||'').trim().toUpperCase();if(!PIN_REGEX.test(pin)||ADMIN_PINS.indexOf(pin)===-1){document.getElementById('pinErr').textContent='Admin PIN required.';return}S.pin=pin;try{sessionStorage.setItem('riim_an_pin',pin)}catch(e){}if(window.RIIM){RIIM.identify(pin);RIIM.track('tracker_open',{view:'analytics'})}render();loadAll(pin).then(render).catch(e=>{S.pin=null;render();setTimeout(()=>{const el=document.getElementById('pinErr');if(el)el.textContent='Could not load: '+e.message},50)})}
+function logout(){S.pin=null;S.raw=null;try{sessionStorage.removeItem('riim_an_pin')}catch(e){}if(window.RIIM)RIIM.reset();render()}
+function reload(){S.raw=null;render();loadAll(S.pin).then(render)}
+(function(){try{const p=sessionStorage.getItem('riim_an_pin');if(p&&ADMIN_PINS.indexOf(p)!==-1){S.pin=p;render();loadAll(p).then(render).catch(()=>{S.pin=null;render()});return}}catch(e){}render()})();
+</script>
+</body>
+</html>

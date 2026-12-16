@@ -928,6 +928,7 @@ setInterval(updateEventCard,1000);
 updateEventCard();
 
 </script>
-<script>/* RIIM usage ping v1 */try{var _p="";try{_p=localStorage.getItem("riim_pin")||""}catch(_){}fetch("https://script.google.com/macros/s/AKfycbx5Ojm_zp4LfsMeelx5e06KNjVH1wfsXdV0keS4407m4FO1HU4EpVb7GKj-ibAsxnspeA/exec?action=ping&type=visit&page=home&pin="+encodeURIComponent(_p),{mode:"no-cors"});}catch(_){}</script>
+<script src="riim_analytics.js"></script>
+<script>/* RIIM usage ping v2 */try{var _p="";try{_p=localStorage.getItem("riim_pin")||""}catch(_){}var _s=(window.RIIM&&RIIM.sid)||"",_r=(window.RIIM&&RIIM.ref)||"";fetch("https://script.google.com/macros/s/AKfycbx5Ojm_zp4LfsMeelx5e06KNjVH1wfsXdV0keS4407m4FO1HU4EpVb7GKj-ibAsxnspeA/exec?action=ping&type=visit&page=home&pin="+encodeURIComponent(_p)+"&sid="+encodeURIComponent(_s)+"&ref="+encodeURIComponent(_r),{mode:"no-cors"}).catch(function(){});if(window.RIIM){if(_p)RIIM.identify(_p);RIIM.page("home")}}catch(_){}</script>
 </body>
 </html>

@@ -159,6 +159,7 @@ async function load(pin){
   if(!pin){$('loginErr').textContent='Please enter your PIN.';return;}
   $('loginErr').textContent='';$('goBtn').disabled=true;$('goBtn').textContent='Loading...';
   try{
+    try{if(window.RIIM){RIIM.identify(pin);RIIM.track('tracker_open',{view:'dashboard'})}}catch(_){}
     const res=await fetch(API+'?action=getStudentData&pin='+encodeURIComponent(pin));
     const data=await res.json();
     if(!data.ok)throw new Error(data.error||'Server error');
@@ -241,5 +242,6 @@ function drawTopics(firsts){
   $('topicBox').innerHTML=entries.map(([t,c])=>'<div class="topicRow"><div class="tname">'+t+'</div><div class="bar"><div class="fill" style="width:'+Math.max(6,Math.round(100*c/maxV))+'%"></div></div><div class="cnt mono">'+c+'</div></div>').join('')+'<div class="note">Total questions lost per topic across your first attempts. Longest bar = biggest opportunity. Revise the top two before your next test.</div>';
 }
 </script>
+<script src="riim_analytics.js"></script>
 </body>
 </html>
