@@ -129,7 +129,7 @@ pre.rtPre{background:var(--panel2);border:1px solid var(--line);border-radius:6p
 </style>
 </head>
 <body>
-<header><h1>Test Builder Studio</h1><span>CEREBRUS v3.1 · ROAD TO IIM × CAMP VERBAL · PROJECTS DRAFT · STUDIO SHIPS</span></header>
+<header><h1>Test Builder Studio</h1><span>CEREBRUS v3.2 · ROAD TO IIM × CAMP VERBAL · PROJECTS DRAFT · STUDIO SHIPS</span></header>
 <div class="grid">
   <div class="console" id="console"></div>
   <div class="desk" id="desk"></div>
@@ -138,7 +138,12 @@ pre.rtPre{background:var(--panel2);border:1px solid var(--line);border-radius:6p
 
 <script>
 // ══════════════════════════════════════════════════════════════
-//  TEST BUILDER STUDIO v3.1 ("CEREBRUS") — ASSEMBLY & EXPORT ONLY
+//  TEST BUILDER STUDIO v3.2 ("CEREBRUS") — ASSEMBLY & EXPORT ONLY
+//  v3.2 (17 Dec 2026): CAT added for the CAT Item Factory project —
+//   · CAT: VARC 24 → DILR 22 → QA 22 (68 Q), locked sections
+//     40 min × 3, fixed order, +3 / −1, TITA +3 / 0.
+//   · Section aliases VA/VARC, LRDI/DILR, QUANT/QA; exam aliases
+//     CAT_2026, IIM_CAT.
 //  v3.1 (16 Dec 2026): analytics-grade exports — payload gains submissionId
 //      (idempotency key), timeSecs, clientTs and firstAnswers (first answer per
 //      question, for changed-answer analysis); exports load riim_analytics.js
@@ -296,6 +301,8 @@ pre.rtPre{background:var(--panel2);border:1px solid var(--line);border-radius:6p
 const EXAM_CONFIG={
  UGAT_IIMB:{name:"UGAT IIM Bangalore",marking:{c:3,w:-1},duration:135,timing:"locked",secMinutes:45,secMinutesBy:{QADI:60,LR:45,VA:30},
   sections:{QADI:30,LR:15,VA:15},order:["QADI","LR","VA"],navNote:"sectional lock \u00b7 60 + 45 + 30 min \u00b7 fixed order"},
+ CAT:{name:"CAT (IIMs)",marking:{c:3,w:-1,titaW:0},duration:120,timing:"locked",secMinutes:40,
+  sections:{VARC:24,DILR:22,QA:22},order:["VARC","DILR","QA"],navNote:"sectional lock \u00b7 40 min \u00d7 3 \u00b7 fixed order"},
  NPAT:{name:"NMIMS NPAT",marking:{c:1,w:0},duration:100,timing:"single",
   sections:{QR:60,LR:40,VR:20},order:["QR","LR","VR"],navNote:"free navigation"},
  IPMAT_INDORE:{name:"IPMAT Indore",marking:{c:4,w:-1,titaW:0,titaWSec:{"VA":-1}},duration:120,timing:"locked",secMinutes:40,
@@ -307,12 +314,12 @@ const EXAM_CONFIG={
  IPMAT_ROHTAK:{name:"IPMAT Rohtak",marking:{c:4,w:-1},duration:120,timing:"single",provisional:true,
   sections:{QA:40,VA:40,LR:40},order:["QA","VA","LR"],navNote:"free navigation"}
 };
-const EXAM_ALIASES={UGAT:"UGAT_IIMB",UGAT_IIM_BANGALORE:"UGAT_IIMB",IIMB_UG:"UGAT_IIMB",INDORE:"IPMAT_INDORE",IPMAT:"IPMAT_INDORE",IIMK:"IIMK_BMS",IIMK_BMS_AT:"IIMK_BMS",ROHTAK:"IPMAT_ROHTAK",JIPMAT_NTA:"JIPMAT"};
+const EXAM_ALIASES={UGAT:"UGAT_IIMB",UGAT_IIM_BANGALORE:"UGAT_IIMB",IIMB_UG:"UGAT_IIMB",INDORE:"IPMAT_INDORE",IPMAT:"IPMAT_INDORE",IIMK:"IIMK_BMS",IIMK_BMS_AT:"IIMK_BMS",ROHTAK:"IPMAT_ROHTAK",JIPMAT_NTA:"JIPMAT",CAT_2026:"CAT",IIM_CAT:"CAT"};
 function resolveExam(code){const k=String(code||"").toUpperCase().replace(/[\s-]+/g,"_");return EXAM_CONFIG[k]?k:(EXAM_ALIASES[k]||null)}
 function cfgTotalQ(cfg){return Object.values(cfg.sections).reduce((a,b)=>a+b,0)}
 
 // ── State ─────────────────────────────────────────────────────
-const STUDIO_VERSION="3.1";
+const STUDIO_VERSION="3.2";
 const DELIV_DEFAULT={lock:false,windowOn:false,opensAt:"",closesAt:"",card:false,hero:false,flash:false,eyebrow:"",sub:"",isNew:true};
 let S={meta:null,qs:[],report:null,editing:null,notice:"",err:"",modal:null,pasteOpen:true,fixes:[],onlyProblems:false,deliv:Object.assign({},DELIV_DEFAULT),lastBuild:null,snippets:null,selfTest:null};
 
@@ -374,6 +381,9 @@ const SECTION_ALIASES={
             "VARC":"VA","VERBAL":"VA","VERBAL ABILITY":"VA","ENGLISH":"VA","DILR":"LR","LRDI":"LR","LOGICAL":"LR","LOGICAL REASONING":"LR"},
  JIPMAT:{"VARC":"VA","VERBAL":"VA","VERBAL ABILITY":"VA","ENGLISH":"VA","DILR":"LR","LRDI":"LR","DI":"LR","LOGICAL REASONING":"LR","QADI":"QA","QUANT":"QA","QUANTITATIVE APTITUDE":"QA"},
  IIMK_BMS:{"VARC":"VA","VERBAL":"VA","VERBAL ABILITY":"VA","ENGLISH":"VA","QADI":"QA","QUANT":"QA","QUANTITATIVE":"QA"},
+ CAT:{"VA":"VARC","VA-RC":"VARC","VA_RC":"VARC","VERBAL":"VARC","VERBAL ABILITY":"VARC","ENGLISH":"VARC","RC":"VARC",
+      "LRDI":"DILR","DI-LR":"DILR","DI_LR":"DILR","LR":"DILR","DI":"DILR","LOGICAL REASONING":"DILR",
+      "QUANT":"QA","QADI":"QA","QUANTITATIVE":"QA","QUANTITATIVE APTITUDE":"QA"},
  NPAT:{"QA":"QR","QUANT":"QR","QUANTITATIVE":"QR","QUANTITATIVE REASONING":"QR","QADI":"QR","VA":"VR","VARC":"VR","VERBAL":"VR","VERBAL REASONING":"VR","ENGLISH":"VR","DILR":"LR","LOGICAL REASONING":"LR"},
  IPMAT_ROHTAK:{"VARC":"VA","VERBAL":"VA","ENGLISH":"VA","DILR":"LR","LOGICAL REASONING":"LR","QUANT":"QA"}
 };
