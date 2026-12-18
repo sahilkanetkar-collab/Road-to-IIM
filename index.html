@@ -764,6 +764,9 @@ document.getElementById('signOut').addEventListener('click',()=>{
 /* TESTS DISABLED: no main-screen event cards while tests are off.
    Set EVENTS_DISABLED = false to bring the cards back. */
 const EVENTS_DISABLED = true;
+/* ALL MAIN-SCREEN CARDS OFF (18 Dec 2026): no event/flash cards at all, live:true included.
+   Tests run as usual from their spheres. Set to false to allow cards again. */
+const EVENT_CARDS_OFF = true;
 /* live:true on an EVENTS entry (16 Dec 2026) shows that one card even while EVENTS_DISABLED is true,
    for a test switched back on by itself. */
 const EVENTS = [
@@ -910,7 +913,7 @@ function updateEventCard(){
   /* one card per not-yet-closed event; hero cards first */
   const box=document.getElementById('eventCards');
   const now=Date.now();
-  const evs=EVENTS.filter(e=>(!EVENTS_DISABLED||e.live) && now < e.closesAt).sort((a,b)=>(b.hero?1:0)-(a.hero?1:0));
+  const evs=EVENT_CARDS_OFF?[]:EVENTS.filter(e=>(!EVENTS_DISABLED||e.live) && now < e.closesAt).sort((a,b)=>(b.hero?1:0)-(a.hero?1:0));
   while(box.children.length>evs.length) box.removeChild(box.lastChild);
   evs.forEach((ev,i)=>{
     let card=box.children[i];
