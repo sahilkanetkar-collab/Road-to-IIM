@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Revisers Practice</title>
+<meta name="description" content="Turn a Daily Revisers question paper PDF into a timed online test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exam-hall practical, encouraging.
+   IDEA: an OMR answer sheet — bubbles you fill, red ruled paper.
+   PICTURE: the drop zone is a blank OMR sheet; answers fill as bubbles.
+   COLOUR and TYPE: white paper, OMR red rules, ink-blue filled bubbles; Archivo UI, Source Serif passage.
+   LAYOUT: one sheet on load; split passage | question during RC; single column on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141118);--ink:light-dark(#1b1a22,#efedf2);--mute:light-dark(#5f5d6b,#a9a6b4);
+--red:light-dark(#d3263b,#ff6b7c);--pink:light-dark(#fdecee,#2c171c);--line:light-dark(#f2b8c0,#5a2a33);
+--fill:light-dark(#1f3fb8,#8ea6ff);--ok:light-dark(#127a43,#5fd69a);--okbg:light-dark(#e5f6ec,#123222);
+--bad:light-dark(#c2271d,#ff8a80);--badbg:light-dark(#fdeceb,#3a1715);--card:light-dark(#ffffff,#1c1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--fill);outline-offset:2px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);background:var(--red);color:#fff}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.01em}.brand small{font-weight:400;opacity:.85;font-size:14px;margin-left:8px}
+.top .sp{flex:1}
+.timer{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;background:#fff;color:var(--red);padding:4px 12px;border-radius:8px;white-space:nowrap}
+.timer.low{background:#ffe08a;color:#7a1b00}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.top .btn{border-color:#fff;background:transparent;color:#fff}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 12px;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:22px;margin:0 0 10px}
+.lead{font-size:17px;color:var(--mute);max-width:60ch;margin:0 0 24px}
+/* load screen */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.sheet{position:relative;border:2px dashed var(--line);border-radius:16px;background:var(--pink);padding:24px;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;transition:background .2s}
+.sheet.drag{background:light-dark(#f9d4da,#43202a);border-color:var(--red)}
+.sheet svg{width:min(100%,360px);height:auto}
+.sheet input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.sheet .btn{position:relative;z-index:1;pointer-events:none}
+.err{color:var(--bad);font-weight:600;max-width:46ch}
+.link{background:none;border:0;color:var(--fill);text-decoration:underline;padding:10px 4px;min-height:44px}
+.note{font-size:14px;color:var(--mute)}
+.resume{margin-top:18px;padding:14px 16px;border:2px solid var(--fill);border-radius:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hist{margin-top:28px}.hist table{border-collapse:collapse;width:100%;max-width:560px;font-size:15px}
+.hist td,.hist th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.hist td.n{text-align:right;font-variant-numeric:tabular-nums}
+/* intro */
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;padding:0;list-style:none}
+.facts li{background:var(--pink);border-radius:10px;padding:10px 14px}.facts b{display:block;font-size:22px}
+/* test */
+.test{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;min-height:calc(100vh - 64px)}
+.test.solo{grid-template-columns:minmax(0,1fr)}
+.test.solo .passage{display:none}
+.passage{border-right:2px solid var(--line);padding:24px max(3vw,16px);overflow:auto;max-height:calc(100vh - 64px);position:sticky;top:0}
+.passage h2{font-family:"Source Serif 4",Georgia,serif}
+.passage p{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.7;margin:0 0 14px;max-width:68ch}
+mark{background:light-dark(#ffe9a8,#5a4a12);color:inherit;padding:0 2px;border-radius:3px;font-weight:600}
+.qside{padding:24px max(3vw,16px);max-width:760px;width:100%}
+.test.solo .qside{margin:0 auto}
+.qmeta{font-size:14px;color:var(--mute);margin-bottom:6px}
+.qtext{font-size:19px;font-weight:600;margin:0 0 14px}
+.lines{background:var(--pink);border-radius:10px;padding:12px 16px;margin:0 0 16px;font-family:"Source Serif 4",Georgia,serif}
+.lines p{margin:4px 0}
+.opts{display:grid;gap:10px;margin:0 0 20px}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;min-height:52px}
+.opt input{position:absolute;opacity:0}
+.bub{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--red)}
+.opt.on{border-color:var(--fill)}.opt.on .bub{background:var(--fill);border-color:var(--fill);color:#fff}
+.tita{font:inherit;font-size:22px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;width:min(100%,22ch);background:var(--card);color:var(--ink)}
+.tita.digits{letter-spacing:.2em;width:12ch}
+.navs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.pal{display:grid;grid-template-columns:repeat(6,44px);gap:10px;margin:8px 0 12px}
+.pb{width:44px;height:44px;border-radius:50%;border:2px solid var(--red);background:var(--card);color:var(--red);font-weight:800}
+.pb.ans{background:var(--fill);border-color:var(--fill);color:#fff}
+.pb.rev{box-shadow:0 0 0 3px #f0a500}
+.pb.cur{outline:3px solid var(--ink);outline-offset:2px}
+.legend{font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap}
+.showp{display:none}
+/* dialog */
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;padding:16px;z-index:9}
+.dlg.open{display:grid}
+.dlg>div{background:var(--card);color:var(--ink);border-radius:16px;padding:24px;max-width:420px;width:100%}
+/* results */
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:28px}
+.ring{width:clamp(150px,30vw,210px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center}
+.ring div{width:78%;aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-content:center}
+.ring b{font-size:clamp(34px,6vw,52px);line-height:1}.ring span{color:var(--mute);font-size:14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px;padding:0;list-style:none}
+.stats li{border-radius:10px;padding:8px 14px;font-weight:600}
+.s-ok{background:var(--okbg);color:var(--ok)}.s-bad{background:var(--badbg);color:var(--bad)}.s-sk{background:var(--pink)}
+.rv{border:2px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.rv h3{margin:0 0 8px;font-size:17px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;font-weight:600}
+.rv ol{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.rv li{padding:6px 10px;border-radius:8px}
+.rv li.c{background:var(--okbg);color:var(--ok);font-weight:600}.rv li.w{background:var(--badbg);color:var(--bad);text-decoration:line-through}
+.why{margin:10px 0 0;padding-left:12px;border-left:3px solid var(--fill)}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.voc div{background:var(--pink);border-radius:12px;padding:14px}
+.voc b{font-size:19px;font-family:"Source Serif 4",Georgia,serif}.voc p{margin:4px 0;font-size:15px}
+.hidden{display:none!important}
+@media(max-width:900px){
+ .test{grid-template-columns:minmax(0,1fr)}
+ .passage{display:none;position:static;max-height:none;border-right:0;border-bottom:2px solid var(--line)}
+ .test.showpass .passage{display:block}
+ .showp{display:inline-flex}
+ .hero{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){.score{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.stats{justify-content:center}.pal{grid-template-columns:repeat(6,minmax(0,44px))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand">Daily Revisers<small>Online practice</small></div>
+ <span class="sp"></span>
+ <span id="tm" class="timer hidden" aria-live="off">--:--</span>
+ <button id="subTop" class="btn hidden">Submit</button>
+</header>
+
+<main>
+<section id="vLoad" class="band"><div class="wrap">
+ <div class="hero">
+  <div>
+   <h1>Turn today's paper into a timed test</h1>
+   <p class="lead">Upload your Daily Revisers question paper (PDF). You'll get a timed test with instant marking, explanations and the day's vocabulary. The number of questions and the clock come from the paper itself.</p>
+   <button id="sampleBtn" class="link">No paper yet? Try a sample test</button>
+   <p class="note">Your PDF stays on your device. When you finish, your answers are saved without your name, so Sahil Sir can see which questions need work.</p>
+   <div id="resume" class="resume hidden"></div>
+  </div>
+  <label id="drop" class="sheet">
+   <svg viewBox="0 0 360 200" aria-hidden="true">
+    <rect x="1" y="1" width="358" height="198" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+    <g id="omr"></g>
+   </svg>
+   <span class="btn pri">Choose PDF</span>
+   <span class="note">or drop it here</span>
+   <span id="err" class="err" role="alert"></span>
+   <input id="file" type="file" accept="application/pdf,.pdf" aria-label="Upload question paper PDF">
+  </label>
+ </div>
+ <div id="hist" class="hist hidden"></div>
+</div></section>
+
+<section id="vIntro" class="band hidden"><div class="wrap">
+ <p class="qmeta" id="iLevel"></p>
+ <h1 id="iTitle"></h1>
+ <ul class="facts" id="iFacts"></ul>
+ <p class="lead" id="iLead"></p>
+ <p class="note">Your answers are saved without your name when you submit.</p>
+ <div class="navs"><button id="startBtn" class="btn pri">Start test</button><button class="btn" data-home>Choose another paper</button></div>
+</div></section>
+
+<section id="vTest" class="hidden">
+ <div id="grid" class="test">
+  <article class="passage" id="pass"></article>
+  <div class="qside">
+   <button id="showP" class="btn showp" style="margin-bottom:14px">Show passage</button>
+   <div class="qmeta" id="qMeta"></div>
+   <p class="qtext" id="qText"></p>
+   <div id="qLines"></div>
+   <div id="qOpts"></div>
+   <div class="navs">
+    <button id="prev" class="btn">Previous</button>
+    <button id="clear" class="btn">Clear</button>
+    <button id="mark" class="btn">Mark for review</button>
+    <button id="next" class="btn pri">Save &amp; next</button>
+   </div>
+   <h2>Questions</h2>
+   <div class="pal" id="pal"></div>
+   <div class="legend"><span>Blue = answered</span><span>Orange ring = marked for review</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="vRes" class="band hidden"><div class="wrap" id="res"></div></section>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
+ <h2 id="dlgT">Submit the test?</h2><p id="dlgB"></p>
+ <div class="navs" style="margin:0"><button id="dlgNo" class="btn">Keep going</button><button id="dlgYes" class="btn pri">Submit</button></div>
+</div></div>
+
+<script id="sample" type="application/json">{"title": "Daily Revisers – sample paper", "date": "2026-11-30", "level": "Medium", "minutes": 22, "plus": 4, "minus": 1, "passage": {"title": "In praise of boredom", "paragraphs": ["Somewhere between the third notification and the fifth short video, most of us have lost the art of being bored. We treat an empty minute as a problem to be solved, and the phone, now [[ubiquitous]] in every pocket and on every pillow, is always ready with a solution. The trouble is that the solution is worse than the problem.", "Boredom has a poor reputation. Parents apologise for it, teachers fear it, and advertisers promise to cure it. Yet psychologists who study it describe something closer to a signal than a disease: a mild discomfort that tells the mind its present activity is no longer worth its attention. Left alone, that discomfort tends to push us somewhere useful — towards a walk, a half-formed idea, a long [[reverie]] that ends in a decision we had been avoiding.", "What has changed is not boredom but our tolerance for it. The cost of escape has fallen to zero. Each small escape is harmless; the damage is [[insidious]], because it accumulates without announcing itself. A student who never sits with an unanswered question for more than a few seconds slowly loses the patience that difficult questions demand.", "None of this means we should romanticise idleness. Hours of [[torpor]] in front of a ceiling fan did not make earlier generations wiser. The point is narrower: the mind needs some unscheduled time in which nothing is asking for it. Those [[fallow]] stretches are where attention recovers, much as a field left unsown for a season returns richer.", "The remedy is modest. Leave the phone in another room for the first hour of the morning. Walk without earphones once a day. Let a queue be a queue. These are not grand acts of resistance; they are small ways of reclaiming a habit we once practised without effort. The [[ephemeral]] pleasure of the next scroll is easy to give up once we notice how little of it we remember."]}, "questions": [{"n": 1, "section": "RC", "type": "Main idea", "prompt": "The author's central argument is that:", "options": ["boredom is a disease that modern technology has finally cured", "boredom is a useful signal, and escaping it constantly weakens our attention", "earlier generations were wiser because they had more idle hours", "phones should be banned for students during study hours"]}, {"n": 2, "section": "RC", "type": "Word in context", "prompt": "As used in paragraph 4, “fallow” most nearly means:", "options": ["resting and unused for a while", "neglected and wasted", "barren and lifeless", "crowded and overworked"]}, {"n": 3, "section": "RC", "type": "Inference", "prompt": "Why does the author call the damage of constant escape “insidious”?", "options": ["Because phones are designed by advertisers to harm users", "Because each escape costs money that adds up over time", "Because students are affected more than adults", "Because it builds up gradually without being noticed"]}, {"n": 4, "section": "RC", "type": "Author would agree", "prompt": "The author would most likely agree with which of the following?", "options": ["Any amount of idle time improves the mind.", "Teachers should make their lessons less boring.", "Unscheduled time in which nothing demands our attention helps the mind recover.", "Feeling bored is a sign that something is wrong with a person."]}, {"n": 5, "section": "RC", "type": "Purpose", "prompt": "The comparison with “a field left unsown for a season” is used to:", "options": ["show that a period of rest can lead to later richness", "argue that farmers are less distracted than city dwellers", "suggest that idleness is always productive", "contrast earlier generations with the present one"]}, {"n": 6, "section": "RC", "type": "Tone", "prompt": "The tone of the final paragraph is best described as:", "options": ["alarmed and urgent", "bitter and sarcastic", "nostalgic and mournful", "practical and measured"]}, {"n": 7, "section": "VA", "type": "Synonym", "prompt": "Choose the word closest in meaning to OBDURATE.", "options": ["obedient", "fragile", "stubborn", "obscure"]}, {"n": 8, "section": "VA", "type": "Idiom", "prompt": "What does the idiom “to bite the bullet” mean?", "options": ["to speak without thinking", "to face something unpleasant with courage", "to make a careless mistake", "to take revenge quietly"]}, {"n": 9, "section": "VA", "type": "Grammar: fill in the blank", "prompt": "Neither the coach nor the players ______ happy with the umpire's decision.", "options": ["was", "has been", "is", "were"]}, {"n": 10, "section": "VA", "type": "Error spotting", "prompt": "Which part of the sentence has an error?", "lines": ["(A) Each of the students have / (B) submitted the assignment / (C) before the deadline. / (D) No error"], "options": ["A", "B", "C", "D (No error)"]}, {"n": 11, "section": "VA", "type": "Para-jumble (TITA)", "prompt": "Arrange the sentences in a logical order. Type the four numbers, e.g. 1234.", "lines": ["1. As a result, some schools now ask students to carry a paper notebook.", "2. Many students began taking notes only on their phones.", "3. Handwritten notes, they found, were revised far more often.", "4. Teachers soon noticed that these notes were seldom opened again."], "options": null}, {"n": 12, "section": "VA", "type": "Sentence completion", "prompt": "The minister's speech was so ______ that even his supporters struggled to stay awake.", "options": ["riveting", "incendiary", "soporific", "eloquent"]}, {"n": 13, "section": "VA", "type": "Correct sentences", "prompt": "Which of the following sentences are grammatically correct?", "lines": ["(i) The committee, divided on the budget, have postponed their vote.", "(ii) Hardly had the rain stopped when the match resumed.", "(iii) Each of the proposals were rejected by the board.", "(iv) She is one of those players who never gives up."], "options": ["i only", "i and ii only", "ii and iv only", "i, ii and iii"]}, {"n": 14, "section": "VA", "type": "Word formation (TITA)", "prompt": "The ______ (DEFY) of the strikers surprised even the union leaders. (Type the word. No negative marking.)", "options": null, "answerKind": "word"}, {"n": 15, "section": "VA", "type": "Connector", "prompt": "Choose the word that best joins the two sentences: Priya had rehearsed the speech a dozen times ______ she froze the moment the lights came on.", "options": ["so", "yet", "lest", "once"]}], "format": "daily-revisers-v2", "key": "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"}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='ABCD';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let T=null,S=null,tick=null,shown=0;
+/* ---------- saving answers, no name (23 Dec 2026) ----------
+   One row per finished paper goes to the "Self Study" tab of the Road to IIM sheet.
+   No name, PIN, batch or device id is sent. answers = "1:B|2:-|...;; key=...;; t=...;; rc=6;; try=1" */
+const SAVE_URL='https://script.google.com/macros/s/AKfycbx5Ojm_zp4LfsMeelx5e06KNjVH1wfsXdV0keS4407m4FO1HU4EpVb7GKj-ibAsxnspeA/exec';
+async function sendRow(row){const r=await fetch(SAVE_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(row)});const d=await r.json();if(!d||d.status!=='ok')throw new Error('not saved')}
+async function flushRows(){const q=store.get('drv:unsent')||[];if(!q.length)return true;const left=[];for(const r of q){try{await sendRow(r)}catch(e){left.push(r)}}store.set('drv:unsent',left);return !left.length}
+async function saveAnswers(key,c,score,max,used,attempt){
+ const sample=/sample paper/i.test(T.title||'');if(sample&&location.hash!=='#savetest')return null;
+ const flat=v=>String(v??'').replace(/\|/g,'/').replace(/[;,]/g,' ').trim();
+ const row={type:'selfStudy',sessionName:'Daily Revisers | '+(sample?'SAMPLE TEST ROW':(T.date||'')+' | '+(T.title||'')),name:'Anonymous',pin:'',batch:'Daily Revisers',
+  timeTaken:used+' s',exitScore:Math.round(Math.max(0,score)/max*100),exitCorrect:c,exitTotal:T.questions.length,
+  answers:T.questions.map((q,i)=>(i+1)+':'+(flat(S.ans[i])||'-')).join('|')+';; key='+key.answers.map(flat).join(',')+';; t='+(S.t||[]).map(x=>Math.round(x/1000)).join(',')+';; rc='+T.questions.filter(isRC).length+';; try='+attempt+';; id='+Math.random().toString(36).slice(2,10),
+  timestamp:new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})};
+ const q=store.get('drv:unsent')||[];q.push(row);store.set('drv:unsent',q.slice(-20));
+ if(store.get('drv:unsent'))return flushRows();
+ try{await sendRow(row);return true}catch(e){return false}
+}
+
+/* OMR picture */
+$('omr').innerHTML=Array.from({length:6},(_,r)=>`<text x="22" y="${36+r*28}" font-size="13" font-weight="700" fill="var(--red)">${r+1}</text>`+
+ L.split('').map((l,c)=>`<circle cx="${70+c*40}" cy="${32+r*28}" r="10" fill="${(r*3+c*2)%5===0?'var(--fill)':'none'}" stroke="var(--red)" stroke-width="1.6"/>`).join('')+
+ `<line x1="245" y1="${32+r*28}" x2="${290+((r*37)%50)}" y2="${32+r*28}" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>`).join('');
+
+/* ---------- reading the PDF ---------- */
+async function inflate(u8){
+ const ds=new DecompressionStream('deflate');
+ return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer());
+}
+async function readPdf(buf){
+ const u8=new Uint8Array(buf),s=new TextDecoder('latin1').decode(u8);
+ if(!s.startsWith('%PDF'))throw new Error('notpdf');
+ const re=/\/EmbeddedFile\b/g;let m;
+ while((m=re.exec(s))){
+  const si=s.indexOf('stream',m.index);if(si<0)break;
+  const dict=s.slice(s.lastIndexOf(' obj',m.index),si);
+  if(!/>>\s*$/.test(dict))continue;
+  let p=si+6;if(s[p]==='\r')p++;if(s[p]==='\n')p++;
+  const lm=dict.match(/\/Length\s+(\d+)(\s+\d+\s+R)?/);
+  let end=lm&&!lm[2]?p+ +lm[1]:s.indexOf('endstream',p);
+  let raw=u8.slice(p,end);
+  try{
+   if(/\/FlateDecode/.test(dict)){
+    let out=null;for(let k=0;k<3&&!out;k++){try{out=await inflate(raw.slice(0,raw.length-k))}catch(e){}}
+    raw=out;if(!raw)continue;
+   }
+   const j=JSON.parse(new TextDecoder('utf-8').decode(raw).trim());
+   if(j&&String(j.format||'').startsWith('daily-revisers'))return j;
+  }catch(e){}
+ }
+ return null;
+}
+function unscramble(b64){
+ const bin=atob(b64),k='DailyRevisers',out=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i)^k.charCodeAt(i%k.length);
+ return JSON.parse(new TextDecoder().decode(out));
+}
+function valid(t){return t&&Array.isArray(t.questions)&&t.questions.length>0&&typeof t.key==='string'}
+
+async function handleFile(f){
+ $('err').textContent='';
+ if(!f)return;
+ try{
+  const t=await readPdf(await f.arrayBuffer());
+  if(!valid(t)){$('err').textContent="This PDF doesn't have the online test inside it. Only Daily Revisers question papers (not answer keys) made from 24 Nov 2026 onwards work here. Daily papers (12 or 15 questions) and NPAT Mode papers (20 questions) all load.";return}
+  openTest(t);
+ }catch(e){$('err').textContent=e.message==='notpdf'?"That file isn't a PDF. Please choose the question paper PDF.":"Couldn't read this PDF. Try downloading it again and re-uploading."}
+}
+$('file').addEventListener('change',e=>{handleFile(e.target.files[0]);e.target.value=''});
+const drop=$('drop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
+$('sampleBtn').addEventListener('click',()=>openTest(JSON.parse($('sample').textContent)));
+
+/* ---------- views ---------- */
+function show(v){['vLoad','vIntro','vTest','vRes'].forEach(x=>$(x).classList.toggle('hidden',x!==v));
+ const inTest=v==='vTest';$('tm').classList.toggle('hidden',!inTest);$('subTop').classList.toggle('hidden',!inTest);window.scrollTo(0,0)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-home]')){clearInterval(tick);home()}});
+const sKey=t=>'drv:run:'+t.title;
+function home(){
+ show('vLoad');
+ const run=store.get('drv:current');
+ const r=$('resume');
+ if(run&&run.test&&!run.done){r.classList.remove('hidden');
+  r.innerHTML=`<span>You have an unfinished test: <b>${esc(run.test.title)}</b></span><button class="btn pri" id="resBtn">Resume</button><button class="link" id="resDrop">Discard</button>`;
+  $('resBtn').onclick=()=>{T=run.test;S=run;startClock()};
+  $('resDrop').onclick=()=>{store.del('drv:current');home()};
+ }else r.classList.add('hidden');
+ const h=store.get('drv:history')||[];
+ $('hist').classList.toggle('hidden',!h.length);
+ if(h.length)$('hist').innerHTML=`<h2>Your recent attempts</h2><table><thead><tr><th>Test</th><th>Date taken</th><th class="n">Score</th></tr></thead><tbody>${h.slice(-8).reverse().map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.when)}</td><td class="n">${esc(x.score)} / ${esc(x.max)}</td></tr>`).join('')}</tbody></table>`;
+}
+function openTest(t){
+ T=t;const n=t.questions.length,min=+t.minutes||18,pl=+t.plus||4,mi=t.minus==null?1:+t.minus;
+ $('iTitle').textContent=t.title||'Daily Revisers test';
+ $('iLevel').textContent=t.level?`Level: ${t.level}`:'';
+ $('iFacts').innerHTML=[[n,'questions'],[min+' min','time'],[mi?'+'+pl+' / −'+mi:'+'+pl+' / no negative','marking'],[n*pl,'maximum marks']].map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
+ const rc=t.questions.filter(isRC).length,tita=t.questions.filter(q=>!q.options).length;
+ $('iLead').textContent=(rc?`Questions 1–${rc} are on the passage. Questions ${rc+1}–${n} test grammar and vocabulary. `:'')+(tita?`${tita===1?'One question asks':tita+' questions ask'} you to type the answer; typed answers carry no negative marking. `:'')+(mi?'':'There is no negative marking in this paper, so answer every question. ')+'You can move between questions, change answers and mark any for review. The test submits itself when time runs out.';
+ show('vIntro');
+}
+$('startBtn').addEventListener('click',()=>{
+ S={test:T,ans:Array(T.questions.length).fill(null),rev:Array(T.questions.length).fill(false),t:Array(T.questions.length).fill(0),cur:0,deadline:Date.now()+(+T.minutes||18)*60000,started:Date.now(),done:false};
+ save();startClock();
+});
+function save(){store.set('drv:current',S)}
+
+/* ---------- test ---------- */
+function startClock(){
+ show('vTest');renderPassage();shown=0;go(S.cur||0);
+ clearInterval(tick);tick=setInterval(updTime,500);updTime();
+}
+function updTime(){
+ const left=Math.max(0,Math.round((S.deadline-Date.now())/1000));
+ $('tm').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+ $('tm').classList.toggle('low',left<=120);
+ if(left<=0){clearInterval(tick);finish()}
+}
+function passageHTML(){const p=T.passage||{};return(p.title?`<h2>${esc(p.title)}</h2>`:'')+(p.paragraphs||[]).map(x=>`<p>${esc(x).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}</p>`).join('')}
+function renderPassage(){$('pass').innerHTML=passageHTML()}
+function isRC(q){return (q.section||'').toUpperCase()==='RC'}
+function isDigits(q){return q.answerKind?q.answerKind==='digits':/jumble|order|arrange/i.test(q.type||'')}
+function lap(){if(shown&&S){(S.t=S.t||Array(T.questions.length).fill(0))[S.cur]+=Math.min(Date.now()-shown,1800000)}shown=Date.now()}
+function go(i){
+ lap();S.cur=i;save();const q=T.questions[i],rc=isRC(q)&&T.passage;
+ $('grid').classList.toggle('solo',!rc);$('grid').classList.remove('showpass');
+ $('showP').classList.toggle('hidden',!rc);$('showP').textContent='Show passage';
+ $('qMeta').textContent=`Question ${i+1} of ${T.questions.length}${q.type?' · '+q.type:''}`;
+ $('qText').textContent=q.prompt||'';
+ $('qLines').innerHTML=q.lines&&q.lines.length?`<div class="lines">${q.lines.map(l=>`<p>${esc(l)}</p>`).join('')}</div>`:'';
+ if(q.options){
+  $('qOpts').innerHTML=`<div class="opts" role="radiogroup" aria-label="Options">${q.options.map((o,k)=>`<label class="opt${S.ans[i]===L[k]?' on':''}"><input type="radio" name="o" value="${L[k]}"${S.ans[i]===L[k]?' checked':''}><span class="bub">${L[k]}</span><span>${esc(o)}</span></label>`).join('')}</div>`;
+  $('qOpts').querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{S.ans[i]=r.value;save();go(i)}));
+ }else{
+  const dg=isDigits(q);
+  $('qOpts').innerHTML=`<p class="note">${dg?'Type the numbers in order':'Type one word'} (no options for this question; no negative marking).</p><input class="tita${dg?' digits':''}" id="tita" inputmode="${dg?'numeric':'text'}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(S.ans[i]||'')}" aria-label="Your answer"><div style="height:20px"></div>`;
+  $('tita').addEventListener('input',e=>{const v=e.target.value.trim();S.ans[i]=v||null;save();pal()});
+ }
+ $('prev').disabled=i===0;$('next').textContent=i===T.questions.length-1?'Save & finish':'Save & next';
+ $('mark').textContent=S.rev[i]?'Unmark review':'Mark for review';
+ pal();
+ if(window.innerWidth>900)$('pass').scrollTop=$('pass').scrollTop;
+}
+function pal(){$('pal').innerHTML=T.questions.map((q,k)=>`<button class="pb${S.ans[k]?' ans':''}${S.rev[k]?' rev':''}${k===S.cur?' cur':''}" data-q="${k}" aria-label="Question ${k+1}${S.ans[k]?', answered':''}${S.rev[k]?', marked for review':''}">${k+1}</button>`).join('')}
+$('pal').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)go(+b.dataset.q)});
+$('prev').addEventListener('click',()=>go(Math.max(0,S.cur-1)));
+$('next').addEventListener('click',()=>S.cur<T.questions.length-1?go(S.cur+1):ask());
+$('clear').addEventListener('click',()=>{S.ans[S.cur]=null;save();go(S.cur)});
+$('mark').addEventListener('click',()=>{S.rev[S.cur]=!S.rev[S.cur];save();go(S.cur)});
+$('showP').addEventListener('click',()=>{const g=$('grid');g.classList.toggle('showpass');$('showP').textContent=g.classList.contains('showpass')?'Hide passage':'Show passage'});
+$('subTop').addEventListener('click',ask);
+function ask(){
+ const a=S.ans.filter(Boolean).length,n=T.questions.length,r=S.rev.filter(Boolean).length;
+ $('dlgB').textContent=`You've answered ${a} of ${n}.`+(n-a?` ${n-a} left blank.`:'')+(r?` ${r} marked for review.`:'')+' You can\'t change answers after submitting.';
+ $('dlg').classList.add('open');$('dlgNo').focus();
+}
+$('dlgNo').addEventListener('click',()=>$('dlg').classList.remove('open'));
+$('dlgYes').addEventListener('click',()=>{$('dlg').classList.remove('open');finish()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').classList.remove('open')});
+
+/* ---------- results ---------- */
+const norm=v=>String(v??'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const hit=(a,k)=>String(k??'').split('|').some(x=>norm(x)&&norm(x)===norm(a));
+function finish(){
+ clearInterval(tick);lap();shown=0;
+ let key;try{key=unscramble(T.key)}catch(e){$('res').innerHTML='<p class="err">The answer key in this PDF is damaged. Ask for a fresh copy of the paper.</p>';show('vRes');return}
+ const pl=+T.plus||4,mi=T.minus==null?1:+T.minus,qs=T.questions;
+ let c=0,w=0,sk=0,score=0;
+ const rows=qs.map((q,i)=>{
+  const a=S.ans[i],k=key.answers[i],tita=!q.options;
+  let st='sk';if(a){if(hit(a,k)){st='ok';c++;score+=pl}else{st='bad';w++;if(!tita)score-=mi}}else sk++;
+  return{q,i,a,k,st,tita,why:(key.explanations||[])[i]};
+ });
+ const max=qs.length*pl,used=Math.min(Math.round((Date.now()-S.started)/1000),(+T.minutes||18)*60);
+ S.done=true;store.del('drv:current');
+ const h=store.get('drv:history')||[];const attempt=1+h.filter(x=>x.title===T.title).length;h.push({title:T.title,when:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),score,max});store.set('drv:history',h.slice(-30));
+ const pct=Math.max(0,score)/max*100,att=c+w;
+ const tag={ok:['Correct','s-ok'],bad:['Wrong','s-bad'],sk:['Skipped','s-sk']};
+ $('res').innerHTML=`
+ <div class="score">
+  <div class="ring" style="background:conic-gradient(var(--red) ${pct}%,var(--pink) 0)"><div><b>${score}</b><span>out of ${max}</span></div></div>
+  <div><p class="qmeta">${esc(T.title)}</p><h1>${pct>=75?'Strong paper.':pct>=50?'Good, with room to grow.':'Read the explanations below.'}</h1>
+  <ul class="stats"><li class="s-ok">${c} correct</li><li class="s-bad">${w} wrong</li><li class="s-sk">${sk} skipped</li></ul>
+  <p class="note" id="saved"></p><p class="note">Accuracy ${att?Math.round(c/att*100):0}% · Time used ${Math.floor(used/60)} min ${used%60} s</p>
+  <div class="navs"><button class="btn pri" id="again">Retake this test</button><button class="btn" data-home>Load another paper</button></div></div>
+ </div>
+ <h2>Review</h2>
+ ${rows.map(r=>`<div class="rv"><h3>Q${r.i+1}${r.q.type?' · '+esc(r.q.type):''} <span class="tag ${tag[r.st][1]}">${tag[r.st][0]}</span></h3>
+  <div>${esc(r.q.prompt)}</div>
+  ${r.q.lines&&r.q.lines.length?`<div class="lines" style="margin-top:8px">${r.q.lines.map(l=>`<p>${esc(l)}</p>`).join('')}</div>`:''}
+  ${r.tita?`<p>Your answer: <b>${esc(r.a||'—')}</b> · Correct answer: <b style="color:var(--ok)">${esc(String(r.k).split('|').join(' / '))}</b></p>`
+   :`<ol>${r.q.options.map((o,k)=>`<li class="${L[k]===r.k?'c':L[k]===r.a?'w':''}">${L[k]}. ${esc(o)}${L[k]===r.a?' (your answer)':''}</li>`).join('')}</ol>`}
+  ${r.why?`<p class="why">${esc(r.why)}</p>`:''}</div>`).join('')}
+ ${key.vocab&&key.vocab.length?`<h2 style="margin-top:28px">Today's words</h2><div class="voc">${key.vocab.map(v=>`<div><b>${esc(v.word)}</b><p>${esc(v.meaning)}</p><p><span class="note">Synonyms:</span> ${esc((v.synonyms||[]).join(', '))}</p><p><span class="note">Antonyms:</span> ${esc((v.antonyms||[]).join(', '))}</p></div>`).join('')}</div>`:''}
+ ${T.passage?`<details style="margin-top:24px"><summary class="btn" style="display:inline-block">Read the passage again</summary><div class="passage" style="display:block;position:static;max-height:none;border:0;padding:16px 0">${passageHTML()}</div></details>`:''}`;
+ $('again').onclick=()=>openTest(T);
+ show('vRes');
+ saveAnswers(key,c,score,max,used,attempt).then(r=>{const n=$('saved');if(n&&r!==null)n.textContent=r?'Your answers were sent without your name.':"You're offline, so your answers will be sent (without your name) next time you open this page."}).catch(()=>{});
+}
+flushRows().catch(()=>{});
+home();
+}
+</script>
+</body>
+</html>
