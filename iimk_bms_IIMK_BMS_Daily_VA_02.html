@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<!-- CEREBRUS BUILD · Test Builder Studio v3.2 · built 2026-12-24T02:29:10.167Z · pool 24288880 · 25 Q · IIMK BMS Daily VA 02
+     ids: IIMK_VA_D02_001, IIMK_VA_D02_002, IIMK_VA_D02_003, IIMK_VA_D02_004, IIMK_VA_D02_005, IIMK_VA_D02_006, IIMK_VA_D02_007, IIMK_VA_D02_008, IIMK_VA_D02_009, IIMK_VA_D02_010, IIMK_VA_D02_011, IIMK_VA_D02_012, IIMK_VA_D02_013, IIMK_VA_D02_014, IIMK_VA_D02_015, IIMK_VA_D02_016, IIMK_VA_D02_017, IIMK_VA_D02_018, IIMK_VA_D02_019, IIMK_VA_D02_020, IIMK_VA_D02_021, IIMK_VA_D02_022, IIMK_VA_D02_023, IIMK_VA_D02_024, IIMK_VA_D02_025
+     lock: open · window: none
+     To change lock or window later: edit CFG.lock / CFG.window in the script below. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IIMK BMS Daily VA 02 · Road to IIM</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="riim_analytics.js"></script>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=DM+Sans:wght@400;500;700&family=DM+Mono&display=swap");
+:root{--navy:#0B1220;--panel:#101A2D;--panel2:#152136;--gold:#D4A94E;--text:#E8E4D8;--mut:#8B94A8;--green:rgba(78,160,130,1);--red:#C05555;--line:rgba(212,169,78,.22)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--navy);color:var(--text);font-family:"DM Sans",sans-serif}
+h1{font-family:Fraunces,serif;color:var(--gold)}
+.mono{font-family:"DM Mono",monospace;font-size:12px;color:var(--mut)}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.loginCard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;max-width:420px;width:100%}
+.loginCard h1{font-size:24px;margin-bottom:2px}
+.loginCard h2{font-family:Fraunces,serif;font-size:15px;color:var(--text);font-weight:600;margin-bottom:18px}
+.loginCard label{display:block;font-family:"DM Mono";font-size:10.5px;color:var(--mut);letter-spacing:.1em;margin:12px 0 5px}
+.loginCard input,.loginCard select{width:100%;background:var(--panel2);color:var(--text);border:1px solid rgba(232,228,216,.25);border-radius:7px;padding:10px 12px;font-size:14px;font-family:"DM Sans"}
+#loginErr{display:none;color:var(--red);font-size:12.5px;margin-top:10px}
+#loginBtn{width:100%;margin-top:16px;background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:12px;font-weight:700;font-size:15px;cursor:pointer}
+.testMeta{font-family:"DM Mono";font-size:10.5px;color:var(--mut);margin-top:14px;line-height:1.7}
+#testScreen,#resultsScreen{display:none;max-width:1020px;margin:0 auto;padding:18px}
+#topBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+#topBar .tName{font-family:Fraunces,serif;color:var(--gold);font-weight:700}
+#timer{font-family:"DM Mono";color:var(--gold);font-size:20px;margin-left:auto}
+#rfTimerWrap{display:none;height:6px;background:#1b2b45;border-radius:3px;overflow:hidden;margin-bottom:14px}
+#rfTimerBar{height:100%;width:100%;background:var(--green)}
+#rfTimerBar.warn{background:#f39c12}
+#rfTimerBar.danger{background:var(--red)}
+#layout{display:grid;grid-template-columns:1fr 210px;gap:14px}
+@media(max-width:760px){#layout{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:12px}
+.secBadge{font-family:"DM Mono";font-size:10.5px;color:var(--gold);letter-spacing:.08em}
+#passageBox{display:none;background:var(--panel2);border-left:3px solid var(--gold);border-radius:6px;padding:12px;margin:10px 0;font-size:14px;line-height:1.6;white-space:pre-wrap;max-height:300px;overflow-y:auto}
+#qText{font-size:16px;line-height:1.6;margin:12px 0;white-space:pre-wrap}
+.qFig{margin:10px 0}.qFig img{max-width:100%;border-radius:6px;border:1px solid var(--line);background:#fff}
+table.qTable{border-collapse:collapse;margin:10px 0;font-size:13.5px}
+table.qTable td,table.qTable th{border:1px solid rgba(232,228,216,.25);padding:6px 10px;text-align:left}
+table.qTable th{color:var(--gold);font-family:"DM Mono";font-size:11px;letter-spacing:.05em}
+pre.qTable{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px;font-family:"DM Mono";font-size:12.5px;overflow-x:auto;margin:10px 0;white-space:pre}
+.qTableWrap{overflow-x:auto;margin:10px 0}
+.qTableWrap table{border-collapse:collapse;font-size:13.5px}
+.qTableWrap td,.qTableWrap th{border:1px solid rgba(232,228,216,.25);padding:6px 10px;text-align:left}
+.qTableWrap th{color:var(--gold);font-family:"DM Mono";font-size:11px;letter-spacing:.05em}
+.qTableWrap caption{color:var(--mut);font-size:11.5px;padding:4px}
+.qFig svg{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--line)}
+#secBanner{display:none;position:fixed;inset:0;z-index:50;background:rgba(11,18,32,.94);align-items:center;justify-content:center;text-align:center}
+#secBanner .inner{background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:30px 44px}
+#secBanner h2{font-family:Fraunces,serif;color:var(--gold);font-size:24px;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid rgba(232,228,216,.15);color:var(--text);border-radius:8px;padding:12px 14px;margin:8px 0;cursor:pointer;font-size:14.5px;font-family:"DM Sans"}
+.opt.sel{border-color:var(--gold);background:rgba(212,169,78,.14)}
+input.tita{background:var(--panel2);border:1px solid rgba(212,169,78,.4);color:var(--text);border-radius:8px;padding:12px;font-size:16px;width:100%;font-family:"DM Mono"}
+.btn{background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:11px 20px;font-weight:700;cursor:pointer;font-size:14px;font-family:"DM Sans"}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid rgba(232,228,216,.3)}
+.btn.green{background:var(--green)}
+#sidePanel h3{font-family:"DM Mono";font-size:10.5px;color:var(--mut);letter-spacing:.1em;margin-bottom:8px}
+#palette{display:flex;flex-wrap:wrap;gap:6px}
+#palette button{width:34px;height:34px;border-radius:6px;border:1px solid rgba(232,228,216,.2);background:var(--panel2);color:var(--text);cursor:pointer;font-family:"DM Mono";font-size:12px}
+#palette .done{background:rgba(78,160,130,.25);border-color:rgba(78,160,130,.7)}
+#palette .cur{border-color:var(--gold)}
+#palette .rev{background:rgba(155,120,210,.3);border-color:rgba(175,140,230,.85)}
+#palette .rev.done{background:linear-gradient(135deg,rgba(155,120,210,.45) 50%,rgba(78,160,130,.45) 50%)}
+.legend{font-size:11px;color:var(--mut);margin-top:10px;line-height:2}
+.legend span{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.statGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.stat .v{font-family:"DM Mono";font-size:22px;color:var(--gold)}
+.stat .l{font-family:"DM Mono";font-size:9.5px;color:var(--mut);letter-spacing:.08em;margin-top:4px}
+.secErr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:13px;margin-bottom:14px}
+.secErr b{color:var(--gold)}
+#pdfBtn{margin:10px 0}
+.rq{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.rqHead{font-family:"DM Mono";font-size:11px;color:var(--mut);margin-bottom:8px}
+.status{font-weight:700;margin-left:8px}
+.status.ok{color:var(--green)}.status.no{color:var(--red)}.status.sk{color:var(--mut)}
+.rqStem{font-size:14.5px;line-height:1.55;margin-bottom:8px;white-space:pre-wrap}
+.ropt{display:flex;gap:10px;padding:7px 10px;border-radius:6px;font-size:13.5px;margin:3px 0}
+.ropt.correct{background:rgba(78,160,130,.15);color:var(--green)}
+.ropt.wrong{background:rgba(192,85,85,.13);color:var(--red)}
+.exp{font-size:12.5px;color:var(--mut);margin-top:8px;border-top:1px solid rgba(232,228,216,.08);padding-top:8px}
+.exp b{color:var(--gold)}
+/* v2.8 post-test analysis */
+.ok{color:var(--green)}.no{color:var(--red)}.dim{color:var(--mut)}.gold{color:var(--gold)}
+.ana{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.anaH{font-family:"DM Mono";font-size:10.5px;color:var(--gold);letter-spacing:.1em;margin-bottom:10px}
+.anaH .dim{letter-spacing:0;margin-left:8px}
+.ana.verdict{border-color:rgba(212,169,78,.55);background:linear-gradient(180deg,rgba(212,169,78,.09),var(--panel) 70%);padding:20px}
+.vH{font-family:Fraunces,serif;font-size:22px;line-height:1.35}
+.vS{font-size:14.5px;line-height:1.55;margin-top:6px;color:var(--text);opacity:.88}
+.vAlso{font-size:12.5px;color:var(--mut);margin-top:8px}
+.doNext{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.dnH{font-family:"DM Mono";font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:6px}
+.doNext ol{margin:0;padding-left:20px}
+.doNext li{font-size:13.5px;line-height:1.55;margin:5px 0}
+.doNext li::marker{color:var(--gold);font-family:"DM Mono"}
+.doNext a{color:var(--gold);text-decoration:none;border-bottom:1px dotted rgba(212,169,78,.6)}
+.sub0{font-size:12.5px;color:var(--mut);margin:-2px 0 12px;line-height:1.5}
+.sub{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.7}
+.note{font-size:11.5px;color:var(--mut);line-height:1.5}
+.anaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;align-items:start;margin-bottom:12px}
+.anaGrid .ana{margin-bottom:0}
+.trapGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.trap{background:var(--panel2);border-radius:8px;padding:11px 13px;border-left:3px solid var(--red)}
+.trapTop{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.trapTop .cnt{font-family:"DM Mono";color:var(--red)}
+.trap .what{font-size:12px;color:var(--mut);margin-top:3px;line-height:1.45}
+.trap .fix{font-size:12.8px;margin-top:8px;line-height:1.5}
+.trap .fix b{display:block;color:var(--gold);font-family:"DM Mono";font-weight:400;font-size:9.5px;letter-spacing:.1em;margin-bottom:2px}
+.trap .qs{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+a.qlink{font-family:"DM Mono";font-size:11.5px;color:var(--gold);text-decoration:none;border-bottom:1px dotted rgba(212,169,78,.6)}
+.rung{padding:9px 0;border-bottom:1px solid rgba(232,228,216,.06)}
+.rung:first-of-type{padding-top:0}
+.rung:last-child{border-bottom:none;padding-bottom:0}
+.rungTop{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px}
+.rungTop b{font-family:"DM Mono";font-weight:400;font-size:13px}
+.mini,.cbar{display:flex;overflow:hidden;background:var(--panel2)}
+.mini{height:8px;border-radius:4px;margin:7px 0 5px}
+.cbar{height:16px;border-radius:5px;margin-bottom:10px}
+.mini i,.cbar i{display:block;height:100%}
+.mini i.c,.cbar i.c,.lgd.c,.palLeg .sw.c{background:rgba(78,160,130,.85)}
+.mini i.w,.cbar i.w,.lgd.w,.palLeg .sw.w{background:var(--red)}
+.mini i.s,.cbar i.s,.lgd.s,.palLeg .sw.s{background:rgba(139,148,168,.5)}
+.cbar i.u{background:repeating-linear-gradient(90deg,transparent 0 4px,rgba(232,228,216,.12) 4px 5px)}
+.lgd.u{background:transparent;box-shadow:inset 0 0 0 1px rgba(232,228,216,.3)}
+.rungSub{font-size:11.5px;color:var(--mut)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;padding:5px 0;border-bottom:1px solid rgba(232,228,216,.06)}
+.kv span{color:var(--mut)}
+.kv b{font-family:"DM Mono";font-weight:400;font-size:13px;text-align:right}
+.kv b span.ok{color:var(--green)}.kv b span.no{color:var(--red)}.kv b span.dim{color:var(--mut)}
+.lgd{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+table.anaT{width:100%;border-collapse:collapse;font-size:12.5px}
+table.anaT th{font-family:"DM Mono";font-size:10px;color:var(--mut);font-weight:400;text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.anaT td{font-family:"DM Mono";text-align:right;padding:6px;border-bottom:1px solid rgba(232,228,216,.06)}
+table.anaT td:first-child,table.anaT th:first-child{text-align:left;font-family:"DM Sans"}
+.palSec{font-family:"DM Mono";font-size:10.5px;color:var(--mut);letter-spacing:.06em;margin:12px 0 6px}
+.palSec:first-of-type{margin-top:0}
+.pal2{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.pt{position:relative;height:50px;border-radius:7px;border:1px solid rgba(232,228,216,.16);background:var(--panel2);cursor:pointer;overflow:hidden;font-family:"DM Mono";padding:6px 7px}
+.pt .pn{display:block;font-size:13px;color:var(--text)}
+.pt .ptm{display:block;font-size:10px;color:var(--mut);margin-top:3px}
+.pt i{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);opacity:.85}
+.pt.c{background:rgba(78,160,130,.15);border-color:rgba(78,160,130,.55)}
+.pt.w{background:rgba(192,85,85,.24);border-color:rgba(192,85,85,.75)}
+.pt.n{border-style:dashed;opacity:.5}
+.pt.slow .ptm{color:var(--gold)}
+.pt .tdot{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--text);box-shadow:0 0 0 2px rgba(192,85,85,.6)}
+.pt:hover{filter:brightness(1.25)}
+.palLeg{font-size:11px;color:var(--mut);margin-top:10px;line-height:1.9}
+.palLeg .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 5px 0 12px;vertical-align:-1px}
+.palLeg .sw:first-child{margin-left:0}
+.palLeg .sw.n{border:1px dashed rgba(232,228,216,.5)}
+.palLeg .sw.t{width:7px;height:7px;border-radius:50%;background:var(--text);box-shadow:0 0 0 2px rgba(192,85,85,.6);vertical-align:0}
+.rq{scroll-margin-top:12px}
+.trapNote{margin-left:auto;font-family:"DM Mono";font-size:10.5px;color:var(--red);white-space:nowrap;padding-left:8px}
+.opt.rOk{border-color:var(--green);background:rgba(78,160,130,.18)}
+.opt.rNo{border-color:var(--red);background:rgba(192,85,85,.15)}
+.opt:disabled{cursor:default}
+details summary{cursor:pointer;color:var(--gold);margin-bottom:4px}
+@media(max-width:560px){.vH{font-size:19px}.pal2{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}}
+</style>
+</head>
+<body>
+<div id="loginScreen"><div class="loginCard">
+ <h1>ROAD TO IIM</h1><h2 id="lgTitle"></h2>
+ <label for="stuName">FULL NAME</label><input type="text" id="stuName" placeholder="Your full name" autocomplete="off">
+ <label for="stuPin">PIN</label><input type="text" id="stuPin" placeholder="STU########## or IMS##########" autocomplete="off" maxlength="13">
+ <label for="stuBatch">BATCH</label>
+ <select id="stuBatch"><option value="">-- Select your batch --</option>
+  <optgroup label="Classroom"><option>A2701</option><option>A2702</option><option>A2703</option><option>A2704</option><option>A2705</option><option>A2706</option><option>A2707</option><option>A2708</option><option>A2709</option><option>A2710</option><option>A2711</option><option>A2712</option><option>A2714</option><option>A2715</option><option>A2716</option><option>A2717</option><option>A2718</option><option>A2719</option><option>A2720</option></optgroup>
+  <optgroup label="School"><option>Zebar</option></optgroup>
+  <optgroup label="Online"><option>27E101</option><option>27E102</option><option>27E103</option><option>27E104</option><option>27E105</option><option>27E106</option><option>27E107</option><option>27E108</option><option>27E109</option><option>27E110</option><option>28E101</option><option>28E102</option><option>28E103</option><option>28E104</option><option>28E105</option><option>28E106</option><option>28E107</option><option>28E108</option><option>28E109</option><option>28E110</option></optgroup>
+  <optgroup label="IPMAT 28"><option>Z2801</option><option>S2801</option><option>A2804</option><option>PN2801</option></optgroup>
+  <optgroup label="Admin"><option>Admin</option></optgroup>
+ </select>
+ <div id="loginErr"></div>
+ <div id="winBanner" style="display:none;margin-top:14px;padding:10px 12px;border:1px solid rgba(212,169,78,.5);border-radius:8px;background:rgba(212,169,78,.08);font-size:13px;line-height:1.5"></div>
+ <div id="lockMsg" style="display:none;margin-top:14px;padding:12px;border:1px solid rgba(192,85,85,.5);border-radius:8px;background:rgba(192,85,85,.1);font-size:14px;line-height:1.5"></div>
+ <div id="adminNote" style="display:none;margin-top:10px;font-family:'DM Mono';font-size:10.5px;color:var(--gold);letter-spacing:.06em"></div>
+ <button id="loginBtn">Start Test</button>
+ <div class="testMeta" id="lgMeta"></div>
+</div></div>
+
+<div id="secBanner"><div class="inner"><h2 id="sbTitle"></h2><div class="mono" id="sbSub"></div></div></div>
+<div id="testScreen">
+ <div id="topBar"><span class="tName" id="tbName"></span><span class="mono" id="qCounter"></span><span id="timer">--:--</span></div>
+ <div id="rfTimerWrap"><div id="rfTimerBar"></div></div>
+ <div id="layout">
+  <div>
+   <div class="card">
+    <span class="secBadge" id="secBadge"></span>
+    <div id="passageBox"></div>
+    <div id="qText"></div>
+    <div id="exBox"></div>
+    <div id="optBox"></div>
+   </div>
+   <div class="card" style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
+    <div><button class="btn ghost" id="prevBtn" onclick="nav(-1)">&#8249; Prev</button> <button class="btn" onclick="nav(1)">Next &#8250;</button> <button class="btn ghost" id="clrBtn" onclick="clearResp()">Clear response</button> <button class="btn ghost" id="mrkBtn" onclick="toggleMark()">Mark for review</button></div>
+    <div><button class="btn ghost" id="endSecBtn" style="display:none" onclick="if(confirm('End this section early? You cannot return to it.'))endSectionEarly()">End Section &#8250;</button> <button class="btn green" id="submitBtn" onclick="if(confirm('Submit test?'))submitTest()">Submit</button></div>
+   </div>
+  </div>
+  <div id="sidePanel" class="card"><h3>QUESTION PALETTE</h3><div id="palette"></div>
+   <div class="legend"><span style="background:rgba(78,160,130,.6)"></span>Answered<br><span style="background:rgba(155,120,210,.55)"></span>Marked for review<br><span style="background:#152136;border:1px solid #D4A94E"></span>Current</div>
+  </div>
+ </div>
+</div>
+
+<div id="resultsScreen">
+ <h1 id="resTitle" style="font-size:26px"></h1>
+ <div class="mono" id="resSub" style="margin:6px 0 4px"></div>
+ <button id="pdfBtn" class="btn" onclick="downloadPDF()">Download PDF</button>
+ <div class="statGrid">
+  <div class="stat"><div class="v" id="stScore">0</div><div class="l" id="stMaxL">SCORE</div></div>
+  <div class="stat"><div class="v" id="stCorrect">0</div><div class="l">CORRECT</div></div>
+  <div class="stat"><div class="v" id="stWrong">0</div><div class="l">WRONG</div></div>
+  <div class="stat"><div class="v" id="stSkipped">0</div><div class="l">SKIPPED</div></div>
+  <div class="stat"><div class="v" id="stAcc">&mdash;</div><div class="l">ACCURACY</div></div>
+  <div class="stat"><div class="v" id="stTax">&mdash;</div><div class="l">GUESSING TAX</div></div>
+  <div class="stat"><div class="v" id="stTime">0:00</div><div class="l">TIME TAKEN</div></div>
+ </div>
+ <div class="secErr" id="secErrBox"></div>
+ <div id="anaBox"></div>
+ <div id="retryBox"></div>
+ <h1 style="font-size:19px;margin:14px 0 10px">Question Review</h1>
+ <div id="reviewBox"></div>
+</div>
+
+<script>
+/* ============================================================
+   ROAD TO IIM — Studio-built portal test
+   Whitelist v5 · Safety Net · 16-field payload · PATH 2 tags
+   ============================================================ */
+var CFG={"testName":"IIMK BMS Daily VA 02","examName":"IIMK BMS AT","maxMarks":75,"minutes":30,"c":3,"w":-1,"titaW":-1,"titaWSec":null,"hasTita":false,"navNote":"free navigation","sectional":null,"fileName":"iimk_bms_IIMK_BMS_Daily_VA_02.html","snKey":"riim_session_IIMK_BMS_Daily_VA_02","bankPrefix":"IIMK_BMS_Daily_VA_02","rapid":false,"lock":false,"window":null,"build":{"studio":"3.2","at":"2026-12-24T02:29:10.167Z","hash":"24288880","n":25}};
+var QUESTIONS=[{"id":"IIMK_VA_D02_001","section":"VA","format":"RC: who holds which view","kind":"mcq","passage":"Ask a politician where new jobs come from and the answer will almost always be the same: small business, the \"backbone of the economy\". Much of its authority rests on one study. In 1978 David Birch, an economist at MIT, reported that small firms had produced about 80 per cent of the new jobs created between 1968 and 1976, and he repeated the finding before Congress. In the 1980s Richard Lesher, president of the US Chamber of Commerce, repeated that small firms created \"eight out of every 10 new jobs\".\n\nThe number did not survive its critics. Birch had judged the size of a firm by the people employed at a single location, not by the company as a whole. A large chain that opened a new branch therefore appeared in his tables as a small employer, and jobs that big companies spread across many sites were booked to the small column. Birch himself later described his 80 per cent as a \"silly number\".\n\nNone of this makes small firms a sideshow. Many owners, from contractors to florists, earn a living from them, and many of those owners have no wish to grow. That, however, is exactly why size is a poor guide to hiring. Most small businesses close within five years, and most of the survivors stay small. The jobs of the 1970s, like most new jobs since, came from a handful of firms that grew very fast.\n\nEven Ronald Reagan's White House, where small business was called \"bedrock Republican\", had an economist who said as much. \"It is not the small businesses that created the jobs,\" remarked Murray Weidenbaum, the first to chair Reagan's Council of Economic Advisers; growth did. That the praise carried on regardless suggests it had never really been a finding about jobs.\n\nIt was, rather, a way of talking about something else. Jimmy Carter liked to remind voters that he was the first small-business owner to occupy the White House since Harry Truman, and colleges caught the same mood: eight American universities offered a course on starting a business in 1970, and 137 did by 1980. The small firm became a symbol, set against big companies and big government, and a symbol does not need accurate figures to survive. If the aim is jobs, the question worth asking of a firm is not how small it is but whether it is growing.","stem":"The passage places which of the following on the same side of the argument about where new jobs come from?","options":["Birch's critics and Weidenbaum, both doubting that small size accounts for where new hiring comes from","Weidenbaum and the 1980s politicians, both crediting growth rather than small firms with new jobs","Birch and Weidenbaum, both treating the size of firms as the key to new jobs","Lesher and Birch's critics, both counting new jobs by whole company and not by site"],"answer":"Birch's critics and Weidenbaum, both doubting that small size accounts for where new hiring comes from","answerIndex":0,"tags":["KEY","scope shift","wrong voice","false link"],"optionTags":[null,"rc-scope-shift","rc-wrong-voice","rc-false-link"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (a)\nThe passage sets two camps against each other. On one side are Birch's 80 per cent and Lesher's \"eight out of every 10 new jobs\". On the other are Birch's critics, who showed that his site-by-site count booked big companies' jobs to the small column, and Weidenbaum, who said \"It is not the small businesses that created the jobs\"; growth did.\nCorrect (a): the critics and Weidenbaum both reject the idea that smallness explains new jobs. The student must join paragraph two (the critics) with paragraph four (Weidenbaum).\nLead distractor (b): it tempts because Weidenbaum did credit growth, and he worked for the White House of the 1980s. But the politicians kept praising small firms: the writer says the praise \"carried on regardless\" of what he said. The student stretched one adviser's view to the whole government around him.\nIncorrect (c): only Birch treated size as the key; Weidenbaum said the opposite. The student gave Birch's view to both economists.\nIncorrect (d): Lesher repeated Birch's site-based claim; nothing says he counted by whole company. The student joined two names the passage keeps apart.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind solve, strong solve, human read)"},{"id":"IIMK_VA_D02_002","section":"VA","format":"RC: author would NOT agree","kind":"mcq","passage":"Ask a politician where new jobs come from and the answer will almost always be the same: small business, the \"backbone of the economy\". Much of its authority rests on one study. In 1978 David Birch, an economist at MIT, reported that small firms had produced about 80 per cent of the new jobs created between 1968 and 1976, and he repeated the finding before Congress. In the 1980s Richard Lesher, president of the US Chamber of Commerce, repeated that small firms created \"eight out of every 10 new jobs\".\n\nThe number did not survive its critics. Birch had judged the size of a firm by the people employed at a single location, not by the company as a whole. A large chain that opened a new branch therefore appeared in his tables as a small employer, and jobs that big companies spread across many sites were booked to the small column. Birch himself later described his 80 per cent as a \"silly number\".\n\nNone of this makes small firms a sideshow. Many owners, from contractors to florists, earn a living from them, and many of those owners have no wish to grow. That, however, is exactly why size is a poor guide to hiring. Most small businesses close within five years, and most of the survivors stay small. The jobs of the 1970s, like most new jobs since, came from a handful of firms that grew very fast.\n\nEven Ronald Reagan's White House, where small business was called \"bedrock Republican\", had an economist who said as much. \"It is not the small businesses that created the jobs,\" remarked Murray Weidenbaum, the first to chair Reagan's Council of Economic Advisers; growth did. That the praise carried on regardless suggests it had never really been a finding about jobs.\n\nIt was, rather, a way of talking about something else. Jimmy Carter liked to remind voters that he was the first small-business owner to occupy the White House since Harry Truman, and colleges caught the same mood: eight American universities offered a course on starting a business in 1970, and 137 did by 1980. The small firm became a symbol, set against big companies and big government, and a symbol does not need accurate figures to survive. If the aim is jobs, the question worth asking of a firm is not how small it is but whether it is growing.","stem":"The writer would most likely NOT agree with which of the following?","options":["Many of the people who run small firms are quite content to keep them small.","Praise of small firms in the 1980s rested mainly on evidence about jobs.","Growth in the economy probably did more than the size of firms to create the new jobs.","Small firms are a real part of the economy, not a sideshow."],"answer":"Praise of small firms in the 1980s rested mainly on evidence about jobs.","answerIndex":1,"tags":["detail as main","KEY","wrong voice","true but not the answer"],"optionTags":["rc-detail-as-main",null,"rc-wrong-voice","rc-true-not-answer"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (b)\nThe fourth paragraph reports that Reagan's own economist said small businesses did not create the jobs, and the writer adds: \"That the praise carried on regardless suggests it had never really been a finding about jobs.\"\nCorrect (b): the writer thinks the praise was a way of talking about something else, not a reading of the jobs evidence, so the writer would reject this statement. That one sentence settles it.\nLead distractor (a): it tempts because it sounds like a point against small business, so a reader may think the writer is attacking it. In fact it comes from the concession paragraph, where the writer grants that \"many of those owners have no wish to grow\". The student took a side point the writer accepts for the writer's quarrel.\nIncorrect (c): it is Weidenbaum's line, \"growth did\", but the writer says Weidenbaum \"said as much\", so the writer shares it. The student treated a quoted view as one the writer rejects.\nIncorrect (d): this is the writer's own concession: \"None of this makes small firms a sideshow.\" The student read the attack on the jobs figure as an attack on small firms themselves.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind solve, strong solve, human read)"},{"id":"IIMK_VA_D02_003","section":"VA","format":"RC: purpose of a detail","kind":"mcq","passage":"Ask a politician where new jobs come from and the answer will almost always be the same: small business, the \"backbone of the economy\". Much of its authority rests on one study. In 1978 David Birch, an economist at MIT, reported that small firms had produced about 80 per cent of the new jobs created between 1968 and 1976, and he repeated the finding before Congress. In the 1980s Richard Lesher, president of the US Chamber of Commerce, repeated that small firms created \"eight out of every 10 new jobs\".\n\nThe number did not survive its critics. Birch had judged the size of a firm by the people employed at a single location, not by the company as a whole. A large chain that opened a new branch therefore appeared in his tables as a small employer, and jobs that big companies spread across many sites were booked to the small column. Birch himself later described his 80 per cent as a \"silly number\".\n\nNone of this makes small firms a sideshow. Many owners, from contractors to florists, earn a living from them, and many of those owners have no wish to grow. That, however, is exactly why size is a poor guide to hiring. Most small businesses close within five years, and most of the survivors stay small. The jobs of the 1970s, like most new jobs since, came from a handful of firms that grew very fast.\n\nEven Ronald Reagan's White House, where small business was called \"bedrock Republican\", had an economist who said as much. \"It is not the small businesses that created the jobs,\" remarked Murray Weidenbaum, the first to chair Reagan's Council of Economic Advisers; growth did. That the praise carried on regardless suggests it had never really been a finding about jobs.\n\nIt was, rather, a way of talking about something else. Jimmy Carter liked to remind voters that he was the first small-business owner to occupy the White House since Harry Truman, and colleges caught the same mood: eight American universities offered a course on starting a business in 1970, and 137 did by 1980. The small firm became a symbol, set against big companies and big government, and a symbol does not need accurate figures to survive. If the aim is jobs, the question worth asking of a firm is not how small it is but whether it is growing.","stem":"Why does the writer mention the number of universities that offered a course on starting a business?","options":["to show that the colleges took Birch's figure on new jobs at face value","to suggest that the courses played some part in producing the fast growers","to show that the mood among politicians had spread to the colleges","to show that colleges made small business popular before politicians did"],"answer":"to show that the mood among politicians had spread to the colleges","answerIndex":2,"tags":["wrong voice","false link","KEY","reversal"],"optionTags":["rc-wrong-voice","rc-false-link",null,"rc-reversal"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (c)\nThe last paragraph opens by saying the praise of small firms \"was, rather, a way of talking about something else\". It then gives two signs of that: Carter presenting himself as a small-business owner, and the colleges, which \"caught the same mood\": eight universities offered a course on starting a business in 1970 and 137 by 1980.\nCorrect (c): the course figures show the political mood reaching the colleges. The student must join the figures to \"caught the same mood\" and to the paragraph's opening claim.\nLead distractor (a): it tempts because the figures come straight after the discussion of Birch's number. But the writer ties the courses to a mood, not to any figure; reading the colleges as Birch's supporters puts his view in their mouths.\nIncorrect (b): even \"some part\" is more than the passage says: it never links the courses to the fast-growing firms; the student invented a cause.\nIncorrect (d): the colleges \"caught\" the mood from the politicians, so the option turns the order round.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind solve, strong solve, human read)"},{"id":"IIMK_VA_D02_004","section":"VA","format":"RC: detail","kind":"mcq","passage":"Ask a politician where new jobs come from and the answer will almost always be the same: small business, the \"backbone of the economy\". Much of its authority rests on one study. In 1978 David Birch, an economist at MIT, reported that small firms had produced about 80 per cent of the new jobs created between 1968 and 1976, and he repeated the finding before Congress. In the 1980s Richard Lesher, president of the US Chamber of Commerce, repeated that small firms created \"eight out of every 10 new jobs\".\n\nThe number did not survive its critics. Birch had judged the size of a firm by the people employed at a single location, not by the company as a whole. A large chain that opened a new branch therefore appeared in his tables as a small employer, and jobs that big companies spread across many sites were booked to the small column. Birch himself later described his 80 per cent as a \"silly number\".\n\nNone of this makes small firms a sideshow. Many owners, from contractors to florists, earn a living from them, and many of those owners have no wish to grow. That, however, is exactly why size is a poor guide to hiring. Most small businesses close within five years, and most of the survivors stay small. The jobs of the 1970s, like most new jobs since, came from a handful of firms that grew very fast.\n\nEven Ronald Reagan's White House, where small business was called \"bedrock Republican\", had an economist who said as much. \"It is not the small businesses that created the jobs,\" remarked Murray Weidenbaum, the first to chair Reagan's Council of Economic Advisers; growth did. That the praise carried on regardless suggests it had never really been a finding about jobs.\n\nIt was, rather, a way of talking about something else. Jimmy Carter liked to remind voters that he was the first small-business owner to occupy the White House since Harry Truman, and colleges caught the same mood: eight American universities offered a course on starting a business in 1970, and 137 did by 1980. The small firm became a symbol, set against big companies and big government, and a symbol does not need accurate figures to survive. If the aim is jobs, the question worth asking of a firm is not how small it is but whether it is growing.","stem":"According to the passage, how did Birch himself later describe his 80 per cent figure?","options":["as a figure his critics had largely shown to be wrong","as a count he had made too hastily and would one day redo","as a figure he still largely defended against his critics","as a number he largely ceased to take seriously"],"answer":"as a number he largely ceased to take seriously","answerIndex":3,"tags":["half right","outside the passage","reversal","KEY"],"optionTags":["rc-half-right","rc-out-of-scope","rc-reversal",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (d)\nThe second paragraph ends: \"Birch himself later described his 80 per cent as a 'silly number'.\"\nCorrect (d): calling his own figure a \"silly number\" means he no longer took it seriously. That one sentence settles it; the operative word is \"silly\".\nLead distractor (a): it tempts because it keeps half of the story: the critics did show the figure was wrong. But the stem asks how Birch himself described it; the passage gives his own word, \"silly\", not a nod to his critics. The student kept the critics' verdict and lost Birch's own.\nIncorrect (b): the passage says nothing about haste or about Birch planning a new count; this adds a story the passage does not tell.\nIncorrect (c): the passage says the opposite: Birch dismissed the figure as \"silly\"; he did not defend it. The student read Birch as the figure's champion because he made it.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind solve, strong solve, human read)"},{"id":"IIMK_VA_D02_005","section":"VA","format":"RC: assumption","kind":"mcq","passage":"Ask a politician where new jobs come from and the answer will almost always be the same: small business, the \"backbone of the economy\". Much of its authority rests on one study. In 1978 David Birch, an economist at MIT, reported that small firms had produced about 80 per cent of the new jobs created between 1968 and 1976, and he repeated the finding before Congress. In the 1980s Richard Lesher, president of the US Chamber of Commerce, repeated that small firms created \"eight out of every 10 new jobs\".\n\nThe number did not survive its critics. Birch had judged the size of a firm by the people employed at a single location, not by the company as a whole. A large chain that opened a new branch therefore appeared in his tables as a small employer, and jobs that big companies spread across many sites were booked to the small column. Birch himself later described his 80 per cent as a \"silly number\".\n\nNone of this makes small firms a sideshow. Many owners, from contractors to florists, earn a living from them, and many of those owners have no wish to grow. That, however, is exactly why size is a poor guide to hiring. Most small businesses close within five years, and most of the survivors stay small. The jobs of the 1970s, like most new jobs since, came from a handful of firms that grew very fast.\n\nEven Ronald Reagan's White House, where small business was called \"bedrock Republican\", had an economist who said as much. \"It is not the small businesses that created the jobs,\" remarked Murray Weidenbaum, the first to chair Reagan's Council of Economic Advisers; growth did. That the praise carried on regardless suggests it had never really been a finding about jobs.\n\nIt was, rather, a way of talking about something else. Jimmy Carter liked to remind voters that he was the first small-business owner to occupy the White House since Harry Truman, and colleges caught the same mood: eight American universities offered a course on starting a business in 1970, and 137 did by 1980. The small firm became a symbol, set against big companies and big government, and a symbol does not need accurate figures to survive. If the aim is jobs, the question worth asking of a firm is not how small it is but whether it is growing.","stem":"The conclusion the writer draws in the fourth paragraph about the praise of small firms depends on which of the following assumptions?","options":["Calling small business \"bedrock Republican\" was meant as a plain claim about how small firms hire new staff.","Those who kept on praising small firms were mostly aware of what their own economist had said.","Small firms probably did not create most of the jobs the praise credited them with.","Weidenbaum's remark led the government to drop its praise of small firms for some years."],"answer":"Those who kept on praising small firms were mostly aware of what their own economist had said.","answerIndex":1,"tags":["word match","KEY","true but not the answer","reversal"],"optionTags":["rc-word-match",null,"rc-true-not-answer","rc-reversal"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Hard","explanation":"Answer: (b)\nIn the fourth paragraph the writer's step runs like this: inside Reagan's White House an economist said that small businesses did not create the jobs; the praise \"carried on regardless\"; so the praise was never really about jobs.\nCorrect (b): the step works only if the people doing the praising knew what their own economist had said. If they had never heard it, they could have praised small firms in good faith for the jobs they believed those firms created, and the conclusion would not follow. The passage never states this; the student has to see the gap between \"regardless\" and \"never a finding\".\nLead distractor (a): it reuses the quoted phrase \"bedrock Republican\", so it looks tied to the argument. But that phrase points to politics, not hiring, and if it were a claim about hiring it would cut against the conclusion. The student matched words, not reasoning.\nIncorrect (c): the writer does argue this in earlier paragraphs, so it feels needed. But it is a stated premise about jobs, not the unstated link between the remark and the praise. True, but not the answer.\nIncorrect (d): the passage says the praise \"carried on regardless\", the reverse of this.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind solve, strong solve, human read)"},{"id":"IIMK_VA_D02_006","section":"VA","format":"VA: idiom","kind":"mcq","passage":null,"stem":"Complete the sentence by choosing the most appropriate idiom from the options given below.\nThe post of regional head at the loss-making Kolkata branch had been offered to three managers in two years, and each had left within months with a damaged record; when Neha was finally talked into taking it, her colleagues privately called the job ______.","options":["a cash cow","a golden handshake","a poisoned chalice","a war chest"],"answer":"a poisoned chalice","answerIndex":2,"tags":["real idiom, wrong meaning","real idiom, wrong meaning","KEY","real idiom, wrong meaning"],"optionTags":["vocab-wrong-idiom","vocab-wrong-idiom",null,"vocab-wrong-idiom"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (c)\nCorrect (c): \"a poisoned chalice\" is a job or prize that looks attractive but is likely to harm whoever takes it. Every manager who took the Kolkata post \"left within months with a damaged record\".\nIncorrect (a): \"a cash cow\" is a part of a business that brings in steady profit. The branch was loss-making.\nIncorrect (b): \"a golden handshake\" is a large payment given to someone when they leave a job. Nobody was paid to leave.\nIncorrect (d): \"a war chest\" is a store of money kept ready for a fight or a campaign; the blank describes a job, not a fund.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: key fixed by 'each had left within months with a damaged record'"},{"id":"IIMK_VA_D02_007","section":"VA","format":"VA: idiom","kind":"mcq","passage":null,"stem":"Complete the sentence by choosing the most appropriate idiom from the options given below.\nWhen a much larger rival made a hostile bid for the family-run spice company, the founders turned to a friendly investor who agreed to buy a controlling stake and keep the management in place; the trade press soon described the investor as ______.","options":["a white knight","a golden handshake","a war chest","a cash cow"],"answer":"a white knight","answerIndex":0,"tags":["KEY","real idiom, wrong meaning","real idiom, wrong meaning","real idiom, wrong meaning"],"optionTags":[null,"vocab-wrong-idiom","vocab-wrong-idiom","vocab-wrong-idiom"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (a)\nCorrect (a): \"a white knight\" is a friendly buyer who rescues a company from an unwelcome takeover. The investor stepped in against the \"hostile bid\" and kept the management in place.\nIncorrect (b): \"a golden handshake\" is a large payment to someone leaving a job; it describes money, not a person who rescues a firm.\nIncorrect (c): \"a war chest\" is money kept ready for a fight; the founders may have needed one, but the blank describes the investor, a person.\nIncorrect (d): \"a cash cow\" is a business that earns steady profit; it is not a rescuer.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: key fixed by 'friendly investor' against a 'hostile bid'"},{"id":"IIMK_VA_D02_008","section":"VA","format":"VA: idiom","kind":"mcq","passage":null,"stem":"Complete the sentence by choosing the most appropriate idiom from the options given below.\nThe company's old detergent brand had not been advertised for ten years and needed no new investment, yet it still brought in steady profits every quarter, which paid for the firm's riskier launches; the board rightly treated the brand as ______.","options":["a war chest","a poisoned chalice","a golden handshake","a cash cow"],"answer":"a cash cow","answerIndex":3,"tags":["real idiom, wrong meaning","real idiom, wrong meaning","real idiom, wrong meaning","KEY"],"optionTags":["vocab-wrong-idiom","vocab-wrong-idiom","vocab-wrong-idiom",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (d)\nCorrect (d): \"a cash cow\" is a product or business that earns steady profit with little new spending. The brand \"needed no new investment, yet it still brought in steady profits\".\nIncorrect (a): \"a war chest\" is money set aside for a coming fight; the brand earns money but is not a fund held in reserve for a battle.\nIncorrect (b): \"a poisoned chalice\" looks attractive but harms whoever takes it; the brand helped the firm.\nIncorrect (c): \"a golden handshake\" is a payment to someone leaving a job, not a product.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: key fixed by 'needed no new investment, yet it still brought in steady profits'"},{"id":"IIMK_VA_D02_009","section":"VA","format":"VA: idiom meaning","kind":"mcq","passage":null,"stem":"Choose the option that best gives the meaning of the idiom as it is used in the sentence.\nAfter the sales slump, the managing director told the board that the plan to open a second warehouse in Pune would stay on the back burner.\nWhat does it mean when someone says this?","options":["that the plan had been dropped for good and would not be raised again","that the plan was set aside for now, to be taken up again later","that the plan would be worked on slowly, a little at a time","that the plan would now move ahead faster than before"],"answer":"that the plan was set aside for now, to be taken up again later","answerIndex":1,"tags":["near-miss sense","KEY","literal reading","reversal"],"optionTags":["vocab-shade",null,"rc-literal","rc-reversal"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (b)\nCorrect (b): to keep something \"on the back burner\" is to put it aside for the time being because something else matters more, meaning to return to it later. After a sales slump the warehouse plan waits.\nIncorrect (a): the idiom means postponed, not cancelled; \"would stay\" on the back burner shows the plan still exists.\nIncorrect (c): this is the literal picture of a pot left to simmer slowly; the idiom does not mean slow work on the plan.\nIncorrect (d): this is the reverse; a plan on the back burner is not being pushed forward.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: 'on the back burner' = postponed but not dropped; 'after the sales slump' gives the reason"},{"id":"IIMK_VA_D02_010","section":"VA","format":"VA: idiom meaning","kind":"mcq","passage":null,"stem":"Choose the option that best gives the meaning of the idiom as it is used in the sentence.\nWhen the spare parts reached the plant two days late in July, the logistics head only shrugged and said that this was par for the course during the monsoon.\nWhat does it mean when someone says this?","options":["that the delay was a fair price to pay for the lower freight rates","that the delay broke the terms the supplier had agreed to in writing","that the delay was just what one would normally expect in those conditions","that the parts had taken the standard number of days set for that route"],"answer":"that the delay was just what one would normally expect in those conditions","answerIndex":2,"tags":["near-miss sense","reversal","KEY","literal reading"],"optionTags":["vocab-shade","rc-reversal",null,"rc-literal"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (c)\nCorrect (c): \"par for the course\" means what is normal or to be expected, usually of something unwelcome. The shrug and \"during the monsoon\" show the head saw the delay as usual for the season.\nIncorrect (a): a neighbouring idea of an acceptable trade-off; nothing in the sentence mentions freight rates or a bargain.\nIncorrect (b): the opposite stance: a breach would be a cause for complaint, not a shrug.\nIncorrect (d): a literal reading of \"par\" as the set standard. The parts were two days late, so they did not meet the standard time.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: idiom meaning; the shrug and 'during the monsoon' mark the normal-but-unwelcome sense"},{"id":"IIMK_VA_D02_011","section":"VA","format":"VA: similar words","kind":"mcq","passage":null,"stem":"Each sentence below has a pair of similar words in brackets. Choose the correct word in each sentence and mark the sequence.\nA. The founders of the dance [A] troupe / [B] troop spent their first year performing at weddings to pay the rent.\nB. When a hotel chain offered them a three-city contract, the dancers waited with [A] bated / [B] baited breath for the final terms.\nC. On their posters, a gold lotus served as the [A] cymbal / [B] symbol of the group.\nD. Impressed by the first show, the hotel group offered to buy a small [A] steak / [B] stake in the company.\nE. The manager, [A] regretful / [B] regrettable about the one booking they had to cancel, sent the hotel a handwritten apology.","options":["ABBAA","AABAA","BABBA","AABBA"],"answer":"AABBA","answerIndex":3,"tags":["confusable or sound-alike","confusable or sound-alike","confusable or sound-alike","KEY"],"optionTags":["vocab-sound-alike","vocab-sound-alike","vocab-sound-alike",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (d) AABBA\nA: troupe (A), a group of performers; a troop is a group of soldiers.\nB: bated (A), held back, as in \"with bated breath\"; baited means set with food as a trap.\nC: symbol (B), a sign that stands for something; a cymbal is a brass plate struck as a musical instrument.\nD: stake (B), a share in a business; a steak is a thick slice of meat.\nE: regretful (A), feeling sorry, describes the manager; regrettable describes an event that people are sorry about.\nIncorrect (a) ABBAA: baited and steak.\nIncorrect (b) AABAA: steak for stake.\nIncorrect (c) BABBA: troop for troupe.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: sequence fixed by 'dance' (troupe), 'a gold lotus ... of the group' (symbol), 'a small ... in the company' (stake) and 'sent ... an apology' (regretful)"},{"id":"IIMK_VA_D02_012","section":"VA","format":"VA: similar words","kind":"mcq","passage":null,"stem":"Each sentence below has a pair of similar words in brackets. Choose the correct word in each sentence and mark the sequence.\nA. The chairman, usually so calm, looked [A] distrait / [B] distraught when the auditors' letter was read out, and his hands shook as he held it.\nB. The directors chose to [A] persecute / [B] prosecute the finance officer who had moved the funds, and the case was filed within a week.\nC. Several shareholders asked the board to [A] forbear / [B] forebear from paying a dividend until the accounts were cleared.\nD. At the dinner for the new investors, the founder's son ate his way through four courses and two desserts; even his friends called him a [A] gourmet / [B] gourmand.\nE. To save money, the board agreed to meet on [A] alternative / [B] alternate Mondays instead of every week.","options":["BBABB","BBAAB","ABABB","BBBBA"],"answer":"BBABB","answerIndex":0,"tags":["KEY","confusable or sound-alike","confusable or sound-alike","confusable or sound-alike"],"optionTags":[null,"vocab-sound-alike","vocab-sound-alike","vocab-sound-alike"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Hard","explanation":"Answer: (a) BBABB\nA: distraught (B), deeply upset, fits the shaking hands; distrait means absent-minded.\nB: prosecute (B), to bring a legal case against someone; to persecute is to treat someone cruelly and unfairly.\nC: forbear (A), to hold back from doing something; a forebear is an ancestor.\nD: gourmand (B), a person who loves eating large amounts; a gourmet cares about the quality of food, not the quantity.\nE: alternate (B), every other one; alternative means another choice.\nIncorrect (b) BBAAB: gourmet for gourmand; four courses and two desserts show quantity.\nIncorrect (c) ABABB: distrait for distraught.\nIncorrect (d) BBBBA: forebear and alternative.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: sequence fixed by 'hands shook' (distraught), 'case was filed' (prosecute) and 'four courses and two desserts' (gourmand)"},{"id":"IIMK_VA_D02_013","section":"VA","format":"VA: multi-blank fill-up","kind":"mcq","passage":null,"stem":"Choose the set of words that best fills the blanks in the sentence.\nThe start-up's founders had expected a large ______ from the new funding round, but when two investors pulled out at the last minute, they had to ______ their hiring plans and ______ the cash already in the bank.","options":["kickback; prune; stave off","tranche; prune; husband","tranche; cull; stave off","kickback; cull; husband"],"answer":"tranche; prune; husband","answerIndex":1,"tags":["near-miss sense","KEY","collocation break","near-miss sense"],"optionTags":["vocab-shade",null,"sc-collocation","vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (b)\nCorrect (b): a \"tranche\" is one portion of a larger sum of money, the right word for a share of a funding round; to \"prune\" plans is to cut them back; to \"husband\" cash is to spend it carefully so that it lasts.\nIncorrect (a): a \"kickback\" is an illegal payment made in return for a favour, not money raised from investors; to \"stave off\" is to keep a danger away, and cash is not a danger.\nIncorrect (c): to \"cull\" is to reduce a group of animals or pick out members of a group; you do not cull plans; \"stave off\" fails as in (a).\nIncorrect (d): \"kickback\" fails as in (a) and \"cull\" as in (c).","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: wrong words by blank: (a) 1,3; (c) 2,3; (d) 1,2"},{"id":"IIMK_VA_D02_014","section":"VA","format":"VA: multi-blank fill-up","kind":"mcq","passage":null,"stem":"Choose the set of words that best fills the blanks in the sentence.\nIn the talks with the new supplier, the purchase head ______ every ______ in the draft contract, refused to give the supplier any ______ on the delivery dates, and asked the supplier's sales team to ______ a new quote by Friday.","options":["flagged; toehold; leeway; send up","marshalled; loophole; remit; send in","flagged; loophole; leeway; send in","flagged; loophole; remit; send up"],"answer":"flagged; loophole; leeway; send in","answerIndex":2,"tags":["near-miss sense","near-miss sense","KEY","near-miss sense"],"optionTags":["vocab-shade","vocab-shade",null,"vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (c)\nCorrect (c): to \"flag\" a problem is to point it out; a \"loophole\" is a gap in the wording of a contract that someone could use; \"leeway\" is freedom to move a little, here on dates; to \"send in\" a quote is to submit it.\nIncorrect (a): a \"toehold\" is a small first position from which to advance, not a gap in a contract; to \"send up\" someone is to make fun of them.\nIncorrect (b): to \"marshal\" is to gather and arrange people or facts in order, not to point out faults; a \"remit\" is the area a person or body is allowed to deal with, not freedom on dates.\nIncorrect (d): \"remit\" fails as in (b) and \"send up\" as in (a).","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: wrong words by blank: (a) 2,4; (b) 1,3; (d) 3,4"},{"id":"IIMK_VA_D02_015","section":"VA","format":"VA: multi-blank fill-up","kind":"mcq","passage":null,"stem":"Choose the set of words that best fills the blanks in the sentence.\nAfter two years of ______ sales, the retail chain decided to ______ its store network, closing forty outlets in smaller towns; the move got the ______ from most analysts, though several warned that the brand's ______ in those towns would be hard to win back.","options":["sagging; streamline; nod; foothold","lopsided; streamline; nudge; foothold","sagging; straddle; nod; stint","lopsided; straddle; nod; foothold"],"answer":"sagging; streamline; nod; foothold","answerIndex":0,"tags":["KEY","near-miss sense","collocation break","near-miss sense"],"optionTags":[null,"vocab-shade","sc-collocation","vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Hard","explanation":"Answer: (a)\nCorrect (a): \"sagging\" sales are falling or weakening; to \"streamline\" a network is to make it smaller and more efficient, which closing outlets does; to get the \"nod\" from analysts is to get their approval; a \"foothold\" is a secure position from which a business can grow.\nIncorrect (b): \"lopsided\" means uneven, with one side larger, not falling; a \"nudge\" is a small push, not approval.\nIncorrect (c): to \"straddle\" is to sit or stand across something, or to cover two areas; it does not mean to cut back; a \"stint\" is a spell of time spent doing a job, not a position held in a market.\nIncorrect (d): \"lopsided\" fails as in (b) and \"straddle\" as in (c).","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: wrong words by blank: (b) 1,3; (c) 2,4; (d) 1,2"},{"id":"IIMK_VA_D02_016","section":"VA","format":"VA: word-bank cloze","kind":"mcq","passage":"Word bank: dour, wily, skittish, prescient, impudent, rueful, waspish, disconsolate\n\nThe old owl who ruled the forest needed a messenger, and three animals came to the clearing to ask for the post. The first was a hare, so (i) ______ that the snap of a twig sent her bolting into the grass, and the owl had to wait an hour for her to come back.\n\nThe second was a tortoise who rarely smiled and never joked. He was (ii) ______ in manner, but he listened closely to every creature who spoke and remembered what each one said.\n\nThe third was a jackal, the most (iii) ______ animal in the forest. He praised the owl's wisdom, promised to carry every message faster than the wind, and, while the others waited, quietly sent the hare off to fetch water so that she would miss her turn.\n\nThe owl chose the jackal. The hare, who had come back at last, heard the news and sat under a tree, (iv) ______, refusing even the berries the other animals brought her.\n\nWithin a week the jackal had lost two messages and eaten the gift that came with a third. The tortoise, it turned out, had been (v) ______: on the very first day he had told the owl that the jackal would fail, and had named the week it would happen.","stem":"Read the passage and choose the word from the word bank that best fills each numbered blank.\nWhich word best fills blank (i)?","options":["impudent","dour","rueful","skittish"],"answer":"skittish","answerIndex":3,"tags":["near-miss sense","near-miss sense","near-miss sense","KEY"],"optionTags":["vocab-shade","vocab-shade","vocab-shade",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (d)\nCorrect (d): skittish means nervous and easily frightened. The rest of the sentence settles it: \"the snap of a twig sent her bolting into the grass\".\nIncorrect (a): impudent means rude and disrespectful; the hare runs away, she is not rude.\nIncorrect (b): dour means stern and gloomy, a trait the passage gives to the tortoise, not the hare.\nIncorrect (c): rueful means sorry about something one has done; the hare has done nothing to regret.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: blank (i) fixed by 'the snap of a twig sent her bolting'"},{"id":"IIMK_VA_D02_017","section":"VA","format":"VA: word-bank cloze","kind":"mcq","passage":"Word bank: dour, wily, skittish, prescient, impudent, rueful, waspish, disconsolate\n\nThe old owl who ruled the forest needed a messenger, and three animals came to the clearing to ask for the post. The first was a hare, so (i) ______ that the snap of a twig sent her bolting into the grass, and the owl had to wait an hour for her to come back.\n\nThe second was a tortoise who rarely smiled and never joked. He was (ii) ______ in manner, but he listened closely to every creature who spoke and remembered what each one said.\n\nThe third was a jackal, the most (iii) ______ animal in the forest. He praised the owl's wisdom, promised to carry every message faster than the wind, and, while the others waited, quietly sent the hare off to fetch water so that she would miss her turn.\n\nThe owl chose the jackal. The hare, who had come back at last, heard the news and sat under a tree, (iv) ______, refusing even the berries the other animals brought her.\n\nWithin a week the jackal had lost two messages and eaten the gift that came with a third. The tortoise, it turned out, had been (v) ______: on the very first day he had told the owl that the jackal would fail, and had named the week it would happen.","stem":"Read the passage and choose the word from the word bank that best fills each numbered blank.\nWhich word best fills blank (ii)?","options":["wily","dour","impudent","prescient"],"answer":"dour","answerIndex":1,"tags":["near-miss sense","KEY","near-miss sense","near-miss sense"],"optionTags":["vocab-shade",null,"vocab-shade","vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (b)\nCorrect (b): dour means stern, serious and unsmiling. The sentence before gives it: he \"rarely smiled and never joked\", and the blank describes his manner.\nIncorrect (a): wily means clever at tricking others, which is the jackal's trait, not the tortoise's.\nIncorrect (c): impudent means rude and cheeky; nothing he does is rude.\nIncorrect (d): prescient means knowing what will happen before it does. The tortoise turns out to be prescient, but that is not a manner, and \"but he listened closely\" contrasts the blank with his attention, which suits a gloomy manner, not foresight.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: blank (ii) fixed by 'rarely smiled and never joked' and 'in manner'"},{"id":"IIMK_VA_D02_018","section":"VA","format":"VA: word-bank cloze","kind":"mcq","passage":"Word bank: dour, wily, skittish, prescient, impudent, rueful, waspish, disconsolate\n\nThe old owl who ruled the forest needed a messenger, and three animals came to the clearing to ask for the post. The first was a hare, so (i) ______ that the snap of a twig sent her bolting into the grass, and the owl had to wait an hour for her to come back.\n\nThe second was a tortoise who rarely smiled and never joked. He was (ii) ______ in manner, but he listened closely to every creature who spoke and remembered what each one said.\n\nThe third was a jackal, the most (iii) ______ animal in the forest. He praised the owl's wisdom, promised to carry every message faster than the wind, and, while the others waited, quietly sent the hare off to fetch water so that she would miss her turn.\n\nThe owl chose the jackal. The hare, who had come back at last, heard the news and sat under a tree, (iv) ______, refusing even the berries the other animals brought her.\n\nWithin a week the jackal had lost two messages and eaten the gift that came with a third. The tortoise, it turned out, had been (v) ______: on the very first day he had told the owl that the jackal would fail, and had named the week it would happen.","stem":"Read the passage and choose the word from the word bank that best fills each numbered blank.\nWhich word best fills blank (iii)?","options":["wily","skittish","rueful","dour"],"answer":"wily","answerIndex":0,"tags":["KEY","near-miss sense","near-miss sense","near-miss sense"],"optionTags":[null,"vocab-shade","vocab-shade","vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (a)\nCorrect (a): wily means skilled at getting what one wants by tricks. The jackal flatters the owl, makes a grand promise and tricks the hare into missing her turn.\nIncorrect (b): skittish means easily frightened, the hare's trait.\nIncorrect (c): rueful means sorry for what one has done; the jackal shows no regret.\nIncorrect (d): dour means stern and gloomy; the jackal is all praise and promises.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: blank (iii) fixed by the flattery, the promise and the trick played on the hare"},{"id":"IIMK_VA_D02_019","section":"VA","format":"VA: word-bank cloze","kind":"mcq","passage":"Word bank: dour, wily, skittish, prescient, impudent, rueful, waspish, disconsolate\n\nThe old owl who ruled the forest needed a messenger, and three animals came to the clearing to ask for the post. The first was a hare, so (i) ______ that the snap of a twig sent her bolting into the grass, and the owl had to wait an hour for her to come back.\n\nThe second was a tortoise who rarely smiled and never joked. He was (ii) ______ in manner, but he listened closely to every creature who spoke and remembered what each one said.\n\nThe third was a jackal, the most (iii) ______ animal in the forest. He praised the owl's wisdom, promised to carry every message faster than the wind, and, while the others waited, quietly sent the hare off to fetch water so that she would miss her turn.\n\nThe owl chose the jackal. The hare, who had come back at last, heard the news and sat under a tree, (iv) ______, refusing even the berries the other animals brought her.\n\nWithin a week the jackal had lost two messages and eaten the gift that came with a third. The tortoise, it turned out, had been (v) ______: on the very first day he had told the owl that the jackal would fail, and had named the week it would happen.","stem":"Read the passage and choose the word from the word bank that best fills each numbered blank.\nWhich word best fills blank (iv)?","options":["skittish","prescient","disconsolate","impudent"],"answer":"disconsolate","answerIndex":2,"tags":["near-miss sense","near-miss sense","KEY","near-miss sense"],"optionTags":["vocab-shade","vocab-shade",null,"vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (c)\nCorrect (c): disconsolate means so unhappy that nothing can comfort one. The hare has lost the post and refuses \"even the berries the other animals brought her\".\nIncorrect (a): skittish is true of the hare in general, but it means easily frightened, and nothing here frightens her; she is grieving.\nIncorrect (b): prescient means knowing the future in advance; the hare foresaw nothing.\nIncorrect (d): impudent means rude; refusing food out of sadness is not rudeness.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: blank (iv) fixed by 'refusing even the berries'"},{"id":"IIMK_VA_D02_020","section":"VA","format":"VA: word-bank cloze","kind":"mcq","passage":"Word bank: dour, wily, skittish, prescient, impudent, rueful, waspish, disconsolate\n\nThe old owl who ruled the forest needed a messenger, and three animals came to the clearing to ask for the post. The first was a hare, so (i) ______ that the snap of a twig sent her bolting into the grass, and the owl had to wait an hour for her to come back.\n\nThe second was a tortoise who rarely smiled and never joked. He was (ii) ______ in manner, but he listened closely to every creature who spoke and remembered what each one said.\n\nThe third was a jackal, the most (iii) ______ animal in the forest. He praised the owl's wisdom, promised to carry every message faster than the wind, and, while the others waited, quietly sent the hare off to fetch water so that she would miss her turn.\n\nThe owl chose the jackal. The hare, who had come back at last, heard the news and sat under a tree, (iv) ______, refusing even the berries the other animals brought her.\n\nWithin a week the jackal had lost two messages and eaten the gift that came with a third. The tortoise, it turned out, had been (v) ______: on the very first day he had told the owl that the jackal would fail, and had named the week it would happen.","stem":"Read the passage and choose the word from the word bank that best fills each numbered blank.\nWhich word best fills blank (v)?","options":["waspish","skittish","dour","prescient"],"answer":"prescient","answerIndex":3,"tags":["near-miss sense","near-miss sense","near-miss sense","KEY"],"optionTags":["vocab-shade","vocab-shade","vocab-shade",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (d)\nCorrect (d): prescient means knowing what will happen before it happens. On the first day the tortoise said the jackal would fail and \"named the week it would happen\".\nIncorrect (a): waspish means sharp-tongued and irritable; the passage gives no sharp words, only an accurate warning.\nIncorrect (b): skittish means easily frightened, the hare's trait.\nIncorrect (c): dour is true of the tortoise, but the colon points to what he had foreseen, not to his manner.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: blank (v) fixed by the colon and 'had named the week it would happen'"},{"id":"IIMK_VA_D02_021","section":"VA","format":"VA: grammar","kind":"mcq","passage":null,"stem":"Identify the grammatically incorrect sentence.","options":["Seldom has the board approved a budget as quickly as it did this year.","The team looks forward to meet the new investors at next week's review.","Ten lakh rupees is too much to spend on a single launch party.","Should the shipment arrive late, the buyer is free to cancel the order."],"answer":"The team looks forward to meet the new investors at next week's review.","answerIndex":1,"tags":["correct sentence that sounds wrong","KEY","correct sentence that sounds wrong","correct sentence that sounds wrong"],"optionTags":["gram-sounds-right",null,"gram-sounds-right","gram-sounds-right"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (b)\nCorrect (b): in \"look forward to\", \"to\" is a preposition, so it takes a noun or an -ing form: \"looks forward to meeting the new investors\". \"To meet\" treats it as an infinitive.\nIncorrect (a): after \"seldom\" at the start of a sentence, the auxiliary comes before the subject: \"Seldom has the board approved\" is correct.\nIncorrect (c): an amount of money thought of as one sum takes a singular verb, so \"ten lakh rupees is\" is correct.\nIncorrect (d): \"Should the shipment arrive late\" is a correct inverted form of \"If the shipment arrives late\".","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: look forward to + -ing; other three checked as correct"},{"id":"IIMK_VA_D02_022","section":"VA","format":"VA: grammar","kind":"mcq","passage":null,"stem":"Identify the grammatically incorrect sentence.","options":["The more orders we take, the harder the warehouse staff have to work.","Hardly anyone at the branch knew the new manager's name in her first week.","Would you mind sending the signed copy of the agreement by courier?","You had better to check the figures again before the board meeting."],"answer":"You had better to check the figures again before the board meeting.","answerIndex":3,"tags":["correct sentence that sounds wrong","correct sentence that sounds wrong","correct sentence that sounds wrong","KEY"],"optionTags":["gram-sounds-right","gram-sounds-right","gram-sounds-right",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (d)\nCorrect (d): \"had better\" is followed by the base form of the verb with no \"to\": \"You had better check the figures again\".\nIncorrect (a): \"the more ..., the harder ...\" is the correct pattern for two things that change together.\nIncorrect (b): \"hardly anyone\" means almost nobody and is correct; it is not the \"hardly ... when\" pattern.\nIncorrect (c): \"mind\" is followed by an -ing form, so \"Would you mind sending\" is correct.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: had better + base verb; other three checked as correct"},{"id":"IIMK_VA_D02_023","section":"VA","format":"VA: grammar","kind":"mcq","passage":null,"stem":"Identify the grammatically incorrect sentence.","options":["Only after the audit was completed the board realised how much had been lost.","It is essential that every supplier sign the code of conduct before the contract begins.","Little did the founders know that this small order would make them rich.","Not once did the helpline receive a complaint about the new tariff in March."],"answer":"Only after the audit was completed the board realised how much had been lost.","answerIndex":0,"tags":["KEY","correct sentence that sounds wrong","correct sentence that sounds wrong","correct sentence that sounds wrong"],"optionTags":[null,"gram-sounds-right","gram-sounds-right","gram-sounds-right"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Hard","explanation":"Answer: (a)\nCorrect (a): when a sentence opens with \"Only after ...\", the main clause takes inverted order: \"Only after the audit was completed did the board realise how much had been lost.\"\nIncorrect (b): after \"It is essential that\", formal English uses the base form of the verb for every subject, so \"every supplier sign\" is correct, though it sounds wrong.\nIncorrect (c): after \"Little\" used as a negative at the start, the auxiliary comes first: \"Little did the founders know\" is correct.\nIncorrect (d): after the negative \"Not once\" at the start, the auxiliary comes first: \"did the helpline receive\" is correct.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: inversion after 'Only after'; subjunctive, 'little did' and 'not once did' checked as correct"},{"id":"IIMK_VA_D02_024","section":"VA","format":"VA: definition","kind":"mcq","passage":null,"stem":"Choose the option that best gives the meaning of the word.\nRETRENCH","options":["to dig in and hold one's position more firmly than before","to go back on a promise or an agreement","to cut costs or spending, often by reducing staff","to rearrange a firm's work among new and smaller departments"],"answer":"to cut costs or spending, often by reducing staff","answerIndex":2,"tags":["misleading root","near-miss sense","KEY","near-miss sense"],"optionTags":["vocab-false-root","vocab-shade",null,"vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (c)\nCorrect (c): to retrench is to reduce costs or spending; in Indian business English it is often used of cutting jobs, as in \"the mill retrenched 200 workers\".\nIncorrect (a): built from \"trench\", read as digging in again; that is the sense of \"entrench\", not \"retrench\".\nIncorrect (b): going back on a promise is to renege or retract; it is a near-miss because both begin with \"re-\" and suggest pulling back.\nIncorrect (d): rearranging departments is restructuring; a firm may restructure without cutting costs, while retrenching always means cutting back.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: dictionary sense: to reduce costs or spending"},{"id":"IIMK_VA_D02_025","section":"VA","format":"VA: spelling","kind":"mcq","passage":null,"stem":"Pick the correctly spelt word.","options":["liason","liaison","liaisen","laison"],"answer":"liaison","answerIndex":1,"tags":["misspelling","KEY","misspelling","misspelling"],"optionTags":["vocab-spelling",null,"vocab-spelling","vocab-spelling"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (b)\nCorrect (b): liaison, a working link between people or groups: l-i-a-i-s-o-n, with \"i\" both before and after the \"a\".\nIncorrect (a): \"liason\" drops the second \"i\".\nIncorrect (c): \"liaisen\" changes the final \"o\" to \"e\".\nIncorrect (d): \"laison\" drops the first \"i\".","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: standard spelling checked"}];
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbx5Ojm_zp4LfsMeelx5e06KNjVH1wfsXdV0keS4407m4FO1HU4EpVb7GKj-ibAsxnspeA/exec";
+var TEST_NAME=CFG.testName, MAX_MARKS=CFG.maxMarks, FILE_NAME=CFG.fileName, SN_KEY=CFG.snKey;
+var NQ=QUESTIONS.length;
+var PIN_REGEX=/^(STU|IMS)\d{10}$/;
+var BLOCK_MSG="This PIN isn't on the active student list. Message Sahil Sir if you think this is a mistake.";
+
+/* ==================== WHITELIST RUNTIME BLOCK (v5 §17) ==================== */
+var WL_PROMISE=fetch("whitelist.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+function normalizePin(pin){return String(pin).replace(/\D/g,"").replace(/^0+/,"")}
+async function isWhitelisted(pin,batch){
+ if(CFG.preview)return true; /* v3.0 preview */
+ var WL;try{WL=await WL_PROMISE}catch(e){WL=null}
+ if(!WL)return true; /* FAIL-OPEN */
+ try{
+  var bypass=WL.bypass_batches||[];
+  if(bypass.indexOf(batch)!==-1)return true;
+  var norm=normalizePin(pin);
+  var admins=(WL.admin_pins||[]).map(String);
+  if(admins.indexOf(norm)!==-1)return true;
+  if(Array.isArray(WL.pins)){if(WL.pins.map(String).indexOf(norm)!==-1)return true}
+  else if(WL.pins&&typeof WL.pins==="object"){if(Object.prototype.hasOwnProperty.call(WL.pins,norm))return true}
+  return false;
+ }catch(e){return true}
+}
+
+/* ==================== SAFETY NET — retry queue ==================== */
+function snReadJSON(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function snWriteJSON(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+function snUnqueue(id){var p=snReadJSON("riim_pending",[]);p=p.filter(function(x){return x.id!==id});snWriteJSON("riim_pending",p)}
+function snSendWithQueue(opts){
+ if(CFG.preview)return Promise.resolve(null); /* v3.0 preview: nothing is sent */
+ var p=snReadJSON("riim_pending",[]);
+ var id=Date.now()+"-"+Math.random().toString(36).slice(2);
+ p.push({id:id,opts:{method:opts.method,mode:opts.mode,headers:opts.headers,body:opts.body}});
+ snWriteJSON("riim_pending",p);
+ return fetch(SCRIPT_URL,opts).then(function(r){snUnqueue(id);return r});
+}
+function snFlushQueue(){
+ if(CFG.preview)return;
+ var p=snReadJSON("riim_pending",[]);
+ p.forEach(function(item){fetch(SCRIPT_URL,item.opts).then(function(){snUnqueue(item.id)}).catch(function(){})});
+}
+
+/* ==================== STATE ==================== */
+var studentName="",studentPin="",studentBatch="";
+var currentQ=0,testOver=false,started=false;
+var answers=new Array(NQ).fill(null);
+var firstAns=new Array(NQ).fill(null); /* v3.1 analytics: first answer per question */
+var SUBMISSION_ID=(function(){try{if(crypto&&crypto.randomUUID)return crypto.randomUUID()}catch(x){}return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,10)})();
+var questionTimes=new Array(NQ).fill(0);
+var marked=new Array(NQ).fill(false);
+var deadline=0,tickCount=0; /* v2.5 wall-clock timer */
+var SEC=(CFG.sectional&&CFG.sectional.length)?CFG.sectional:null;
+var secIdx=0,elapsedPrior=0;
+var secondsLeft=SEC?SEC[0].minutes*60:CFG.minutes*60;
+var tickInt=null,qShownTs=0;
+var qShownQ=-1,visits=[]; /* v2.7: on-device visit log for the results analysis (never sent) */
+var RAPID=!!CFG.rapid; /* v2.4 rapid mode */
+var qSecondsLeft=0,qStartTs=0,qInterval=null,pendingResumeStartTs=null;
+function isMCQ(q){return !!(q.options&&q.options.length)}
+
+/* ==================== SESSION AUTOSAVE / RESUME ==================== */
+function snSaveSession(){
+ if(testOver||!started)return;
+ snWriteJSON(SN_KEY,{file:FILE_NAME,testName:TEST_NAME,name:studentName,pin:studentPin,batch:studentBatch,currentQ:currentQ,answers:answers,firstAns:firstAns,sid:SUBMISSION_ID,questionTimes:questionTimes,marked:marked,secondsLeft:secondsLeft,deadline:deadline,secIdx:secIdx,elapsedPrior:elapsedPrior,qStartTs:qStartTs,visits:visits,ts:Date.now()});
+}
+function snClearSession(){try{localStorage.removeItem(SN_KEY)}catch(e){}}
+function snTryResume(){
+ var s=snReadJSON(SN_KEY,null);
+ if(!s||s.testName!==TEST_NAME)return false;
+ var answered=(s.answers||[]).filter(function(a){return a!==null&&a!==""}).length;
+ var ok=confirm("You have an unfinished attempt of "+TEST_NAME+" ("+answered+" question(s) answered). Resume where you left off?");
+ if(!ok){snClearSession();return false}
+ studentName=s.name;studentPin=s.pin;studentBatch=s.batch;
+ currentQ=Math.min(s.currentQ||0,NQ-1);
+ if(s.answers&&s.answers.length===NQ)answers=s.answers;
+ if(s.firstAns&&s.firstAns.length===NQ)firstAns=s.firstAns;
+ if(s.sid)SUBMISSION_ID=s.sid;
+ if(s.questionTimes&&s.questionTimes.length===NQ)questionTimes=s.questionTimes;
+ if(typeof s.secondsLeft==="number")secondsLeft=Math.max(10,s.secondsLeft);
+ if(SEC){
+  secIdx=Math.min(typeof s.secIdx==="number"?s.secIdx:0,SEC.length-1);
+  elapsedPrior=typeof s.elapsedPrior==="number"?s.elapsedPrior:0;
+  currentQ=Math.max(SEC[secIdx].start,Math.min(SEC[secIdx].end,currentQ));
+ }
+ if(s.marked&&s.marked.length===NQ)marked=s.marked;
+ if(Array.isArray(s.visits))visits=s.visits.filter(function(v){return v&&typeof v.q==="number"&&v.q>=0&&v.q<NQ});
+ if(!RAPID&&typeof s.deadline==="number"&&s.deadline>0)deadline=s.deadline; /* v2.5: the clock kept running while away */
+ if(RAPID&&typeof s.qStartTs==="number"&&s.qStartTs>0)pendingResumeStartTs=s.qStartTs;
+ enterTest();
+ return true;
+}
+
+/* ==================== LOGIN ==================== */
+function showLoginError(msg){var el=document.getElementById("loginErr");el.textContent=msg;el.style.display="block"}
+async function startTest(){
+ var name=document.getElementById("stuName").value.trim();
+ var pinEl=document.getElementById("stuPin");
+ var pin=pinEl.value.trim().toUpperCase();pinEl.value=pin;
+ var batch=document.getElementById("stuBatch").value;
+ if(!name){showLoginError("Please enter your full name.");return}
+ if(!PIN_REGEX.test(pin)){showLoginError("Invalid PIN. Format: STU########## or IMS##########.");return}
+ if(!batch){showLoginError("Please select your batch.");return}
+ try{if(window.RIIM&&!CFG.preview){RIIM.identify(pin);RIIM.track("test_start",{test:TEST_NAME,exam:CFG.examName,nq:NQ,minutes:CFG.minutes,mode:CFG.rapid?"rapid":(CFG.sectional?"sectional":"single"),batch:batch})}}catch(_){}
+ var allowed=await isWhitelisted(pin,batch);
+ if(!allowed){showLoginError(BLOCK_MSG);return}
+ studentName=name;studentPin=pin;studentBatch=batch;
+ document.getElementById("loginErr").style.display="none";
+ enterTest();
+}
+function enterTest(){
+ started=true;
+ document.getElementById("loginScreen").style.display="none";
+ document.getElementById("testScreen").style.display="block";
+ if(!RAPID){
+  if(!deadline)deadline=Date.now()+secondsLeft*1000;
+  catchUp();
+ }
+ buildPalette();
+ updateSecButtons();
+ if(SEC)showSecBanner();
+ if(!RAPID){
+  if(secondsLeft<=0){renderQuestion();submitTest();return} /* whole test ran out while away */
+  tickInt=setInterval(function(){
+   syncLeft();
+   var t=document.getElementById("timer");if(t)t.textContent=fmtClock(secondsLeft);
+   if(++tickCount%10===0)snSaveSession();
+   if(secondsLeft<=0){if(SEC&&secIdx<SEC.length-1)advanceSection();else submitTest()}
+  },1000);
+ }else{
+  var pb=document.getElementById("prevBtn");if(pb)pb.style.display="none";
+  var rw=document.getElementById("rfTimerWrap");if(rw)rw.style.display="block";
+  var mb=document.getElementById("mrkBtn");if(mb)mb.style.display="none";
+ }
+ renderQuestion();
+ snSaveSession();
+}
+function syncLeft(){secondsLeft=Math.round((deadline-Date.now())/1000)}
+function catchUp(){ /* v2.5: sections that expired while the student was away are closed, in order */
+ syncLeft();
+ while(SEC&&secondsLeft<=0&&secIdx<SEC.length-1){
+  elapsedPrior+=SEC[secIdx].minutes*60;
+  secIdx++;
+  deadline+=SEC[secIdx].minutes*60*1000;
+  currentQ=SEC[secIdx].start;
+  syncLeft();
+ }
+}
+function clearResp(){if(testOver)return;answers[currentQ]=null;snSaveSession();if(RAPID){var bs=document.querySelectorAll("#optBox .opt");for(var bi=0;bi<bs.length;bi++)bs[bi].classList.remove("sel");var ti=document.querySelector("#optBox input.tita");if(ti)ti.value="";paintPalette()}else renderQuestion()}
+function toggleMark(){if(testOver||RAPID)return;marked[currentQ]=!marked[currentQ];snSaveSession();paintPalette();paintMarkBtn()}
+function paintMarkBtn(){var b=document.getElementById("mrkBtn");if(b)b.textContent=marked[currentQ]?"Unmark review":"Mark for review"}
+function updateSecButtons(){
+ var eb=document.getElementById("endSecBtn"),sb=document.getElementById("submitBtn");
+ if(!SEC){if(eb)eb.style.display="none";return}
+ var last=secIdx===SEC.length-1;
+ if(eb)eb.style.display=last?"none":"inline-block";
+ if(sb)sb.style.display=last?"inline-block":"none";
+}
+function showSecBanner(){
+ var b=document.getElementById("secBanner");if(!b||!SEC)return;
+ document.getElementById("sbTitle").textContent="SECTION "+(secIdx+1)+" of "+SEC.length+" \u00b7 "+SEC[secIdx].sec;
+ document.getElementById("sbSub").textContent=SEC[secIdx].minutes+" minutes \u00b7 "+(SEC[secIdx].end-SEC[secIdx].start+1)+" questions \u00b7 no return once this section ends";
+ b.style.display="flex";
+ setTimeout(function(){b.style.display="none"},2600);
+}
+function advanceSection(){
+ if(!SEC||secIdx>=SEC.length-1)return;
+ markTime();
+ elapsedPrior+=SEC[secIdx].minutes*60-Math.max(0,secondsLeft);
+ secIdx++;
+ secondsLeft=SEC[secIdx].minutes*60;
+ deadline=Date.now()+secondsLeft*1000;
+ currentQ=SEC[secIdx].start;
+ buildPalette();updateSecButtons();showSecBanner();
+ renderQuestion();snSaveSession();
+}
+function endSectionEarly(){advanceSection()}
+
+/* ==================== PALETTE (free navigation) ==================== */
+function buildPalette(){
+ var pal=document.getElementById("palette");pal.innerHTML="";
+ var lo=SEC?SEC[secIdx].start:0,hi=SEC?SEC[secIdx].end:NQ-1;
+ for(var i=lo;i<=hi;i++){
+  (function(i){
+   var b=document.createElement("button");b.id="pcell"+i;b.textContent=i+1;
+   b.onclick=function(){jumpTo(i)};
+   pal.appendChild(b);
+  })(i);
+ }
+}
+function paintPalette(){
+ for(var i=0;i<NQ;i++){
+  var c=document.getElementById("pcell"+i);if(!c)continue;
+  c.className="";
+  if(answers[i]!==null&&answers[i]!=="")c.classList.add("done");
+  if(marked[i])c.classList.add("rev");
+  if(i===currentQ)c.classList.add("cur");
+ }
+}
+
+/* ==================== RENDER + PER-QUESTION TIME ==================== */
+function markTime(){
+ if(RAPID)return; /* v2.4: rapid records td-qSecondsLeft in rapidAdvance */
+ if(qShownTs){
+  var d=Math.round((Date.now()-qShownTs)/1000);
+  questionTimes[currentQ]+=d;
+  if(d>=1&&qShownQ===currentQ){ /* v2.7: one visit = from showing a question to leaving it */
+   var e=elapsedNow();
+   visits.push({q:currentQ,s:Math.max(0,e-d),d:d,a:answers[currentQ]});
+   if(visits.length>800)visits.shift();
+  }
+ }
+ qShownTs=Date.now();
+}
+function elapsedNow(){ /* seconds into the test on the test clock (sections ended early are not counted) */
+ if(RAPID)return 0;
+ var left=deadline?(deadline-Date.now())/1000:secondsLeft;
+ var base=SEC?elapsedPrior+SEC[secIdx].minutes*60:CFG.minutes*60;
+ return Math.max(0,Math.round(base-left));
+}
+function fmtClock(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function ulText(el,t){el.textContent="";String(t==null?"":t).split(/(\[\[[\s\S]*?\]\])/).forEach(function(p){if(!p)return;var m=p.match(/^\[\[([\s\S]*)\]\]$/);if(m){var u=document.createElement("u");u.textContent=m[1];el.appendChild(u)}else el.appendChild(document.createTextNode(p))})}
+function renderQuestion(){
+ var q=QUESTIONS[currentQ];
+ /* v2.7 fix: picking an option re-renders the same question; that must not restart its stopwatch */
+ if(!qShownTs||qShownQ!==currentQ){qShownTs=Date.now();qShownQ=currentQ}
+ document.getElementById("tbName").textContent=TEST_NAME;
+ var qc=document.getElementById("qCounter");
+ if(SEC){var sp=SEC[secIdx];qc.textContent=sp.sec+" \u00b7 Q "+(currentQ-sp.start+1)+" / "+(sp.end-sp.start+1)}
+ else qc.textContent="Q "+(currentQ+1)+" / "+NQ;
+ if(!RAPID)document.getElementById("timer").textContent=fmtClock(secondsLeft);
+ document.getElementById("secBadge").textContent=q.section;
+ var pB=document.getElementById("passageBox");
+ if(q.passage){pB.style.display="block";pB.textContent=q.passage}else{pB.style.display="none"}
+ ulText(document.getElementById("qText"),q.stem);
+ renderExhibit(q,document.getElementById("exBox"));
+ var box=document.getElementById("optBox");box.innerHTML="";
+ var letters=["A","B","C","D"];
+ if(isMCQ(q)){
+  q.options.forEach(function(opt,idx){
+   var d=document.createElement("button");
+   d.className="opt"+(answers[currentQ]===idx?" sel":"");
+   d.textContent=letters[idx]+". "+opt;
+   d.onclick=function(){if(firstAns[currentQ]===null)firstAns[currentQ]=idx;answers[currentQ]=idx;snSaveSession();if(RAPID){var bs=box.querySelectorAll(".opt");for(var bi=0;bi<bs.length;bi++)bs[bi].classList.toggle("sel",bi===idx);paintPalette()}else{renderQuestion()}};
+   box.appendChild(d);
+  });
+ }else{
+  var inp=document.createElement("input");
+  inp.className="tita";inp.placeholder="Type your answer";
+  inp.value=answers[currentQ]||"";
+  inp.oninput=function(){answers[currentQ]=this.value;if(firstAns[currentQ]===null&&this.value!=="")firstAns[currentQ]=this.value;snSaveSession();paintPalette()};
+  box.appendChild(inp);
+ }
+ paintPalette();paintMarkBtn();
+ if(RAPID)rapidStartQuestion();
+}
+function nav(d){if(RAPID){if(d>0)rapidAdvance();return}markTime();var lo=SEC?SEC[secIdx].start:0,hi=SEC?SEC[secIdx].end:NQ-1;currentQ=Math.max(lo,Math.min(hi,currentQ+d));snSaveSession();renderQuestion()}
+function jumpTo(i){if(RAPID)return;if(SEC&&(i<SEC[secIdx].start||i>SEC[secIdx].end))return;markTime();currentQ=i;snSaveSession();renderQuestion()}
+
+/* ==================== RAPID MODE ENGINE (v2.4) ==================== */
+function rapidStartQuestion(){
+ if(!RAPID||testOver)return;
+ var q=QUESTIONS[currentQ],dur=q.td||30;
+ if(pendingResumeStartTs){
+  qStartTs=pendingResumeStartTs;pendingResumeStartTs=null;
+  var elapsed=Math.floor((Date.now()-qStartTs)/1000);
+  qSecondsLeft=Math.max(0,dur-elapsed);
+ }else{qStartTs=Date.now();qSecondsLeft=dur}
+ var bar=document.getElementById("rfTimerBar");
+ bar.style.transition="none";bar.style.width=((qSecondsLeft/dur)*100)+"%";
+ bar.classList.remove("warn","danger");
+ var fr=qSecondsLeft/dur;
+ if(fr<=0.25)bar.classList.add("danger");else if(fr<=0.5)bar.classList.add("warn");
+ void bar.offsetWidth; /* force reflow so the linear transition restarts */
+ bar.style.transition="width "+qSecondsLeft+"s linear";bar.style.width="0%";
+ document.getElementById("timer").textContent=qSecondsLeft+"s";
+ if(qInterval)clearInterval(qInterval);
+ snSaveSession(); /* persist fresh qStartTs so refresh-before-interaction still tracks */
+ if(qSecondsLeft<=0){setTimeout(rapidAdvance,50);return}
+ qInterval=setInterval(rapidTick,1000);
+}
+function rapidTick(){
+ qSecondsLeft--;if(qSecondsLeft<0)qSecondsLeft=0;
+ document.getElementById("timer").textContent=qSecondsLeft+"s";
+ var dur=QUESTIONS[currentQ].td||30;
+ var bar=document.getElementById("rfTimerBar"),fr=qSecondsLeft/dur;
+ if(fr<=0.25){bar.classList.remove("warn");bar.classList.add("danger")}
+ else if(fr<=0.5){bar.classList.add("warn")}
+ if(qSecondsLeft<=0)rapidAdvance();
+}
+function rapidAdvance(){
+ if(testOver)return;
+ clearInterval(qInterval);
+ questionTimes[currentQ]=(QUESTIONS[currentQ].td||30)-qSecondsLeft;
+ if(currentQ>=NQ-1){submitTest();return}
+ currentQ++;
+ snSaveSession();
+ renderQuestion();
+}
+
+/* ==================== FIG / TABLE EXHIBITS ==================== */
+function renderExhibit(q,host){
+ if(!host)return;host.innerHTML="";
+ if(q.fig){
+  var f=String(q.fig).trim();
+  if(f.slice(0,4).toLowerCase()==="<svg"){var w0=document.createElement("div");w0.className="qFig";w0.innerHTML=f;host.appendChild(w0)}
+  else if(/^(data:image|https?:)/.test(f)){var w=document.createElement("div");w.className="qFig";var im=document.createElement("img");im.src=f;im.alt="figure";w.appendChild(im);host.appendChild(w)}
+ }
+ if(q.table!=null&&q.table!==""){
+  var t=q.table,rows=null,heads=null;
+  if(Array.isArray(t))rows=t;
+  else if(t&&typeof t==="object"&&Array.isArray(t.rows)){rows=t.rows;heads=Array.isArray(t.headers)?t.headers:null}
+  if(rows&&rows.length&&Array.isArray(rows[0])){
+   var tb=document.createElement("table");tb.className="qTable";
+   if(heads){var tr0=document.createElement("tr");heads.forEach(function(hh){var th=document.createElement("th");th.textContent=String(hh);tr0.appendChild(th)});tb.appendChild(tr0)}
+   rows.forEach(function(r){var tr=document.createElement("tr");r.forEach(function(c){var td=document.createElement("td");td.textContent=String(c);tr.appendChild(td)});tb.appendChild(tr)});
+   host.appendChild(tb);
+  }else if(typeof t==="string"&&t.trim().charAt(0)==="<"){
+   var wt=document.createElement("div");wt.className="qTableWrap";wt.innerHTML=t;host.appendChild(wt);
+  }else{
+   var pre=document.createElement("pre");pre.className="qTable";pre.textContent=(typeof t==="string")?t:JSON.stringify(t,null,1);host.appendChild(pre);
+  }
+ }
+}
+/* ==================== SCORING HELPERS ==================== */
+function titaNorm(v){
+ var s=String(v==null?"":v).trim();
+ var t=s.replace(/[\s,]/g,"");
+ if(t!==""&&isFinite(t))return String(Number(t));
+ return s.toLowerCase();
+}
+function titaWFor(q){if(CFG.titaWSec&&CFG.titaWSec[q.section]!=null)return CFG.titaWSec[q.section];return CFG.titaW}
+function isCorrect(q,a){
+ if(a===null||a==="")return false;
+ if(isMCQ(q))return a===q.answerIndex;
+ if(q.format==="Parajumble")return String(a).trim()===String(q.answer); /* stem rule: 3412 valid; 3412. and 3 4 1 2 invalid */
+ return titaNorm(a)===titaNorm(q.answer);
+}
+
+/* ==================== MISTAKE BANK (spaced repetition) ==================== */
+function bankMistakes(){
+ if(CFG.preview)return;
+ try{
+  var bank=snReadJSON("riim_mistakes",[]);
+  var now=Date.now(),DAY=86400000;
+  QUESTIONS.forEach(function(q,i){
+   if(!isMCQ(q))return;
+   var chosen=answers[i];
+   if(chosen===null||chosen===q.answerIndex)return;
+   var k=CFG.bankPrefix+"-Q"+(i+1);
+   var existing=null;
+   for(var j=0;j<bank.length;j++){if(bank[j].k===k){existing=bank[j];break}}
+   if(existing){existing.box=1;existing.due=now+DAY;existing.chosen=chosen}
+   else{bank.push({k:k,stem:(q.passage?q.passage+"\n\n"+q.stem:q.stem),opts:q.options,ans:q.answerIndex,chosen:chosen,exp:q.explanation,sub:q.format,src:TEST_NAME,box:1,due:now+DAY})}
+  });
+  if(bank.length>300)bank=bank.slice(bank.length-300);
+  snWriteJSON("riim_mistakes",bank);
+ }catch(e){}
+}
+
+/* ==================== SUBMIT — 16-field payload ==================== */
+function fmtTime(totalSecs){var m=Math.floor(totalSecs/60);var s=totalSecs%60;return m+":"+(s<10?"0":"")+s}
+function submitTest(){
+ if(testOver)return;
+ testOver=true;
+ clearInterval(tickInt);
+ if(qInterval)clearInterval(qInterval);
+ if(RAPID&&qStartTs&&!questionTimes[currentQ]){questionTimes[currentQ]=Math.min(QUESTIONS[currentQ].td||30,Math.round((Date.now()-qStartTs)/1000))}
+ markTime();
+
+ var correctCount=0,wrongCount=0,skippedCount=0;
+ var sectionErrors={},topicErrorMap={},wrongQuestions=[];
+ var score=0;
+ QUESTIONS.forEach(function(q,i){
+  var a=answers[i];
+  if(a===null||a===""){skippedCount++;return}
+  if(isCorrect(q,a)){correctCount++;score+=CFG.c}
+  else{
+   wrongCount++;
+   score+=(isMCQ(q)?CFG.w:titaWFor(q));
+   wrongQuestions.push(i+1);
+   sectionErrors[q.section]=(sectionErrors[q.section]||0)+1;
+   topicErrorMap[q.format]=(topicErrorMap[q.format]||0)+1;
+  }
+ });
+ var totalSecs=RAPID?questionTimes.reduce(function(a,b){return a+(b||0)},0):(SEC?(elapsedPrior+SEC[secIdx].minutes*60-Math.max(0,secondsLeft)):(CFG.minutes*60-Math.max(0,secondsLeft)));
+ var timeTakenStr=fmtTime(totalSecs);
+
+ /* 16-field payload — explicit key:value, topicErrors is field 16 */
+ var payload={
+  testName:TEST_NAME,
+  name:studentName,
+  pin:studentPin,
+  batch:studentBatch,
+  score:score,
+  correct:correctCount,
+  wrong:wrongCount,
+  skipped:skippedCount,
+  maxMarks:MAX_MARKS,
+  timeTaken:timeTakenStr,
+  timestamp:new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}),
+  sectionErrors:JSON.stringify(sectionErrors),
+  wrongQuestions:JSON.stringify(wrongQuestions),
+  studentAnswers:JSON.stringify(answers),
+  questionTimes:JSON.stringify(questionTimes),
+  topicErrors:JSON.stringify(topicErrorMap),
+  /* v3.1 analytics extras (Apps Script v10.7 stores them in columns 17-20; older scripts ignore them) */
+  submissionId:SUBMISSION_ID,
+  timeSecs:totalSecs,
+  clientTs:new Date().toISOString(),
+  firstAnswers:JSON.stringify(firstAns)
+ };
+
+ snSendWithQueue({method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).catch(function(){});
+ try{if(window.RIIM&&!CFG.preview)RIIM.track("test_submit",{test:TEST_NAME,exam:CFG.examName,score:score,max:MAX_MARKS,correct:correctCount,wrong:wrongCount,skipped:skippedCount,secs:totalSecs,mode:CFG.rapid?"rapid":(CFG.sectional?"sectional":"single"),submissionId:SUBMISSION_ID})}catch(_){}
+
+ bankMistakes();
+
+ if(!CFG.preview)try{
+  var res=snReadJSON("riim_results",[]);
+  res.push({testName:TEST_NAME,score:score,correct:correctCount,wrong:wrongCount,skipped:skippedCount,maxMarks:MAX_MARKS,timeTaken:timeTakenStr,ts:Date.now()});
+  if(res.length>200)res=res.slice(res.length-200);
+  snWriteJSON("riim_results",res);
+ }catch(e){}
+
+ snClearSession();
+ showResults(score,correctCount,wrongCount,skippedCount,timeTakenStr,sectionErrors,totalSecs);
+}
+
+/* ==================== RESULTS ==================== */
+function showResults(score,correct,wrong,skipped,timeStr,sectionErrors,totalSecs){
+ document.getElementById("testScreen").style.display="none";
+ document.getElementById("resultsScreen").style.display="block";
+ document.getElementById("resTitle").textContent=TEST_NAME+" \u2014 Results";
+ document.getElementById("resSub").textContent=studentName+" \u00b7 "+studentBatch+" \u00b7 "+new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"});
+ document.getElementById("stScore").textContent=score;
+ document.getElementById("stMaxL").textContent="SCORE / "+MAX_MARKS;
+ document.getElementById("stCorrect").textContent=correct;
+ document.getElementById("stWrong").textContent=wrong;
+ document.getElementById("stSkipped").textContent=skipped;
+ document.getElementById("stTime").textContent=timeStr;
+ document.getElementById("stAcc").textContent=(correct+wrong)?Math.round(100*correct/(correct+wrong))+"%":"\u2014";
+ var secParts=[];
+ for(var sk in sectionErrors){if(sectionErrors.hasOwnProperty(sk))secParts.push(sk+": "+sectionErrors[sk])}
+ document.getElementById("secErrBox").innerHTML="<b>Section errors</b> \u2014 "+(secParts.length?secParts.join(" \u00b7 "):"None");
+ /* v2.7: analysis + retry. Wrapped so a fault here can never blank the results screen. */
+ try{LAST_A=computeAnalysis(score,totalSecs);renderAnalysis(LAST_A)}catch(e){LAST_A=null;var ab=document.getElementById("anaBox");if(ab)ab.innerHTML=""}
+ try{renderRetry()}catch(e){var rb=document.getElementById("retryBox");if(rb)rb.innerHTML=""}
+
+ var letters=["A","B","C","D"];
+ var box=document.getElementById("reviewBox");box.innerHTML="";
+ QUESTIONS.forEach(function(q,i){
+  var a=answers[i];
+  var skippedQ=(a===null||a==="");
+  var ok=isCorrect(q,a);
+  var wrap=document.createElement("div");wrap.className="rq";wrap.id="rq"+i;
+  var head=document.createElement("div");head.className="rqHead";
+  var status=skippedQ?"<span class='status sk'>SKIPPED</span>":ok?"<span class='status ok'>CORRECT</span>":"<span class='status no'>WRONG</span>";
+  head.innerHTML="Q"+(i+1)+" \u00b7 "+escH(q.section)+" \u00b7 "+escH(q.format)+(diffOf(q)?" \u00b7 "+escH(q.difficulty):"")+" \u00b7 time "+fmtMS(questionTimes[i])+status;
+  wrap.appendChild(head);
+  if(q.passage&&(i===0||QUESTIONS[i-1].passage!==q.passage)){
+   var pv=document.createElement("div");pv.className="rqStem";
+   pv.style.fontStyle="italic";pv.style.opacity=".85";
+   pv.textContent="Passage: "+q.passage;
+   wrap.appendChild(pv);
+  }
+  var stem=document.createElement("div");stem.className="rqStem";ulText(stem,q.stem);wrap.appendChild(stem);
+  var exh=document.createElement("div");renderExhibit(q,exh);if(exh.childNodes.length)wrap.appendChild(exh);
+  if(isMCQ(q)){
+   q.options.forEach(function(opt,idx){
+    var r=document.createElement("div");r.className="ropt";
+    if(idx===q.answerIndex)r.classList.add("correct");
+    else if(idx===a)r.classList.add("wrong");
+    var l=document.createElement("div");l.textContent=letters[idx];
+    var t=document.createElement("div");t.textContent=opt;
+    r.appendChild(l);r.appendChild(t);
+    if(idx===a&&idx!==q.answerIndex){var tg=trapOf(q,a);if(tg){var tn=document.createElement("div");tn.className="trapNote";tn.textContent="trap: "+trapInfo(tg).name;r.appendChild(tn)}}
+    wrap.appendChild(r);
+   });
+  }else{
+   var yr=document.createElement("div");yr.className="ropt"+(skippedQ?"":(ok?" correct":" wrong"));
+   yr.textContent="Your answer: "+(skippedQ?"\u2014":a);
+   var ttg=trapOf(q,a);if(ttg){var ttn=document.createElement("div");ttn.className="trapNote";ttn.textContent="trap: "+trapInfo(ttg).name;yr.appendChild(ttn)}
+   wrap.appendChild(yr);
+   var kr=document.createElement("div");kr.className="ropt correct";
+   kr.textContent="Key: "+q.answer;
+   wrap.appendChild(kr);
+  }
+  var exp=document.createElement("div");exp.className="exp";
+  exp.innerHTML="<b>Explanation:</b> ";
+  exp.appendChild(document.createTextNode(q.explanation||""));
+  wrap.appendChild(exp);
+  box.appendChild(wrap);
+ });
+ window.scrollTo(0,0);
+}
+
+/* ==================== POST-TEST ANALYSIS (v2.8) ====================
+   Computed on this device from answers, questionTimes and the visit log.
+   Nothing here is sent anywhere: the 16-field payload is unchanged.
+   TRAPS: for each optionTags / titaTraps tag, the student-facing name,
+   what the trap is, and the counter-move. Edit freely; an unknown tag
+   falls back to a readable version of the tag itself. */
+var TRAPS={
+ "rc-detail-as-main":["Detail as main idea","A true detail offered as the main point.","Ask whether the writer would use it as the title. A detail can be true and still be too small to be the point."],
+ "rc-extreme":["Overstated","It says more, or says it more strongly, than the passage does.","Circle strong words (always, only, entirely, never) and pick the option exactly as strong as the text."],
+ "rc-false-link":["False link","It joins two things from the passage with a reason the writer never gives.","Find the line that links the two ideas. If the passage never connects them, neither should you."],
+ "rc-half-right":["Half right","One half matches the passage; the other half doesn't.","Read every option to its last word. One wrong half sinks the whole option."],
+ "rc-literal":["Too literal","A figurative line read at face value.","For an image or metaphor, ask what it does in the argument, not what it describes."],
+ "rc-out-of-scope":["Out of scope","It brings in something the passage never discusses.","If you cannot point to the line that supports it, rule it out."],
+ "rc-reversal":["Reversal","It flips the passage: the order, the direction or the cause.","Trace before/after and cause/effect back in the text before you commit."],
+ "rc-scope-shift":["Scope shift","Right topic, but wider or narrower than the text's claim.","Match the scope words: most vs all, some vs every, one city vs every city."],
+ "va-scope-shift":["Scope shift","Right topic, but wider or narrower than the paragraph's claim.","Match the scope words: most vs all, some vs every, one case vs every case."],
+ "rc-tone":["Tone miss","Right direction, wrong strength or flavour of attitude.","Fix the direction first (for or against), then the strength (mild or harsh)."],
+ "rc-true-not-answer":["True, but not the answer","Supported by the passage, but it doesn't answer this question.","Reread the question before confirming. True is not enough; it has to answer what was asked."],
+ "rc-word-match":["Word match","It borrows the passage's words, not its meaning.","Familiar words are bait. Put the line in your own words, then match the meaning."],
+ "rc-wrong-voice":["Wrong voice","A view the passage reports or argues against, not the writer's own.","Ask whose view it is: the writer's, or someone the writer quotes or rejects?"],
+ "va-category-error":["Wrong kind of word","The word doesn't fit the kind of idea the blank needs.","Decide what the blank must do (describe, judge, act) before you read the options."],
+ "va-collocation-break":["Doesn't go together","The word doesn't sit naturally with its neighbours.","Say the phrase in full. English pairs certain words by habit; trust the natural pairing."],
+ "va-confusable-sibling":["Look-alike word","Looks or sounds like the right word but means something else.","Slow down on look-alikes and pin each word's exact meaning before choosing."],
+ "va-corrupted-expression":["Twisted idiom","A familiar expression with one word changed.","Idioms are fixed. If one word differs from the original, the whole option is wrong."],
+ "va-half-fix":["Half fix","It corrects one error but leaves another standing.","List every error in the underlined part first. The answer must fix all of them."],
+ "va-new-error":["New error","It fixes the original error but brings in a new one.","Read your chosen option as a fresh sentence and check it end to end."],
+ "va-off-topic-insertion":["Off-topic sentence","Same subject, but it breaks the paragraph's line of thought.","The missing line must carry the argument forward, not just stay on the subject."],
+ "va-polarity-flip":["Wrong direction","The word pulls the opposite way from the sentence's clues.","Mark the clue words around the blank and decide positive or negative before you look at the options."],
+ "va-real-expression-wrong-meaning":["Real idiom, wrong meaning","A genuine expression that means something else here.","Check what the idiom means, not just whether it exists."],
+ "va-stance-contradiction":["Contradicts the paragraph","It argues against the position the paragraph takes.","Name the paragraph's stance first; reject anything that pulls the other way."],
+ "vocab-context-blind":["Dictionary meaning, wrong context","A real meaning of the word, but not the one used here.","Put each option back into the sentence. The context decides the meaning, not the dictionary."],
+ "vocab-shade":["Wrong shade","Close in meaning, but the wrong nuance or strength.","Between near-synonyms, pick the one whose strength and tone fit the sentence."],
+ "pj-connector":["Missed connector","The order ignores a linking word that ties two sentences.","Find the connectors (however, thus, also) and fix which sentence each one must follow."],
+ "pj-antecedent":["Missed reference","A 'this', 'they' or 'such' points to something not yet introduced.","Every pointer word needs its noun earlier. Place that sentence before it."],
+ "pj-conclusion-early":["Conclusion too early","The summing-up sentence comes before the argument is complete.","The summary goes last. Check that every point it sums up has already been made."],
+ /* tag set used from IPMAT Indore 03 onward */
+ "gram-half-fix":["Half fix","It corrects one error but leaves another standing.","List every error in the underlined part first. The answer must fix all of them."],
+ "gram-new-error":["New error","It fixes the original error but brings in a new one.","Read your chosen option as a fresh sentence and check it end to end."],
+ "gram-sounds-right":["Sounds right, isn't","It reads smoothly but breaks a rule.","Don't trust your ear on an underlined part. Check the rules: agreement, parallel form, case, idiom."],
+ "gram-tense-marker":["Tense clash","The verb forms don't match the time or condition the sentence sets up.","Find the time marker (if, had, by then, since) and make every verb agree with it."],
+ "gram-idiom":["Twisted idiom","A familiar expression with one word changed.","Idioms are fixed. If one word differs from the original, the whole option is wrong."],
+ "vocab-wrong-idiom":["Real idiom, wrong meaning","A genuine expression that means something else here.","Check what the idiom means, not just whether it exists."],
+ "vocab-opposite":["Wrong direction","The word pulls the opposite way from the sentence's clues.","Mark the clue words around the blank and decide positive or negative before you look at the options."],
+ "vocab-sound-alike":["Sound-alike","It sounds like the right word but means something else.","Slow down on look-alikes and pin each word's exact meaning before choosing."],
+ "vocab-category":["Wrong word form","Right idea, wrong part of speech or form for the blank.","Decide what the blank needs grammatically (noun, adjective, verb) before you weigh meanings."],
+ "sc-collocation":["Doesn't go together","The word doesn't sit naturally with its neighbours.","Say the phrase in full. English pairs certain words by habit; trust the natural pairing."],
+ "para-same-topic":["Same topic, no link","On the paragraph's subject, but it doesn't connect to the lines around the blank.","Read the sentences on both sides of the blank. The answer must link to both, not just share the topic."],
+ "pj-opener":["Wrong opener","The paragraph starts with a sentence that depends on another.","The opening sentence must stand alone: no 'this', 'however' or 'also' that needs something before it."],
+ "pj-pair-broken":["Broken pair","Two sentences that must sit together are split apart.","Lock the obvious pairs first (claim and example, question and answer), then order the blocks."],
+ "pj-time-order":["Time order","The events are out of sequence.","Mark dates and sequence words (first, later, by then) and order the events by them."],
+ "pj-topic-link":["Topic link","Sentences joined because they share words, not because one follows from the other.","Join sentences by logic (cause, contrast, example), not by repeated words."],
+ /* added with IPMAT Indore 04 */
+ "gram-mood":["Wrong mood","The verb ignores the mood the sentence calls for: an unreal condition, a wish or a demand.","An unreal past condition takes 'had + verb'; after insist that, suggest that or demand that, use the base verb (take, not takes)."],
+ "gram-hypercorrection":["Over-correction","A formal-sounding form, often 'whom', used where the plain one is right.","Cover any inserted clause and test with he/him: if 'he' fits, the word is 'who'. Formal-sounding is not the same as correct."],
+ "gram-pronoun":["Pronoun mismatch","The pronoun doesn't agree with the noun it refers to.","Find the noun the pronoun points back to and match it in number and gender."],
+ "gram-parallelism":["Broken parallel","The items in a list don't share the same grammatical form.","Line up every item in the list; each must take the same form (to cut, reduce, ensure)."],
+ "sc-register":["Wrong register","The word is too grand, too casual or too technical for the sentence.","Match the sentence's tone: a plain sentence wants a plain word, a formal one a formal word."]
+};
+var LAST_A=null;
+function trapInfo(tag){
+ var t=TRAPS[tag];
+ if(t)return {name:t[0],what:t[1],fix:t[2]};
+ var n=String(tag).replace(/^[a-z]+-/,"").replace(/-/g," ");
+ return {name:n.charAt(0).toUpperCase()+n.slice(1),what:"",fix:""};
+}
+function diffOf(q){
+ var d=String(q.difficulty||"").trim().toLowerCase();
+ if(!d)return null;
+ if(d.indexOf("hard")!==-1)return "hard";
+ if(d.charAt(0)==="e")return "easy";
+ if(d.charAt(0)==="m")return "medium";
+ return null;
+}
+function penOf(q){return isMCQ(q)?CFG.w:titaWFor(q)}
+function trapOf(q,a){
+ if(a===null||a===""||a===undefined||isCorrect(q,a))return null;
+ if(isMCQ(q)){
+  var t=Array.isArray(q.optionTags)?q.optionTags[a]:null;
+  return (typeof t==="string"&&t.trim())?t.trim():null;
+ }
+ if(q.titaTraps&&typeof q.titaTraps==="object"){
+  var na=String(a).replace(/[\s,]/g,"");
+  for(var k in q.titaTraps){
+   if(Object.prototype.hasOwnProperty.call(q.titaTraps,k)&&String(k).replace(/[\s,]/g,"")===na)return q.titaTraps[k];
+  }
+ }
+ return null;
+}
+function secOfQ(i){if(!SEC)return null;for(var s=0;s<SEC.length;s++){if(i>=SEC[s].start&&i<=SEC[s].end)return s}return null}
+function paceOf(i){
+ if(RAPID)return QUESTIONS[i].td||30;
+ var s=secOfQ(i);
+ if(s!==null)return SEC[s].minutes*60/(SEC[s].end-SEC[s].start+1);
+ return CFG.minutes*60/NQ;
+}
+function availSecs(){
+ if(RAPID)return QUESTIONS.reduce(function(a,q){return a+(q.td||30)},0);
+ if(SEC)return SEC.reduce(function(a,p){return a+p.minutes*60},0);
+ return CFG.minutes*60;
+}
+function fmtMS(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function sgn(n){return n>0?"+"+n:(n<0?"−"+(-n):"0")}
+function sgnA(n){return n>0?"+"+n:(n<0?"-"+(-n):"0")}
+function blank(x){return x===null||x===""||x===undefined}
+function sameAns(q,x,y){if(blank(x)||blank(y))return blank(x)&&blank(y);return isMCQ(q)?x===y:titaNorm(x)===titaNorm(y)}
+function escH(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function capW(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function outWord(o){return o==="c"?"right":(o==="w"?"wrong":"blank")}
+function plural(n,one,many){return n+" "+(n===1?one:many)}
+
+function computeAnalysis(score,totalSecs){
+ var A={score:score,max:MAX_MARKS,used:totalSecs||0,avail:availSecs(),c:0,w:0,s:0,neg:0,tC:0,tW:0,tS:0,out:[],
+  hasDiff:false,hasTags:false,emW:0,emS:0,emSq:[],traps:[],trapped:0,trapMarks:0,timedOut:0,bankN:0,
+  sinks:[],secs:[],journey:null,acc:null,verdict:null,
+  diff:{easy:{n:0,o:0,c:0,w:0,s:0,net:0,t:0},medium:{n:0,o:0,c:0,w:0,s:0,net:0,t:0},hard:{n:0,o:0,c:0,w:0,s:0,net:0,t:0}}};
+ var trapMap={};
+ QUESTIONS.forEach(function(q,i){
+  var a=answers[i],sk=blank(a),ok=!sk&&isCorrect(q,a),t=questionTimes[i]||0;
+  var o=sk?"s":(ok?"c":"w");
+  A.out.push(o);
+  if(o==="c"){A.c++;A.tC+=t}
+  else if(o==="w"){A.w++;A.tW+=t;A.neg+=-penOf(q);if(isMCQ(q))A.bankN++}
+  else{A.s++;A.tS+=t}
+  if(RAPID&&sk&&t>=(q.td||30))A.timedOut++;
+  var d=diffOf(q);
+  if(d){
+   A.hasDiff=true;
+   var b=A.diff[d];b.n++;b.t+=t;if(t>0)b.o++;
+   if(o==="c"){b.c++;b.net+=CFG.c}else if(o==="w"){b.w++;b.net+=penOf(q)}else b.s++;
+   if(d!=="hard"){if(o==="w")A.emW++;else if(o==="s"){A.emS++;if(!(RAPID&&t>=(q.td||30)))A.emSq.push(i)}} /* rapid: a question whose clock ran out counts under the clock, not as a skip */
+  }
+  if(Array.isArray(q.optionTags)||(q.titaTraps&&typeof q.titaTraps==="object"))A.hasTags=true;
+  var tg=trapOf(q,a);
+  if(tg){
+   var inf=trapInfo(tg),sw=CFG.c-penOf(q);
+   if(!trapMap[inf.name]){trapMap[inf.name]={name:inf.name,what:inf.what,fix:inf.fix,qs:[],marks:0};A.traps.push(trapMap[inf.name])}
+   trapMap[inf.name].qs.push(i);trapMap[inf.name].marks+=sw;A.trapped++;A.trapMarks+=sw;
+  }
+  if(!RAPID&&t>=Math.max(90,2*paceOf(i)))A.sinks.push({i:i,t:t});
+ });
+ A.traps.sort(function(x,y){return (y.qs.length-x.qs.length)||(y.marks-x.marks)});
+ A.sinks.sort(function(x,y){return y.t-x.t});A.sinks=A.sinks.slice(0,3);
+ A.acc=(A.c+A.w)?Math.round(100*A.c/(A.c+A.w)):null;
+ var order=[],bySec={};
+ QUESTIONS.forEach(function(q,i){
+  var k=q.section||"-";
+  if(!bySec[k]){bySec[k]={sec:k,n:0,c:0,w:0,s:0,score:0,t:0};order.push(k)}
+  var b=bySec[k],o=A.out[i];b.n++;b.t+=questionTimes[i]||0;
+  if(o==="c"){b.c++;b.score+=CFG.c}else if(o==="w"){b.w++;b.score+=penOf(q)}else b.s++;
+ });
+ if(order.length>1)A.secs=order.map(function(k){return bySec[k]});
+ if(!RAPID&&visits.length)A.journey=computeJourney();
+ A.verdict=buildVerdict(A);
+ return A;
+}
+
+function computeJourney(){
+ var J={never:[],neverEM:0,changed:0,toRight:0,toWrong:0,gain:0,loss:0},byQ={};
+ visits.forEach(function(v){(byQ[v.q]=byQ[v.q]||[]).push(v)});
+ QUESTIONS.forEach(function(q,i){
+  var vs=byQ[i],a=answers[i],d=diffOf(q);
+  if(!vs||!vs.length){
+   if(blank(a)&&!(questionTimes[i]>0)){J.never.push(i);if(d==="easy"||d==="medium")J.neverEM++}
+   return;
+  }
+  var fn=null;
+  for(var k=0;k<vs.length;k++){if(!blank(vs[k].a)){fn=vs[k].a;break}}
+  if(fn!==null&&!blank(a)&&!sameAns(q,fn,a)){
+   J.changed++;
+   var was=isCorrect(q,fn),now=isCorrect(q,a),sw=CFG.c-penOf(q);
+   if(!was&&now){J.toRight++;J.gain+=sw}
+   else if(was&&!now){J.toWrong++;J.loss+=sw}
+  }
+ });
+ return J;
+}
+
+/* The verdict: the biggest single leak, ranked by marks, in plain words. */
+function buildVerdict(A){
+ var C=[],J=A.journey,hb=A.diff.hard,never=J?J.never:[],top=A.traps[0],spare=Math.max(0,A.avail-A.used);
+ if(A.trapped>=2&&top)C.push({k:"trap",m:A.trapMarks});
+ var bl=A.emSq.filter(function(i){return never.indexOf(i)===-1}).length;
+ if(bl)C.push({k:"blank",m:bl*CFG.c,n:bl});
+ if(never.length>=3)C.push({k:"never",m:Math.max(1,J.neverEM)*CFG.c,n:never.length});
+ if(A.hasDiff&&hb.c+hb.w>=2&&hb.net<0)C.push({k:"hard",m:-hb.net});
+ if(J&&J.loss>J.gain)C.push({k:"second",m:J.loss-J.gain});
+ if(RAPID&&A.timedOut>=3)C.push({k:"clock",m:A.timedOut*CFG.c/2});
+ C.sort(function(x,y){return y.m-x.m});
+ function line(c){
+  var n=c.n,m=c.m;
+  if(c.k==="trap")return {h:(A.trapped===A.w?"All "+A.w+" of your wrong answers":A.trapped+" of your "+plural(A.w,"wrong answer","wrong answers"))+" fell for a set trap.",s:"Together they cost "+plural(A.trapMarks,"mark","marks")+". The one to fix first: “"+top.name+"”, "+plural(top.qs.length,"time","times")+"."};
+  if(c.k==="blank")return {h:"You left "+plural(n,"Easy or Medium question","Easy or Medium questions")+" blank.",s:"That is up to "+m+" marks that needed no new concept."};
+  if(c.k==="never")return {h:"You never opened "+plural(n,"question","questions")+(J.neverEM?", "+J.neverEM+" of them Easy or Medium":"")+".",s:spare>=60?"You still had "+fmtMS(spare)+" on the clock when you finished.":"The clock ran out before you reached them."};
+  if(c.k==="hard")return {h:"Hard questions cost you "+plural(m,"mark","marks")+" net.",s:hb.c+" right, "+hb.w+" wrong: leaving them blank would have scored higher."};
+  if(c.k==="second")return {h:"Changing answers cost you "+plural(m,"mark","marks")+".",s:plural(J.toWrong,"right answer","right answers")+" changed to wrong; "+J.toRight+" wrong changed to right."};
+  return {h:"The clock ran out on "+plural(A.timedOut,"question","questions")+".",s:"Each of those scored zero without an attempt."};
+ }
+ var V={h:"",s:"",also:"",acts:[]};
+ if(C.length&&C[0].m>=CFG.c){
+  var L=line(C[0]);V.h=L.h;V.s=L.s;
+  if(C[1]&&C[1].m>=CFG.c)V.also=line(C[1]).h;
+ }else if(A.acc!==null&&A.acc>=80&&!A.emS){
+  V.h="A clean attempt: "+A.acc+"% accuracy and nothing easy left blank.";
+  V.s="Next step: take on more of the Hard questions.";
+ }else{
+  V.h="You scored "+A.score+" of "+A.max+(A.acc!==null?" at "+A.acc+"% accuracy":"")+".";
+  V.s="No single leak stands out. Go through the review below, question by question.";
+ }
+ var seen={};
+ function act(t,href){if(seen[t])return;seen[t]=1;V.acts.push({t:t,href:href||null})}
+ C.forEach(function(c){
+  if(c.m<CFG.c)return;
+  if(c.k==="trap"&&top.fix)act("Beat “"+top.name+"”: "+top.fix);
+  else if(c.k==="never"&&spare>=60)act("Use the whole clock: before you end a section or submit, open every question you have not seen.");
+  else if(c.k==="blank"&&RAPID)act("Decide in time: if you can rule out one option, answer and move on.");
+  else if(c.k==="blank"||c.k==="never")act("First pass: answer every Easy and Medium question before you give time to a Hard one.");
+  else if(c.k==="hard")act("Attempt a Hard question only after you have ruled out two options.");
+  else if(c.k==="second")act("Keep your first answer unless you can name what is wrong with it.");
+  else if(c.k==="clock")act("Decide in time: if you can rule out one option, answer and move on.");
+ });
+ V.acts=V.acts.slice(0,2);
+ if(A.bankN)act((A.bankN===A.w?"Your "+plural(A.bankN,"wrong answer is","wrong answers are"):A.bankN+" of your wrong answers are")+" now in your Mistake Bank. They come back for revision tomorrow.","mistake_bank.html");
+ return V;
+}
+
+/* ---------- on-screen panels ---------- */
+function qLink(i){return "<a href=\"#rq"+i+"\" class=\"qlink\">Q"+(i+1)+"</a>"}
+function okMark(o){return o==="c"?"<span class=\"ok\">&#10003;</span>":(o==="w"?"<span class=\"no\">&#10007;</span>":"<span class=\"dim\">&mdash;</span>")}
+function kv(k,v,cls){return "<div class=\"kv\"><span>"+k+"</span><b"+(cls?" class=\""+cls+"\"":"")+">"+v+"</b></div>"}
+
+function cardVerdict(A){
+ var V=A.verdict,H="<div class=\"ana verdict\"><div class=\"anaH\">YOUR VERDICT</div>";
+ H+="<div class=\"vH\">"+escH(V.h)+"</div>";
+ if(V.s)H+="<div class=\"vS\">"+escH(V.s)+"</div>";
+ if(V.also)H+="<div class=\"vAlso\">Also: "+escH(V.also)+"</div>";
+ if(V.acts.length){
+  H+="<div class=\"doNext\"><div class=\"dnH\">DO THIS NEXT</div><ol>";
+  V.acts.forEach(function(a){H+="<li>"+(a.href?"<a href=\""+a.href+"\">"+escH(a.t)+"</a>":escH(a.t))+"</li>"});
+  H+="</ol></div>";
+ }
+ return H+"</div>";
+}
+function cardTraps(A){
+ if(!A.hasTags)return "";
+ var H="<div class=\"ana\"><div class=\"anaH\">TRAPS THAT CAUGHT YOU</div>";
+ if(!A.traps.length)return H+"<div class=\"sub0\">"+(A.w?"None of your wrong answers matched a set trap.":"No trap caught you this time.")+"</div></div>";
+ H+="<div class=\"sub0\">Every wrong option in this test was built on a known trap. Here are the ones you picked, most frequent first, each with its counter.</div><div class=\"trapGrid\">";
+ A.traps.forEach(function(t){
+  H+="<div class=\"trap\"><div class=\"trapTop\"><b>"+escH(t.name)+"</b><span class=\"cnt\">&times;"+t.qs.length+"</span></div>";
+  if(t.what)H+="<div class=\"what\">"+escH(t.what)+"</div>";
+  if(t.fix)H+="<div class=\"fix\"><b>COUNTER</b>"+escH(t.fix)+"</div>";
+  H+="<div class=\"qs\">"+t.qs.map(qLink).join(" ")+"</div></div>";
+ });
+ return H+"</div></div>";
+}
+function cardLadder(A){
+ if(!A.hasDiff)return "";
+ var H="<div class=\"ana\"><div class=\"anaH\">EASY &middot; MEDIUM &middot; HARD</div>";
+ ["easy","medium","hard"].forEach(function(k){
+  var b=A.diff[k];if(!b.n)return;
+  H+="<div class=\"rung\"><div class=\"rungTop\"><span>"+capW(k)+" <span class=\"dim\">&middot; "+plural(b.n,"question","questions")+"</span></span><b class=\""+(b.net<0?"no":(b.net>0?"ok":"dim"))+"\">net "+sgn(b.net)+"</b></div>";
+  H+="<div class=\"mini\"><i class=\"c\" style=\"width:"+(100*b.c/b.n).toFixed(1)+"%\"></i><i class=\"w\" style=\"width:"+(100*b.w/b.n).toFixed(1)+"%\"></i><i class=\"s\" style=\"width:"+(100*b.s/b.n).toFixed(1)+"%\"></i></div>";
+  H+="<div class=\"rungSub\">"+b.c+" right &middot; "+b.w+" wrong &middot; "+b.s+" blank"+(b.o?" &middot; avg "+fmtMS(b.t/b.o):"")+"</div></div>";
+ });
+ return H+"</div>";
+}
+function cardClock(A){
+ var unused=Math.max(0,A.avail-A.used),tot=Math.max(1,A.tC+A.tW+A.tS+unused);
+ function seg(cls,v){return v>0?"<i class=\""+cls+"\" style=\"width:"+(100*v/tot).toFixed(2)+"%\"></i>":""}
+ var H="<div class=\"ana\"><div class=\"anaH\">WHERE THE CLOCK WENT</div><div class=\"cbar\">"+seg("c",A.tC)+seg("w",A.tW)+seg("s",A.tS)+seg("u",unused)+"</div>";
+ H+=kv("<span class=\"lgd c\"></span>Questions you got right",fmtMS(A.tC));
+ H+=kv("<span class=\"lgd w\"></span>Questions you got wrong",fmtMS(A.tW));
+ if(A.tS>=1)H+=kv("<span class=\"lgd s\"></span>Questions left blank",fmtMS(A.tS));
+ if(unused>=1)H+=kv("<span class=\"lgd u\"></span>Not used",fmtMS(unused));
+ if(A.sinks.length)H+="<div class=\"sub\">Time sinks, at twice the even pace or more: "+A.sinks.map(function(x){return qLink(x.i)+" "+fmtMS(x.t)+" "+okMark(A.out[x.i])}).join(" &middot; ")+"</div>";
+ if(RAPID&&A.timedOut)H+="<div class=\"sub\">The clock ran out on "+plural(A.timedOut,"question","questions")+".</div>";
+ return H+"</div>";
+}
+function cardSecond(A){
+ var J=A.journey;if(!J||!J.changed)return "";
+ var same=J.changed-J.toRight-J.toWrong;
+ var H="<div class=\"ana\"><div class=\"anaH\">SECOND THOUGHTS</div><div class=\"sub0\">You changed "+plural(J.changed,"answer","answers")+" after first marking "+(J.changed===1?"it":"them")+".</div>";
+ H+=kv("Wrong &rarr; right","<span class=\"ok\">"+J.toRight+(J.gain?" &middot; +"+J.gain:"")+"</span>");
+ H+=kv("Right &rarr; wrong","<span class=\"no\">"+J.toWrong+(J.loss?" &middot; &minus;"+J.loss:"")+"</span>");
+ if(same)H+=kv("Wrong &rarr; still wrong","<span class=\"dim\">"+same+"</span>");
+ return H+"</div>";
+}
+function cardSecs(A){
+ if(!A.secs.length)return "";
+ var H="<div class=\"ana\"><div class=\"anaH\">BY SECTION</div><table class=\"anaT\"><tr><th></th><th>Score</th><th>&#10003;</th><th>&#10007;</th><th>&mdash;</th><th>Acc</th><th>Time</th></tr>";
+ A.secs.forEach(function(b){
+  var att=b.c+b.w;
+  H+="<tr><td>"+escH(b.sec)+"</td><td>"+b.score+"</td><td>"+b.c+"</td><td>"+b.w+"</td><td>"+b.s+"</td><td>"+(att?Math.round(100*b.c/att)+"%":"&mdash;")+"</td><td>"+fmtMS(b.t)+"</td></tr>";
+ });
+ return H+"</table></div>";
+}
+function paletteHTML(A){
+ var J=A.journey,never={},trapQ={};
+ if(J)J.never.forEach(function(i){never[i]=1});
+ A.traps.forEach(function(t){t.qs.forEach(function(i){trapQ[i]=1})});
+ function tile(i){
+  var o=A.out[i],t=questionTimes[i]||0,full=RAPID?(QUESTIONS[i].td||30):2*paceOf(i);
+  var slow=!RAPID&&t>=Math.max(60,2*paceOf(i));
+  var cls="pt "+(never[i]?"n":o)+(slow?" slow":"");
+  var tip="Q"+(i+1)+" · "+(never[i]?"never opened":fmtMS(t)+" · "+outWord(o))+(trapQ[i]?" · trap":"");
+  return "<div class=\""+cls+"\" data-q=\""+i+"\" title=\""+tip+"\"><span class=\"pn\">"+(i+1)+"</span><span class=\"ptm\">"+(never[i]?"&ndash;":fmtMS(t))+"</span>"+(trapQ[i]?"<span class=\"tdot\"></span>":"")+"<i style=\"width:"+Math.min(100,100*t/full).toFixed(1)+"%\"></i></div>";
+ }
+ var H="<div class=\"ana\"><div class=\"anaH\">YOUR PALETTE, REPLAYED <span class=\"dim\">tap a number to open that question</span></div>";
+ if(SEC){SEC.forEach(function(p){H+="<div class=\"palSec\">"+escH(p.sec)+"</div><div class=\"pal2\">";for(var i=p.start;i<=p.end;i++)H+=tile(i);H+="</div>"})}
+ else{H+="<div class=\"pal2\">";for(var j=0;j<NQ;j++)H+=tile(j);H+="</div>"}
+ H+="<div class=\"palLeg\"><span class=\"sw c\"></span>right<span class=\"sw w\"></span>wrong<span class=\"sw s\"></span>blank"+(J&&J.never.length?"<span class=\"sw n\"></span>never opened":"")+(A.traps.length?"<span class=\"sw t\"></span>fell for a trap":"");
+ H+="<br>The gold line under each number is the time spent: "+(RAPID?"a full line means that question's clock ran out.":"half a line is even pace, a full line is twice even pace or more.")+"</div>";
+ return H+"</div>";
+}
+function renderAnalysis(A){
+ var box=document.getElementById("anaBox");if(!box)return;
+ var tx=document.getElementById("stTax");if(tx)tx.textContent=A.neg?"−"+A.neg:"0";
+ var H=cardVerdict(A)+cardTraps(A);
+ H+="<div class=\"anaGrid\">"+cardLadder(A)+cardClock(A)+cardSecond(A)+cardSecs(A)+"</div>";
+ H+=paletteHTML(A);
+ box.innerHTML=H;
+ var hits=box.querySelectorAll("[data-q]");
+ for(var k=0;k<hits.length;k++){hits[k].onclick=function(){var el=document.getElementById("rq"+this.getAttribute("data-q"));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}}
+}
+
+/* ---------- retry wrong questions (no clock) ---------- */
+var RETRY={done:0,right:0,n:0};
+function renderRetry(){
+ var box=document.getElementById("retryBox");if(!box)return;
+ box.innerHTML="";
+ var idx=[];
+ QUESTIONS.forEach(function(q,i){if(!blank(answers[i])&&!isCorrect(q,answers[i]))idx.push(i)});
+ if(!idx.length)return;
+ RETRY={done:0,right:0,n:idx.length};
+ var h=document.createElement("h1");h.style.cssText="font-size:19px;margin:18px 0 6px";h.textContent="Retry Wrong Questions";box.appendChild(h);
+ var n=document.createElement("div");n.className="note";n.style.marginBottom="10px";
+ n.textContent="No clock this time. If you get it now, the first miss was a slip or the pressure. If you miss it again, that topic needs revision.";
+ box.appendChild(n);
+ var tl=document.createElement("div");tl.className="secErr";tl.id="retryTally";box.appendChild(tl);
+ idx.forEach(function(i){box.appendChild(retryCard(i))});
+ paintTally();
+}
+function paintTally(){
+ var t=document.getElementById("retryTally");if(!t)return;
+ t.innerHTML="<b>Retried "+RETRY.done+" of "+RETRY.n+"</b>"+(RETRY.done?" &middot; <span class=\"ok\">now right "+RETRY.right+"</span> &middot; <span class=\"no\">still wrong "+(RETRY.done-RETRY.right)+"</span>":"");
+}
+function retryCard(i){
+ var q=QUESTIONS[i],letters=["A","B","C","D"];
+ var w=document.createElement("div");w.className="rq";
+ var hd=document.createElement("div");hd.className="rqHead";hd.textContent="Q"+(i+1)+" · "+q.section+(diffOf(q)?" · "+q.difficulty:"");w.appendChild(hd);
+ if(q.passage){
+  var det=document.createElement("details");var sm=document.createElement("summary");sm.className="mono";sm.textContent="Show passage";det.appendChild(sm);
+  var pv=document.createElement("div");pv.className="rqStem";pv.style.marginTop="6px";pv.textContent=q.passage;det.appendChild(pv);w.appendChild(det);
+ }
+ var st=document.createElement("div");st.className="rqStem";ulText(st,q.stem);w.appendChild(st);
+ var ex=document.createElement("div");renderExhibit(q,ex);if(ex.childNodes.length)w.appendChild(ex);
+ var res=document.createElement("div");res.className="exp";res.style.display="none";
+ function finish(ok,keyText){
+  RETRY.done++;if(ok)RETRY.right++;paintTally();
+  res.style.display="block";
+  res.innerHTML="<b>"+(ok?"Got it this time.":"Not yet.")+"</b> Key: "+escH(keyText)+"<br>";
+  res.appendChild(document.createTextNode(q.explanation||""));
+ }
+ if(isMCQ(q)){
+  q.options.forEach(function(opt,k){
+   var b=document.createElement("button");b.className="opt";b.textContent=letters[k]+". "+opt;
+   b.onclick=function(){
+    var bs=w.querySelectorAll("button.opt");for(var j=0;j<bs.length;j++)bs[j].disabled=true;
+    var ok=(k===q.answerIndex);b.classList.add(ok?"rOk":"rNo");if(!ok&&bs[q.answerIndex])bs[q.answerIndex].classList.add("rOk");
+    finish(ok,letters[q.answerIndex]);
+   };
+   w.appendChild(b);
+  });
+ }else{
+  var row=document.createElement("div");row.style.cssText="display:flex;gap:8px;margin-top:6px";
+  var inp=document.createElement("input");inp.className="tita";inp.placeholder="Type your answer";
+  var cb=document.createElement("button");cb.className="btn";cb.textContent="Check";
+  cb.onclick=function(){
+   if(!inp.value.trim())return;
+   inp.disabled=true;cb.disabled=true;
+   var ok=isCorrect(q,inp.value);inp.style.borderColor=ok?"var(--green)":"var(--red)";
+   finish(ok,String(q.answer));
+  };
+  row.appendChild(inp);row.appendChild(cb);w.appendChild(row);
+ }
+ w.appendChild(res);
+ return w;
+}
+
+/* ---------- PDF text (plain characters only: the PDF font has no minus sign or arrows) ---------- */
+function analysisLines(A){
+ var L=[],V=A.verdict,dot="   ·   ",J=A.journey;
+ var v=[V.h+(V.s?" "+V.s:"")];
+ if(V.also)v.push("Also: "+V.also);
+ v.push((A.acc!==null?"Accuracy "+A.acc+"%"+dot:"")+"Guessing tax "+(A.neg?"-"+A.neg:"0")+dot+"Time "+fmtMS(A.used)+" of "+fmtMS(A.avail));
+ L.push(["Your verdict",v]);
+ if(V.acts.length)L.push(["Do this next",V.acts.map(function(a,k){return (k+1)+". "+a.t})]);
+ if(A.traps.length)L.push(["Traps that caught you",A.traps.map(function(t){return t.name+" x"+t.qs.length+" ("+t.qs.map(function(i){return "Q"+(i+1)}).join(", ")+")"+(t.what?": "+t.what:"")+(t.fix?" Counter: "+t.fix:"")})]);
+ if(A.hasDiff){
+  var d=[];
+  ["easy","medium","hard"].forEach(function(k){var b=A.diff[k];if(!b.n)return;d.push(capW(k)+": "+b.n+" Qs"+dot+b.c+" right"+dot+b.w+" wrong"+dot+b.s+" blank"+dot+"net "+sgnA(b.net)+(b.o?dot+"avg "+fmtMS(b.t/b.o):""))});
+  L.push(["Easy / Medium / Hard",d]);
+ }
+ var unused=Math.max(0,A.avail-A.used);
+ var t=["Right "+fmtMS(A.tC)+dot+"wrong "+fmtMS(A.tW)+(A.tS>=1?dot+"blank "+fmtMS(A.tS):"")+(unused>=1?dot+"not used "+fmtMS(unused):"")];
+ if(A.sinks.length)t.push("Time sinks: "+A.sinks.map(function(x){return "Q"+(x.i+1)+" "+fmtMS(x.t)+" ("+outWord(A.out[x.i])+")"}).join(", "));
+ if(RAPID&&A.timedOut)t.push("The clock ran out on "+plural(A.timedOut,"question","questions"));
+ if(J&&J.never.length)t.push("Never opened: "+J.never.map(function(i){return "Q"+(i+1)}).join(", "));
+ L.push(["Where the clock went",t]);
+ if(J&&J.changed)L.push(["Second thoughts",["Changed "+plural(J.changed,"answer","answers")+": "+J.toRight+" wrong to right (+"+J.gain+"), "+J.toWrong+" right to wrong (-"+J.loss+")"]]);
+ if(A.secs.length)L.push(["By section",A.secs.map(function(b){var att=b.c+b.w;return b.sec+": score "+b.score+dot+b.c+" right"+dot+b.w+" wrong"+dot+b.s+" blank"+dot+"accuracy "+(att?Math.round(100*b.c/att)+"%":"-")+dot+"time "+fmtMS(b.t)})]);
+ return L;
+}
+
+/* ==================== DOWNLOAD PDF ==================== */
+function downloadPDF(){
+ var jsPDFctor=(window.jspdf&&window.jspdf.jsPDF)||window.jsPDF;
+ if(!jsPDFctor){alert("PDF library failed to load. Please check your connection and try again.");return}
+ var doc=new jsPDFctor({unit:"pt",format:"a4"});
+ var pageW=doc.internal.pageSize.getWidth();
+ var pageH=doc.internal.pageSize.getHeight();
+ var margin=40,y=margin;
+ var letters=["A","B","C","D"];
+ function newPageIfNeeded(h){if(y+h>pageH-margin){doc.addPage();y=margin}}
+ function writeWrapped(text,x,maxW,size,style){
+  doc.setFont("helvetica",style||"normal");doc.setFontSize(size);
+  var lines=doc.splitTextToSize(text,maxW);
+  for(var i=0;i<lines.length;i++){newPageIfNeeded(size+4);doc.text(lines[i],x,y);y+=size+4}
+ }
+ doc.setFont("helvetica","bold");doc.setFontSize(16);doc.setTextColor(13,27,42);
+ doc.text("ROAD TO IIM",margin,y);y+=20;
+ doc.setFontSize(13);doc.setTextColor(201,168,76);
+ doc.text(TEST_NAME,margin,y);y+=18;
+ doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(60,60,60);
+ var dateStr=new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"});
+ doc.text(studentName+" \u00b7 "+studentBatch+" \u00b7 "+dateStr,margin,y);y+=16;
+ doc.setDrawColor(201,168,76);doc.line(margin,y,pageW-margin,y);y+=16;
+ doc.setTextColor(0,0,0);doc.setFont("helvetica","bold");doc.setFontSize(11);
+ doc.text("Summary",margin,y);y+=14;
+ doc.setFont("helvetica","normal");doc.setFontSize(10);
+ var summary="Score: "+document.getElementById("stScore").textContent+" / "+MAX_MARKS+"   \u00b7   Correct: "+document.getElementById("stCorrect").textContent+"   \u00b7   Wrong: "+document.getElementById("stWrong").textContent+"   \u00b7   Skipped: "+document.getElementById("stSkipped").textContent+"   \u00b7   Accuracy: "+document.getElementById("stAcc").textContent+"   \u00b7   Time: "+document.getElementById("stTime").textContent;
+ writeWrapped(summary,margin,pageW-2*margin,10);y+=4;
+ var secErrText=(document.getElementById("secErrBox").textContent||"").replace(/\s+/g," ").trim();
+ if(secErrText){writeWrapped(secErrText,margin,pageW-2*margin,10);y+=6}
+ try{ /* v2.7 analysis */
+  if(LAST_A){
+   doc.setDrawColor(200,200,200);doc.line(margin,y,pageW-margin,y);y+=14;
+   doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(13,27,42);
+   newPageIfNeeded(20);doc.text("Analysis",margin,y);y+=14;
+   analysisLines(LAST_A).forEach(function(sec){
+    newPageIfNeeded(30);
+    doc.setTextColor(150,115,40);writeWrapped(sec[0],margin,pageW-2*margin,10,"bold");y+=1;
+    doc.setTextColor(30,30,30);
+    sec[1].forEach(function(ln){writeWrapped(ln,margin+10,pageW-2*margin-10,9.5,"normal")});
+    y+=5;
+   });
+   doc.setTextColor(0,0,0);
+  }
+ }catch(e){}
+ doc.setDrawColor(200,200,200);doc.line(margin,y,pageW-margin,y);y+=14;
+ doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(13,27,42);
+ doc.text("Question Review",margin,y);y+=16;
+ QUESTIONS.forEach(function(q,i){
+  var a=answers[i];
+  var skippedQ=(a===null||a==="");
+  var ok=isCorrect(q,a);
+  var statusLabel=skippedQ?"SKIPPED":(ok?"CORRECT":"WRONG");
+  newPageIfNeeded(60);
+  doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(13,27,42);
+  writeWrapped("Q"+(i+1)+"  \u00b7  "+q.section+" \u00b7 "+q.format+(diffOf(q)?" \u00b7 "+q.difficulty:"")+" \u00b7 time "+fmtMS(questionTimes[i])+"   ["+statusLabel+"]",margin,pageW-2*margin,10,"bold");y+=1;
+  if(q.passage&&(i===0||QUESTIONS[i-1].passage!==q.passage)){
+   doc.setTextColor(90,90,90);
+   writeWrapped("Passage: "+q.passage,margin,pageW-2*margin,8,"italic");y+=2;
+  }
+  doc.setTextColor(0,0,0);
+  writeWrapped(String(q.stem).replace(/\[\[|\]\]/g,'"'),margin,pageW-2*margin,10,"normal");y+=2;
+  if(q.table!=null&&q.table!==""){
+   var trows=Array.isArray(q.table)?q.table:(q.table&&Array.isArray(q.table.rows)?(Array.isArray(q.table.headers)?[q.table.headers].concat(q.table.rows):q.table.rows):null);
+   doc.setTextColor(40,40,40);
+   if(trows){trows.forEach(function(r){writeWrapped(Array.isArray(r)?r.map(String).join("  |  "):String(r),margin+12,pageW-2*margin-12,8.5,"normal")})}
+   else{
+    var ttxt=String(q.table);
+    if(ttxt.trim().charAt(0)==="<")ttxt=ttxt.replace(new RegExp("</tr>","gi"),"\n").replace(new RegExp("</t[dh]>","gi"),"  |  ").replace(new RegExp("<[^>]+>","g")," ").replace(new RegExp("&amp;","g"),"&").replace(new RegExp("&nbsp;","g")," ");
+    ttxt.split("\n").forEach(function(ln){ln=ln.replace(new RegExp("[ ]+","g")," ").trim();if(ln)writeWrapped(ln,margin+12,pageW-2*margin-12,8.5,"normal")});
+   }
+   doc.setTextColor(0,0,0);y+=2;
+  }
+  if(q.fig){doc.setTextColor(120,120,120);writeWrapped("[Figure \u2014 shown in the on-screen review]",margin+12,pageW-2*margin-12,8.5,"italic");doc.setTextColor(0,0,0)}
+  if(isMCQ(q)){
+   q.options.forEach(function(opt,idx){
+    var marker="";
+    if(idx===q.answerIndex)marker="   [correct]";
+    else if(idx===a){marker="   [your choice]";var ptg=trapOf(q,a);if(ptg)marker+="  trap: "+trapInfo(ptg).name}
+    if(idx===q.answerIndex)doc.setTextColor(30,120,60);
+    else if(idx===a)doc.setTextColor(180,50,50);
+    else doc.setTextColor(60,60,60);
+    writeWrapped(letters[idx]+")  "+opt+marker,margin+12,pageW-2*margin-12,10,"normal");
+   });
+  }else{
+   doc.setTextColor(skippedQ?120:(ok?30:180),skippedQ?120:(ok?120:50),skippedQ?120:(ok?60:50));
+   var pttg=trapOf(q,a);
+   writeWrapped("Your answer: "+(skippedQ?"-":a)+(pttg?"   trap: "+trapInfo(pttg).name:""),margin+12,pageW-2*margin-12,10,"normal");
+   doc.setTextColor(30,120,60);
+   writeWrapped("Key: "+q.answer,margin+12,pageW-2*margin-12,10,"normal");
+  }
+  doc.setTextColor(0,0,0);y+=2;
+  doc.setFont("helvetica","bold");doc.setFontSize(9);
+  newPageIfNeeded(14);
+  doc.text("Explanation:",margin,y);y+=11;
+  doc.setFont("helvetica","normal");doc.setFontSize(9);
+  writeWrapped(q.explanation||"",margin,pageW-2*margin,9,"normal");
+  y+=10;
+  doc.setDrawColor(230,230,230);
+  newPageIfNeeded(6);
+  doc.line(margin,y,pageW-margin,y);y+=12;
+ });
+ var safeName=(studentName||"student").replace(/[^A-Za-z0-9]+/g,"_").slice(0,40);
+ var d=new Date();
+ var dateTag=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+ doc.save(CFG.bankPrefix+"_"+safeName+"_"+dateTag+".pdf");
+}
+
+/* ==================== PAGE LOAD ==================== */
+document.getElementById("lgTitle").textContent=TEST_NAME;
+var lgTime=CFG.rapid?("per-question clock \u00b7 forward only \u00b7 auto-advance at 0s \u00b7 ~"+CFG.minutes+" min total"):SEC?(SEC.map(function(p){return p.sec+" "+p.minutes+"m"}).join(" \u2192 ")+" \u00b7 sectional lock \u00b7 no return"):(CFG.minutes+" minutes \u00b7 "+(CFG.navNote||"free navigation"));
+document.getElementById("lgMeta").innerHTML=NQ+" questions \u00b7 +"+CFG.c+" / "+CFG.w+(CFG.hasTita?" \u00b7 TITA wrong "+(CFG.titaWSec?QUESTIONS.filter(function(q){return !isMCQ(q)}).map(function(q){return q.section}).filter(function(v,i,a){return a.indexOf(v)===i}).map(function(sec){return sec+" "+titaWFor({section:sec})}).join(", "):CFG.titaW):"")+" \u00b7 Max "+MAX_MARKS+"<br>"+lgTime+" \u00b7 auto-submit at 00:00";
+if(CFG.build)document.getElementById("lgMeta").innerHTML+="<br><span style=\"opacity:.55\">build "+CFG.build.hash+"</span>";
+
+/* ==================== TEST LOCK (v3.0, from the Studio DELIVERY panel) ====================
+   CFG.lock=true: students who open this page see only LOCK_MSG and cannot start.
+   Admin preview: open the page with ?admin=1 and pick the Admin batch.
+   To open the test to students, set CFG.lock to false in CFG above. */
+var LOCKED=!!CFG.lock&&!CFG.preview;
+var LOCK_MSG="You are not authorized to view this test.";
+var ADMIN_VIEW=/[?&]admin(=|&|$)/.test(location.search)||!!CFG.preview;
+function applyLock(){
+ if(!LOCKED)return true;
+ if(ADMIN_VIEW){var an=document.getElementById("adminNote");an.textContent="ADMIN PREVIEW \u00b7 locked for students \u00b7 select the Admin batch to start";an.style.display="block";return true}
+ var card=document.querySelector(".loginCard");
+ Array.prototype.forEach.call(card.children,function(el){if(el.tagName!=="H1"&&el.id!=="lgTitle"&&el.id!=="lockMsg")el.style.display="none"});
+ var m=document.getElementById("lockMsg");m.textContent=LOCK_MSG;m.style.display="block";
+ return false;
+}
+
+/* ==================== AVAILABILITY WINDOW (v3.0, IST; from the Studio DELIVERY panel) ====================
+   CFG.window = {opensAt, closesAt} in UTC ms, or null for open-anytime.
+   To change the window later, edit CFG.window above (Date.UTC values; IST = UTC + 5:30). */
+var WINDOW=CFG.window||null;
+function windowState(){if(!WINDOW||CFG.preview)return "open";var n=Date.now();if(n<WINDOW.opensAt)return "before";if(n>=WINDOW.closesAt)return "after";return "open"}
+function enforceWindow(){
+ var st=windowState();
+ var b=document.getElementById("winBanner"),btn=document.getElementById("loginBtn");
+ if(st==="open"){if(b)b.style.display="none";if(btn&&!testOver&&!started){btn.disabled=false;btn.style.opacity="1";btn.textContent="Start Test"}return true}
+ var msg=st==="before"
+  ?"This test opens "+WINDOW.openLabel+" and closes "+WINDOW.closeLabel+"."
+  :"This test's window has closed (it ran "+WINDOW.openLabel+" to "+WINDOW.closeLabel+"). Scores are no longer accepted.";
+ if(b){b.style.display="block";b.textContent=msg}
+ if(btn){btn.disabled=true;btn.style.opacity=".45";btn.textContent=st==="before"?"Opens Soon":"Window Closed"}
+ return false;
+}
+document.getElementById("loginBtn").addEventListener("click",function(){if(applyLock()&&enforceWindow())startTest()});
+if(applyLock()){
+ enforceWindow();
+ if(WINDOW)setInterval(enforceWindow,30000);
+ snFlushQueue();
+ if(windowState()==="open")snTryResume();
+}
+</script>
+<script>/* RIIM usage ping v2 */try{var _s=(window.RIIM&&RIIM.sid)||"",_r=(window.RIIM&&RIIM.ref)||"";fetch("https://script.google.com/macros/s/AKfycbx5Ojm_zp4LfsMeelx5e06KNjVH1wfsXdV0keS4407m4FO1HU4EpVb7GKj-ibAsxnspeA/exec?action=ping&type=open&page="+encodeURIComponent(document.title||location.pathname)+"&sid="+encodeURIComponent(_s)+"&ref="+encodeURIComponent(_r),{mode:"no-cors"}).catch(function(){});if(window.RIIM)RIIM.track("test_open",{test:document.title||""});}catch(_){}</script>
+</body>
+</html>
