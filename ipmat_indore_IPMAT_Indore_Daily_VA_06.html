@@ -1257,7 +1257,29 @@ if(CFG.build)document.getElementById("lgMeta").innerHTML+="<br><span style=\"opa
 var LOCKED=!!CFG.lock&&!CFG.preview;
 var LOCK_MSG="You are not authorized to view this test.";
 var ADMIN_VIEW=/[?&]admin(=|&|$)/.test(location.search)||!!CFG.preview;
+/* ==================== RIIM PAUSE v1 ====================
+   Until PAUSE_UNTIL students see only the "unavailable" screen; after it the test opens by itself.
+   To reopen early: set PAUSE_UNTIL to 0. An attempt already running when the pause began can be
+   resumed and finished until PAUSE_GRACE. */
+var PAUSE_UNTIL=Date.UTC(2026,11,28,18,0,0);
+var PAUSE_GRACE=Date.UTC(2026,11,26,20,0,0);
+function pauseActive(){
+ var n=Date.now();
+ if(CFG.preview||n>=PAUSE_UNTIL)return false;
+ if(n<PAUSE_GRACE){var s=snReadJSON(SN_KEY,null);if(s&&s.testName===TEST_NAME&&typeof s.ts==="number"&&n-s.ts<15*60*1000)return false}
+ return true;
+}
+function showPause(){
+ if(document.getElementById("riimPause"))return;
+ var d=document.createElement("div");d.id="riimPause";d.setAttribute("role","alert");
+ d.style.cssText="position:fixed;inset:0;z-index:2147483647;background:#0a0f1e;color:#eef3ff;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;text-align:center";
+ d.innerHTML='<div style="max-width:420px"><div style="font-size:42px;line-height:1;margin-bottom:18px">\ud83d\udd12</div><div style="font-size:23px;font-weight:700;line-height:1.35">This feature is unavailable right now.</div><div style="margin-top:14px;font-size:15px;line-height:1.55;opacity:.72">Please try again later.</div><a href="index.html" style="display:inline-block;margin-top:26px;padding:11px 24px;border-radius:999px;background:#f3c53f;color:#0a0f1e;font-weight:700;font-size:14px;text-decoration:none">Back to Road to IIM</a></div>';
+ document.body.appendChild(d);document.documentElement.style.overflow="hidden";
+ var l=document.getElementById("loginScreen");if(l)l.style.display="none";
+ try{snFlushQueue()}catch(e){}
+}
 function applyLock(){
+ if(pauseActive()){showPause();return false}
  if(!LOCKED)return true;
  if(ADMIN_VIEW){var an=document.getElementById("adminNote");an.textContent="ADMIN PREVIEW \u00b7 locked for students \u00b7 select the Admin batch to start";an.style.display="block";return true}
  var card=document.querySelector(".loginCard");
