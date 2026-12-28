@@ -1273,7 +1273,7 @@ var ADMIN_VIEW=/[?&]admin(=|&|$)/.test(location.search)||!!CFG.preview;
    Until PAUSE_UNTIL students see only the "unavailable" screen; after it the test opens by itself.
    To reopen early: set PAUSE_UNTIL to 0. An attempt already running when the pause began can be
    resumed and finished until PAUSE_GRACE. */
-var PAUSE_UNTIL=Date.UTC(2026,11,28,18,0,0);
+var PAUSE_UNTIL=0;
 var PAUSE_GRACE=Date.UTC(2026,11,26,20,0,0);
 function pauseActive(){
  var n=Date.now();
