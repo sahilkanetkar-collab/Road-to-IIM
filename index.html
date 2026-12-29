@@ -197,7 +197,7 @@ svg.wires path.lit{stroke:rgba(111,195,154,.35);}
 @keyframes draw{to{stroke-dashoffset:0;}}
 
 .hubs{
-  display:flex;justify-content:center;gap:clamp(14px,3.6vw,52px);
+  display:flex;justify-content:center;gap:clamp(14px,2.4vw,52px);
   padding:8px clamp(10px,4vw,60px) 36px;
   position:relative;z-index:2;flex-wrap:wrap;
 }
@@ -376,6 +376,10 @@ const MANIFEST_ALL = [
       {t:"Indore Daily VA 08", url:"ipmat_indore_IPMAT_Indore_Daily_VA_08.html", sheetName:"IPMAT Indore Daily VA 08", isNew:true},
       {t:"Indore Daily VA 09", url:"ipmat_indore_IPMAT_Indore_Daily_VA_09.html", sheetName:"IPMAT Indore Daily VA 09", isNew:true},
     ]},
+  { id:"rohtak", name:"IPMAT Rohtak", desc:"Rohtak pattern · vocabulary, grammar, direct RC",
+    tests:[
+      {t:"Tests coming soon", placeholder:true},
+    ]},
   { id:"ugat", name:"UGAT", desc:"IIM Bangalore UG Admission Test pattern",
     tests:[
       {t:"UGAT-B VA Challenge", url:"RoadToIIM_UGATB_VA_ChallengeMock.html", sheetName:"UGAT-B VA Challenge Mock"},
@@ -528,7 +532,7 @@ const MANIFEST_ALL = [
 const MANIFEST = MANIFEST_ALL.filter(f=>!f.hidden)
   .map(f=>({...f, tests:f.tests.filter(t=>!t.hidden)}));
 /* order (15 Dec 2026): exam tabs first (IPMAT Indore opens by default), then Rapid Fire, The Vault */
-const ORDER=["ipmat","ugat","jipmat","npat","iimk","rapid","vault"];
+const ORDER=["ipmat","rohtak","ugat","jipmat","npat","iimk","rapid","vault"];
 MANIFEST.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 
 /* ═══ STARFIELD (dieted: fewer stars, ~30fps) ═══ */
