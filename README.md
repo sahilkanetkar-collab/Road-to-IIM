@@ -1,6 +1,6 @@
 # Road to IIM — Portal Repository
 
-Student portal for Road to IIM (IPMAT / UGAT / JIPMAT / IIMK prep), served via GitHub Pages.
+Student portal for Road to IIM (IPMAT Indore / IPMAT Rohtak / UGAT / JIPMAT / NPAT / IIMK prep), served via GitHub Pages.
 **Root filenames are load-bearing** — tests fetch `whitelist.json` by relative path, `tests.json` drives the homepage catalogue, and students hold shared links. Do not rename or move live files. New projects go in folders (see `studio/`).
 
 ## Map
