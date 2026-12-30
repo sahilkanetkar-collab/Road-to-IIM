@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<!-- CEREBRUS BUILD · Test Builder Studio v3.2 · built 2026-12-30T10:47:26.305Z · pool a04b0098 · 40 Q · IPMAT Rohtak Daily VA 01
+     ids: ROHTAK_VA_D01_001, ROHTAK_VA_D01_002, ROHTAK_VA_D01_003, ROHTAK_VA_D01_004, ROHTAK_VA_D01_005, ROHTAK_VA_D01_006, ROHTAK_VA_D01_007, ROHTAK_VA_D01_008, ROHTAK_VA_D01_009, ROHTAK_VA_D01_010, ROHTAK_VA_D01_011, ROHTAK_VA_D01_012, ROHTAK_VA_D01_013, ROHTAK_VA_D01_014, ROHTAK_VA_D01_015, ROHTAK_VA_D01_016, ROHTAK_VA_D01_017, ROHTAK_VA_D01_018, ROHTAK_VA_D01_019, ROHTAK_VA_D01_020, ROHTAK_VA_D01_021, ROHTAK_VA_D01_022, ROHTAK_VA_D01_023, ROHTAK_VA_D01_024, ROHTAK_VA_D01_025, ROHTAK_VA_D01_026, ROHTAK_VA_D01_027, ROHTAK_VA_D01_028, ROHTAK_VA_D01_029, ROHTAK_VA_D01_030, ROHTAK_VA_D01_031, ROHTAK_VA_D01_032, ROHTAK_VA_D01_033, ROHTAK_VA_D01_034, ROHTAK_VA_D01_035, ROHTAK_VA_D01_036, ROHTAK_VA_D01_037, ROHTAK_VA_D01_038, ROHTAK_VA_D01_039, ROHTAK_VA_D01_040
+     lock: open · window: none
+     To change lock or window later: edit CFG.lock / CFG.window in the script below. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPMAT Rohtak Daily VA 01 · Road to IIM</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="riim_analytics.js"></script>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=DM+Sans:wght@400;500;700&family=DM+Mono&display=swap");
+:root{--navy:#0B1220;--panel:#101A2D;--panel2:#152136;--gold:#D4A94E;--text:#E8E4D8;--mut:#8B94A8;--green:rgba(78,160,130,1);--red:#C05555;--line:rgba(212,169,78,.22)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--navy);color:var(--text);font-family:"DM Sans",sans-serif}
+h1{font-family:Fraunces,serif;color:var(--gold)}
+.mono{font-family:"DM Mono",monospace;font-size:12px;color:var(--mut)}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.loginCard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;max-width:420px;width:100%}
+.loginCard h1{font-size:24px;margin-bottom:2px}
+.loginCard h2{font-family:Fraunces,serif;font-size:15px;color:var(--text);font-weight:600;margin-bottom:18px}
+.loginCard label{display:block;font-family:"DM Mono";font-size:10.5px;color:var(--mut);letter-spacing:.1em;margin:12px 0 5px}
+.loginCard input,.loginCard select{width:100%;background:var(--panel2);color:var(--text);border:1px solid rgba(232,228,216,.25);border-radius:7px;padding:10px 12px;font-size:14px;font-family:"DM Sans"}
+#loginErr{display:none;color:var(--red);font-size:12.5px;margin-top:10px}
+#loginBtn{width:100%;margin-top:16px;background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:12px;font-weight:700;font-size:15px;cursor:pointer}
+.testMeta{font-family:"DM Mono";font-size:10.5px;color:var(--mut);margin-top:14px;line-height:1.7}
+#testScreen,#resultsScreen{display:none;max-width:1020px;margin:0 auto;padding:18px}
+#topBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+#topBar .tName{font-family:Fraunces,serif;color:var(--gold);font-weight:700}
+#timer{font-family:"DM Mono";color:var(--gold);font-size:20px;margin-left:auto}
+#rfTimerWrap{display:none;height:6px;background:#1b2b45;border-radius:3px;overflow:hidden;margin-bottom:14px}
+#rfTimerBar{height:100%;width:100%;background:var(--green)}
+#rfTimerBar.warn{background:#f39c12}
+#rfTimerBar.danger{background:var(--red)}
+#layout{display:grid;grid-template-columns:1fr 210px;gap:14px}
+@media(max-width:760px){#layout{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:12px}
+.secBadge{font-family:"DM Mono";font-size:10.5px;color:var(--gold);letter-spacing:.08em}
+#passageBox{display:none;background:var(--panel2);border-left:3px solid var(--gold);border-radius:6px;padding:12px;margin:10px 0;font-size:14px;line-height:1.6;white-space:pre-wrap;max-height:300px;overflow-y:auto}
+#qText{font-size:16px;line-height:1.6;margin:12px 0;white-space:pre-wrap}
+.qFig{margin:10px 0}.qFig img{max-width:100%;border-radius:6px;border:1px solid var(--line);background:#fff}
+table.qTable{border-collapse:collapse;margin:10px 0;font-size:13.5px}
+table.qTable td,table.qTable th{border:1px solid rgba(232,228,216,.25);padding:6px 10px;text-align:left}
+table.qTable th{color:var(--gold);font-family:"DM Mono";font-size:11px;letter-spacing:.05em}
+pre.qTable{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px;font-family:"DM Mono";font-size:12.5px;overflow-x:auto;margin:10px 0;white-space:pre}
+.qTableWrap{overflow-x:auto;margin:10px 0}
+.qTableWrap table{border-collapse:collapse;font-size:13.5px}
+.qTableWrap td,.qTableWrap th{border:1px solid rgba(232,228,216,.25);padding:6px 10px;text-align:left}
+.qTableWrap th{color:var(--gold);font-family:"DM Mono";font-size:11px;letter-spacing:.05em}
+.qTableWrap caption{color:var(--mut);font-size:11.5px;padding:4px}
+.qFig svg{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--line)}
+#secBanner{display:none;position:fixed;inset:0;z-index:50;background:rgba(11,18,32,.94);align-items:center;justify-content:center;text-align:center}
+#secBanner .inner{background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:30px 44px}
+#secBanner h2{font-family:Fraunces,serif;color:var(--gold);font-size:24px;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid rgba(232,228,216,.15);color:var(--text);border-radius:8px;padding:12px 14px;margin:8px 0;cursor:pointer;font-size:14.5px;font-family:"DM Sans"}
+.opt.sel{border-color:var(--gold);background:rgba(212,169,78,.14)}
+input.tita{background:var(--panel2);border:1px solid rgba(212,169,78,.4);color:var(--text);border-radius:8px;padding:12px;font-size:16px;width:100%;font-family:"DM Mono"}
+.btn{background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:11px 20px;font-weight:700;cursor:pointer;font-size:14px;font-family:"DM Sans"}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid rgba(232,228,216,.3)}
+.btn.green{background:var(--green)}
+#sidePanel h3{font-family:"DM Mono";font-size:10.5px;color:var(--mut);letter-spacing:.1em;margin-bottom:8px}
+#palette{display:flex;flex-wrap:wrap;gap:6px}
+#palette button{width:34px;height:34px;border-radius:6px;border:1px solid rgba(232,228,216,.2);background:var(--panel2);color:var(--text);cursor:pointer;font-family:"DM Mono";font-size:12px}
+#palette .done{background:rgba(78,160,130,.25);border-color:rgba(78,160,130,.7)}
+#palette .cur{border-color:var(--gold)}
+#palette .rev{background:rgba(155,120,210,.3);border-color:rgba(175,140,230,.85)}
+#palette .rev.done{background:linear-gradient(135deg,rgba(155,120,210,.45) 50%,rgba(78,160,130,.45) 50%)}
+.legend{font-size:11px;color:var(--mut);margin-top:10px;line-height:2}
+.legend span{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.statGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.stat .v{font-family:"DM Mono";font-size:22px;color:var(--gold)}
+.stat .l{font-family:"DM Mono";font-size:9.5px;color:var(--mut);letter-spacing:.08em;margin-top:4px}
+.secErr{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:13px;margin-bottom:14px}
+.secErr b{color:var(--gold)}
+#pdfBtn{margin:10px 0}
+.rq{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.rqHead{font-family:"DM Mono";font-size:11px;color:var(--mut);margin-bottom:8px}
+.status{font-weight:700;margin-left:8px}
+.status.ok{color:var(--green)}.status.no{color:var(--red)}.status.sk{color:var(--mut)}
+.rqStem{font-size:14.5px;line-height:1.55;margin-bottom:8px;white-space:pre-wrap}
+.ropt{display:flex;gap:10px;padding:7px 10px;border-radius:6px;font-size:13.5px;margin:3px 0}
+.ropt.correct{background:rgba(78,160,130,.15);color:var(--green)}
+.ropt.wrong{background:rgba(192,85,85,.13);color:var(--red)}
+.exp{font-size:12.5px;color:var(--mut);margin-top:8px;border-top:1px solid rgba(232,228,216,.08);padding-top:8px}
+.exp b{color:var(--gold)}
+/* v2.8 post-test analysis */
+.ok{color:var(--green)}.no{color:var(--red)}.dim{color:var(--mut)}.gold{color:var(--gold)}
+.ana{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.anaH{font-family:"DM Mono";font-size:10.5px;color:var(--gold);letter-spacing:.1em;margin-bottom:10px}
+.anaH .dim{letter-spacing:0;margin-left:8px}
+.ana.verdict{border-color:rgba(212,169,78,.55);background:linear-gradient(180deg,rgba(212,169,78,.09),var(--panel) 70%);padding:20px}
+.vH{font-family:Fraunces,serif;font-size:22px;line-height:1.35}
+.vS{font-size:14.5px;line-height:1.55;margin-top:6px;color:var(--text);opacity:.88}
+.vAlso{font-size:12.5px;color:var(--mut);margin-top:8px}
+.doNext{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.dnH{font-family:"DM Mono";font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:6px}
+.doNext ol{margin:0;padding-left:20px}
+.doNext li{font-size:13.5px;line-height:1.55;margin:5px 0}
+.doNext li::marker{color:var(--gold);font-family:"DM Mono"}
+.doNext a{color:var(--gold);text-decoration:none;border-bottom:1px dotted rgba(212,169,78,.6)}
+.sub0{font-size:12.5px;color:var(--mut);margin:-2px 0 12px;line-height:1.5}
+.sub{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.7}
+.note{font-size:11.5px;color:var(--mut);line-height:1.5}
+.anaGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;align-items:start;margin-bottom:12px}
+.anaGrid .ana{margin-bottom:0}
+.trapGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.trap{background:var(--panel2);border-radius:8px;padding:11px 13px;border-left:3px solid var(--red)}
+.trapTop{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.trapTop .cnt{font-family:"DM Mono";color:var(--red)}
+.trap .what{font-size:12px;color:var(--mut);margin-top:3px;line-height:1.45}
+.trap .fix{font-size:12.8px;margin-top:8px;line-height:1.5}
+.trap .fix b{display:block;color:var(--gold);font-family:"DM Mono";font-weight:400;font-size:9.5px;letter-spacing:.1em;margin-bottom:2px}
+.trap .qs{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+a.qlink{font-family:"DM Mono";font-size:11.5px;color:var(--gold);text-decoration:none;border-bottom:1px dotted rgba(212,169,78,.6)}
+.rung{padding:9px 0;border-bottom:1px solid rgba(232,228,216,.06)}
+.rung:first-of-type{padding-top:0}
+.rung:last-child{border-bottom:none;padding-bottom:0}
+.rungTop{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px}
+.rungTop b{font-family:"DM Mono";font-weight:400;font-size:13px}
+.mini,.cbar{display:flex;overflow:hidden;background:var(--panel2)}
+.mini{height:8px;border-radius:4px;margin:7px 0 5px}
+.cbar{height:16px;border-radius:5px;margin-bottom:10px}
+.mini i,.cbar i{display:block;height:100%}
+.mini i.c,.cbar i.c,.lgd.c,.palLeg .sw.c{background:rgba(78,160,130,.85)}
+.mini i.w,.cbar i.w,.lgd.w,.palLeg .sw.w{background:var(--red)}
+.mini i.s,.cbar i.s,.lgd.s,.palLeg .sw.s{background:rgba(139,148,168,.5)}
+.cbar i.u{background:repeating-linear-gradient(90deg,transparent 0 4px,rgba(232,228,216,.12) 4px 5px)}
+.lgd.u{background:transparent;box-shadow:inset 0 0 0 1px rgba(232,228,216,.3)}
+.rungSub{font-size:11.5px;color:var(--mut)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;padding:5px 0;border-bottom:1px solid rgba(232,228,216,.06)}
+.kv span{color:var(--mut)}
+.kv b{font-family:"DM Mono";font-weight:400;font-size:13px;text-align:right}
+.kv b span.ok{color:var(--green)}.kv b span.no{color:var(--red)}.kv b span.dim{color:var(--mut)}
+.lgd{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+table.anaT{width:100%;border-collapse:collapse;font-size:12.5px}
+table.anaT th{font-family:"DM Mono";font-size:10px;color:var(--mut);font-weight:400;text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.anaT td{font-family:"DM Mono";text-align:right;padding:6px;border-bottom:1px solid rgba(232,228,216,.06)}
+table.anaT td:first-child,table.anaT th:first-child{text-align:left;font-family:"DM Sans"}
+.palSec{font-family:"DM Mono";font-size:10.5px;color:var(--mut);letter-spacing:.06em;margin:12px 0 6px}
+.palSec:first-of-type{margin-top:0}
+.pal2{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.pt{position:relative;height:50px;border-radius:7px;border:1px solid rgba(232,228,216,.16);background:var(--panel2);cursor:pointer;overflow:hidden;font-family:"DM Mono";padding:6px 7px}
+.pt .pn{display:block;font-size:13px;color:var(--text)}
+.pt .ptm{display:block;font-size:10px;color:var(--mut);margin-top:3px}
+.pt i{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);opacity:.85}
+.pt.c{background:rgba(78,160,130,.15);border-color:rgba(78,160,130,.55)}
+.pt.w{background:rgba(192,85,85,.24);border-color:rgba(192,85,85,.75)}
+.pt.n{border-style:dashed;opacity:.5}
+.pt.slow .ptm{color:var(--gold)}
+.pt .tdot{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--text);box-shadow:0 0 0 2px rgba(192,85,85,.6)}
+.pt:hover{filter:brightness(1.25)}
+.palLeg{font-size:11px;color:var(--mut);margin-top:10px;line-height:1.9}
+.palLeg .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 5px 0 12px;vertical-align:-1px}
+.palLeg .sw:first-child{margin-left:0}
+.palLeg .sw.n{border:1px dashed rgba(232,228,216,.5)}
+.palLeg .sw.t{width:7px;height:7px;border-radius:50%;background:var(--text);box-shadow:0 0 0 2px rgba(192,85,85,.6);vertical-align:0}
+.rq{scroll-margin-top:12px}
+.trapNote{margin-left:auto;font-family:"DM Mono";font-size:10.5px;color:var(--red);white-space:nowrap;padding-left:8px}
+.opt.rOk{border-color:var(--green);background:rgba(78,160,130,.18)}
+.opt.rNo{border-color:var(--red);background:rgba(192,85,85,.15)}
+.opt:disabled{cursor:default}
+details summary{cursor:pointer;color:var(--gold);margin-bottom:4px}
+@media(max-width:560px){.vH{font-size:19px}.pal2{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}}
+</style>
+</head>
+<body>
+<div id="loginScreen"><div class="loginCard">
+ <h1>ROAD TO IIM</h1><h2 id="lgTitle"></h2>
+ <label for="stuName">FULL NAME</label><input type="text" id="stuName" placeholder="Your full name" autocomplete="off">
+ <label for="stuPin">PIN</label><input type="text" id="stuPin" placeholder="STU########## or IMS##########" autocomplete="off" maxlength="13">
+ <label for="stuBatch">BATCH</label>
+ <select id="stuBatch"><option value="">-- Select your batch --</option>
+  <optgroup label="Classroom"><option>A2701</option><option>A2702</option><option>A2703</option><option>A2704</option><option>A2705</option><option>A2706</option><option>A2707</option><option>A2708</option><option>A2709</option><option>A2710</option><option>A2711</option><option>A2712</option><option>A2714</option><option>A2715</option><option>A2716</option><option>A2717</option><option>A2718</option><option>A2719</option><option>A2720</option></optgroup>
+  <optgroup label="School"><option>Zebar</option></optgroup>
+  <optgroup label="Online"><option>27E101</option><option>27E102</option><option>27E103</option><option>27E104</option><option>27E105</option><option>27E106</option><option>27E107</option><option>27E108</option><option>27E109</option><option>27E110</option><option>28E101</option><option>28E102</option><option>28E103</option><option>28E104</option><option>28E105</option><option>28E106</option><option>28E107</option><option>28E108</option><option>28E109</option><option>28E110</option></optgroup>
+  <optgroup label="IPMAT 28"><option>Z2801</option><option>S2801</option><option>A2804</option><option>PN2801</option></optgroup>
+  <optgroup label="Admin"><option>Admin</option></optgroup>
+ </select>
+ <div id="loginErr"></div>
+ <div id="winBanner" style="display:none;margin-top:14px;padding:10px 12px;border:1px solid rgba(212,169,78,.5);border-radius:8px;background:rgba(212,169,78,.08);font-size:13px;line-height:1.5"></div>
+ <div id="lockMsg" style="display:none;margin-top:14px;padding:12px;border:1px solid rgba(192,85,85,.5);border-radius:8px;background:rgba(192,85,85,.1);font-size:14px;line-height:1.5"></div>
+ <div id="adminNote" style="display:none;margin-top:10px;font-family:'DM Mono';font-size:10.5px;color:var(--gold);letter-spacing:.06em"></div>
+ <button id="loginBtn">Start Test</button>
+ <div class="testMeta" id="lgMeta"></div>
+</div></div>
+
+<div id="secBanner"><div class="inner"><h2 id="sbTitle"></h2><div class="mono" id="sbSub"></div></div></div>
+<div id="testScreen">
+ <div id="topBar"><span class="tName" id="tbName"></span><span class="mono" id="qCounter"></span><span id="timer">--:--</span></div>
+ <div id="rfTimerWrap"><div id="rfTimerBar"></div></div>
+ <div id="layout">
+  <div>
+   <div class="card">
+    <span class="secBadge" id="secBadge"></span>
+    <div id="passageBox"></div>
+    <div id="qText"></div>
+    <div id="exBox"></div>
+    <div id="optBox"></div>
+   </div>
+   <div class="card" style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
+    <div><button class="btn ghost" id="prevBtn" onclick="nav(-1)">&#8249; Prev</button> <button class="btn" onclick="nav(1)">Next &#8250;</button> <button class="btn ghost" id="clrBtn" onclick="clearResp()">Clear response</button> <button class="btn ghost" id="mrkBtn" onclick="toggleMark()">Mark for review</button></div>
+    <div><button class="btn ghost" id="endSecBtn" style="display:none" onclick="if(confirm('End this section early? You cannot return to it.'))endSectionEarly()">End Section &#8250;</button> <button class="btn green" id="submitBtn" onclick="if(confirm('Submit test?'))submitTest()">Submit</button></div>
+   </div>
+  </div>
+  <div id="sidePanel" class="card"><h3>QUESTION PALETTE</h3><div id="palette"></div>
+   <div class="legend"><span style="background:rgba(78,160,130,.6)"></span>Answered<br><span style="background:rgba(155,120,210,.55)"></span>Marked for review<br><span style="background:#152136;border:1px solid #D4A94E"></span>Current</div>
+  </div>
+ </div>
+</div>
+
+<div id="resultsScreen">
+ <h1 id="resTitle" style="font-size:26px"></h1>
+ <div class="mono" id="resSub" style="margin:6px 0 4px"></div>
+ <button id="pdfBtn" class="btn" onclick="downloadPDF()">Download PDF</button>
+ <div class="statGrid">
+  <div class="stat"><div class="v" id="stScore">0</div><div class="l" id="stMaxL">SCORE</div></div>
+  <div class="stat"><div class="v" id="stCorrect">0</div><div class="l">CORRECT</div></div>
+  <div class="stat"><div class="v" id="stWrong">0</div><div class="l">WRONG</div></div>
+  <div class="stat"><div class="v" id="stSkipped">0</div><div class="l">SKIPPED</div></div>
+  <div class="stat"><div class="v" id="stAcc">&mdash;</div><div class="l">ACCURACY</div></div>
+  <div class="stat"><div class="v" id="stTax">&mdash;</div><div class="l">GUESSING TAX</div></div>
+  <div class="stat"><div class="v" id="stTime">0:00</div><div class="l">TIME TAKEN</div></div>
+ </div>
+ <div class="secErr" id="secErrBox"></div>
+ <div id="anaBox"></div>
+ <div id="retryBox"></div>
+ <h1 style="font-size:19px;margin:14px 0 10px">Question Review</h1>
+ <div id="reviewBox"></div>
+</div>
+
+<script>
+/* ============================================================
+   ROAD TO IIM — Studio-built portal test
+   Whitelist v5 · Safety Net · 16-field payload · PATH 2 tags
+   ============================================================ */
+var CFG={"testName":"IPMAT Rohtak Daily VA 01","examName":"IPMAT Rohtak","maxMarks":160,"minutes":40,"c":4,"w":-1,"titaW":-1,"titaWSec":null,"hasTita":false,"navNote":"free navigation","sectional":null,"fileName":"ipmat_rohtak_IPMAT_Rohtak_Daily_VA_01.html","snKey":"riim_session_IPMAT_Rohtak_Daily_VA_01","bankPrefix":"IPMAT_Rohtak_Daily_VA_01","rapid":false,"lock":false,"window":null,"build":{"studio":"3.2","at":"2026-12-30T10:47:26.305Z","hash":"a04b0098","n":40}};
+var QUESTIONS=[{"id":"ROHTAK_VA_D01_001","section":"VA","format":"VA: synonym","kind":"mcq","passage":null,"stem":"Choose the word that is closest in meaning to the word in capitals.\nSPURN","options":["Evade","Outwit","Repulse","Bungle"],"answer":"Repulse","answerIndex":2,"tags":["near-miss sense","near-miss sense","KEY","near-miss sense"],"optionTags":["vocab-shade","vocab-shade",null,"vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (C)\nCorrect (C): to \"spurn\" an offer or a person is to turn it away with contempt. To \"repulse\" is to push away a person or an offer coldly and firmly. Both words describe an open and unfriendly refusal.\nIncorrect (A): to \"evade\" is to avoid something by dodging it. A person who evades an offer never gives an answer, but a person who spurns it says no to its face.\nIncorrect (B): to \"outwit\" is to beat someone by being cleverer. It needs a contest, not an offer.\nIncorrect (D): to \"bungle\" is to do a job badly. It has nothing to do with refusing.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: spurn = repulse, reject coldly"},{"id":"ROHTAK_VA_D01_002","section":"VA","format":"VA: synonym","kind":"mcq","passage":null,"stem":"Choose the word that is closest in meaning to the word in capitals.\nSENTENTIOUS","options":["Sermonising","Digressing","Chattering","Boasting"],"answer":"Sermonising","answerIndex":0,"tags":["KEY","right topic, wrong focus","right topic, wrong focus","right topic, wrong focus"],"optionTags":[null,"para-same-topic","para-same-topic","para-same-topic"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Hard","explanation":"Answer: (A)\nCorrect (A): a \"sententious\" speaker keeps giving moral advice in a self-important way, as if every remark were a wise saying. \"Sermonising\" means preaching at people about right and wrong, so it is the closest.\nIncorrect (B): \"digressing\" means wandering away from the subject. A sententious speaker may stay on the subject and still preach.\nIncorrect (C): \"chattering\" means talking fast about small things. A sententious speaker treats every remark as weighty.\nIncorrect (D): \"boasting\" means talking proudly about oneself. Both kinds of speaker think well of themselves, but a sententious one tells other people how to live.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: sententious = given to moralising"},{"id":"ROHTAK_VA_D01_003","section":"VA","format":"VA: antonym","kind":"mcq","passage":null,"stem":"Choose the word that is opposite in meaning to the word in capitals.\nAFFLUENCE","options":["Famine","Prosperity","Inheritance","Indigence"],"answer":"Indigence","answerIndex":3,"tags":["near-miss sense","polarity flip","right topic, wrong focus","KEY"],"optionTags":["vocab-shade","vocab-opposite","para-same-topic",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (D)\nCorrect (D): \"affluence\" is the state of having plenty of money. \"Indigence\" is the state of being so poor that one lacks the basic things of life. The two words sit at opposite ends of the same scale.\nIncorrect (A): \"famine\" is a severe shortage of food across a whole region. It is about food and a place, not about how much money a person has.\nIncorrect (B): \"prosperity\" means wealth and success, so it is close to a synonym of the word in capitals.\nIncorrect (C): an \"inheritance\" is money or property received from someone who has died. It may bring affluence, but it is not its opposite.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: affluence x indigence"},{"id":"ROHTAK_VA_D01_004","section":"VA","format":"VA: antonym","kind":"mcq","passage":null,"stem":"Choose the word that is opposite in meaning to the word in capitals.\nCONGEAL","options":["Solidify","Liquefy","Evaporate","Overflow"],"answer":"Liquefy","answerIndex":1,"tags":["polarity flip","KEY","right topic, wrong focus","right topic, wrong focus"],"optionTags":["vocab-opposite",null,"para-same-topic","para-same-topic"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (B)\nCorrect (B): to \"congeal\" is to change from a liquid into something thick or solid, usually by cooling. Cold gravy and hot fat left in a pan both congeal. To \"liquefy\" is to turn into a liquid, so it is the opposite change.\nIncorrect (A): to \"solidify\" is to become solid. It is close to a synonym of the word in capitals.\nIncorrect (C): to \"evaporate\" is to change from a liquid into a gas. Congealing also starts with a liquid, so this is a different change and not the reverse one.\nIncorrect (D): to \"overflow\" is to run over the edge of a container. The liquid stays a liquid.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: congeal x liquefy"},{"id":"ROHTAK_VA_D01_005","section":"VA","format":"VA: one-word substitution","kind":"mcq","passage":null,"stem":"Choose the one word that can be substituted for the given words.\nA monument put up in honour of people whose bodies are buried elsewhere","options":["Cenotaph","Mausoleum","Sarcophagus","Catacomb"],"answer":"Cenotaph","answerIndex":0,"tags":["KEY","near-miss sense","near-miss sense","near-miss sense"],"optionTags":[null,"vocab-shade","vocab-shade","vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (A)\nCorrect (A): a \"cenotaph\" is a monument to people who are buried somewhere else, often soldiers who died far from home. The words \"buried elsewhere\" decide the answer, because the other three all hold a body.\nIncorrect (B): a \"mausoleum\" is a large and grand building that contains a tomb.\nIncorrect (C): a \"sarcophagus\" is a stone coffin, often carved.\nIncorrect (D): a \"catacomb\" is an underground passage or room where many bodies were placed.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: cenotaph, no body inside"},{"id":"ROHTAK_VA_D01_006","section":"VA","format":"VA: one-word substitution","kind":"mcq","passage":null,"stem":"Choose the one word that can be substituted for the given words.\nA sailor or soldier who joins others in refusing to obey the officers and rising against them","options":["Deserter","Insurgent","Mutineer","Turncoat"],"answer":"Mutineer","answerIndex":2,"tags":["near-miss sense","near-miss sense","KEY","near-miss sense"],"optionTags":["vocab-shade","vocab-shade",null,"vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (C)\nCorrect (C): a \"mutineer\" takes part in a mutiny, which is an open revolt by sailors or soldiers against their own officers. The clues are \"sailor or soldier\" and \"against them\", meaning the officers.\nIncorrect (A): a \"deserter\" leaves the army or navy without permission and does not mean to come back. Such a person runs away and does not rise in revolt.\nIncorrect (B): an \"insurgent\" fights against a government or ruler. An insurgent need not be a sailor or a soldier, and the target is not the officers.\nIncorrect (D): a \"turncoat\" leaves one side and joins its enemy.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: mutineer, revolt against own officers"},{"id":"ROHTAK_VA_D01_007","section":"VA","format":"VA: spelling","kind":"mcq","passage":null,"stem":"Choose the word that is spelt correctly.","options":["Harrassment","Occurence","Sargeant","Lieutenant"],"answer":"Lieutenant","answerIndex":3,"tags":["misspelling","misspelling","misspelling","KEY"],"optionTags":["vocab-spelling","vocab-spelling","vocab-spelling",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (D)\nCorrect (D): \"lieutenant\" is spelt with \"ieu\" after the l. It comes from two French words, \"lieu\" (place) and \"tenant\" (holding), because this officer can hold the place of a senior one. The spelling keeps both words whole, although the word is spoken quite differently.\nIncorrect (A): the right spelling is \"harassment\", with one r and two s's. People double the r because they confuse it with \"embarrassment\", which has two of each.\nIncorrect (B): the right spelling is \"occurrence\", with two c's and two r's.\nIncorrect (C): the right spelling is \"sergeant\". The first vowel is written e, although it is spoken like the a in \"sardine\".","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: lieutenant; harassment, occurrence, sergeant"},{"id":"ROHTAK_VA_D01_008","section":"VA","format":"VA: spelling","kind":"mcq","passage":null,"stem":"Choose the word that is spelt wrongly.","options":["Perseverance","Priviledge","Surveillance","Manoeuvre"],"answer":"Priviledge","answerIndex":1,"tags":["chosen by ear","KEY","chosen by ear","chosen by ear"],"optionTags":["gram-sounds-right",null,"gram-sounds-right","gram-sounds-right"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (B)\nThe question asks for the word that is wrong.\nCorrect (B): the right spelling is \"privilege\", with no d. People add the d because words such as \"knowledge\" end that way.\nIncorrect (A): \"perseverance\" is spelt correctly. It has only one r before the v, although many people say and write an extra one.\nIncorrect (C): \"surveillance\" is spelt correctly, with \"ei\" and a double l.\nIncorrect (D): \"manoeuvre\" is spelt correctly in British English. The group \"oeu\" looks strange, but it is right. The American spelling is \"maneuver\".","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: privilege has no d"},{"id":"ROHTAK_VA_D01_009","section":"VA","format":"VA: fill in the blank","kind":"mcq","passage":null,"stem":"Fill in the blank with the most appropriate word.\nHalf of the hedge had gone before anyone in the house noticed that the goat, which had been ______ in the yard since morning, had chewed through its rope.","options":["saddled","branded","tethered","muzzled"],"answer":"tethered","answerIndex":2,"tags":["near-miss sense","near-miss sense","KEY","near-miss sense"],"optionTags":["vocab-shade","vocab-shade",null,"vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (C)\nCorrect (C): an animal is \"tethered\" when it is tied with a rope or chain so that it can move only a little. The clue comes at the end: the goat \"had chewed through its rope\". The rope was what held it, and once it was cut the goat could reach the hedge.\nIncorrect (A): \"saddled\" means fitted with a seat for a rider. It is done to a horse, and it would not keep an animal in one place.\nIncorrect (B): \"branded\" means marked on the skin to show who the owner is. A mark does not need a rope.\nIncorrect (D): \"muzzled\" means having the mouth covered. It would explain why someone thought the hedge was safe, but a muzzled goat could not have chewed anything.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: tethered; clue 'had chewed through its rope'"},{"id":"ROHTAK_VA_D01_010","section":"VA","format":"VA: fill in the blank","kind":"mcq","passage":null,"stem":"Fill in the blank with the most appropriate word.\nEach year, before the first boats went out, the fishermen poured a little rum over the side, hoping to ______ a sea that had taken nine of their number the winter before.","options":["propitiate","replenish","commemorate","epitomise"],"answer":"propitiate","answerIndex":0,"tags":["KEY","near-miss sense","near-miss sense","near-miss sense"],"optionTags":[null,"vocab-shade","vocab-shade","vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Hard","explanation":"Answer: (A)\nCorrect (A): to \"propitiate\" is to win the favour of a god or a power that may do harm, usually with a gift. The rum is the gift. The clue is \"a sea that had taken nine of their number\", which shows that the sea is feared.\nIncorrect (B): to \"replenish\" is to fill something up again. Pouring suggests it, but nobody hopes to refill the sea with a little rum.\nIncorrect (C): to \"commemorate\" is to honour the memory of a person or an event. The nine dead could be commemorated, but the object here is the sea.\nIncorrect (D): to \"epitomise\" is to be a perfect example of something. Fishermen cannot hope to do that to a sea.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: propitiate a feared power; clue 'had taken nine of their number'"},{"id":"ROHTAK_VA_D01_011","section":"VA","format":"VA: fill in two blanks","kind":"mcq","passage":null,"stem":"Choose the pair of words that best fills the two blanks, in the given order.\nThe hull of the old ferry was so ______ with layers of paint that no one could say how much sound timber lay beneath. The surveyor's report, which the owners had expected to be a mere formality, ______ them into cancelling the summer's sailings.","options":["inlaid; panicked","encrusted; enticed","inlaid; bullied","encrusted; panicked"],"answer":"encrusted; panicked","answerIndex":3,"tags":["one blank wrong","one blank wrong","one blank wrong","KEY"],"optionTags":["sc-one-blank","sc-one-blank","sc-one-blank",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (D)\nCorrect (D): a surface is \"encrusted\" when a thick, hard layer has built up on it. The clue is that nobody could see the timber beneath. The owners had expected \"a mere formality\", so the report came as a shock and \"panicked\" them into action.\nIncorrect (A): \"panicked\" fits, but \"inlaid\" means decorated with pieces set into the surface. Layers of paint lie on top of the wood.\nIncorrect (B): \"encrusted\" fits, but \"enticed\" means tempted with something pleasant. A bad report offers the owners nothing pleasant.\nIncorrect (C): both words fail. \"Inlaid\" is wrong as in (A), and \"bullied\" means forced by threats, which a report does not make.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: clues 'no one could say how much sound timber lay beneath', 'a mere formality'"},{"id":"ROHTAK_VA_D01_012","section":"VA","format":"VA: idiom meaning","kind":"mcq","passage":null,"stem":"Choose the option that best gives the meaning of the idiom in the sentence.\nAsked to fill in a one-page form, the trainee made heavy weather of it and was still at work on it at six.","options":["The trainee made several careless mistakes in it.","The trainee made a simple job seem very hard.","The trainee made an excuse for not doing it.","The trainee made the others do it."],"answer":"The trainee made a simple job seem very hard.","answerIndex":1,"tags":["near-miss sense","KEY","near-miss sense","near-miss sense"],"optionTags":["vocab-shade",null,"vocab-shade","vocab-shade"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (B)\nCorrect (B): to \"make heavy weather of\" something is to find it much harder than it really is, or to take far too long over it. The expression comes from sailing, where a ship that handles badly struggles even in a mild sea. A one-page form should take minutes, yet the trainee was still busy at six.\nIncorrect (A): careless mistakes come from hurrying. The trainee took hours.\nIncorrect (C): the trainee did not avoid the work. The trainee was \"still at work\" on it.\nIncorrect (D): nobody else is mentioned as doing the form.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: make heavy weather of = make a simple task seem hard"},{"id":"ROHTAK_VA_D01_013","section":"VA","format":"VA: idiom meaning","kind":"mcq","passage":null,"stem":"Choose the option that best gives the meaning of the idiom in the sentence.\nThe market committee gave the shopkeepers' complaint short shrift and moved on to the next item.","options":["It praised the complaint in a few words.","It asked for the complaint to be shortened.","It passed the complaint to a smaller group.","It dismissed the complaint with little attention."],"answer":"It dismissed the complaint with little attention.","answerIndex":3,"tags":["near-miss sense","literal reading","near-miss sense","KEY"],"optionTags":["vocab-shade","rc-literal","vocab-shade",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (D)\nCorrect (D): to \"give short shrift\" to something is to treat it quickly and without sympathy. \"Shrift\" is an old word for confession to a priest, and a condemned prisoner was given only a short time for it. The committee gave the complaint little thought and \"moved on\".\nIncorrect (A): the treatment was brief, but the idiom carries no praise. It is always unfriendly.\nIncorrect (B): this takes \"short\" literally. The idiom says nothing about the length of the complaint.\nIncorrect (C): passing a matter to another group means that it will still be looked at. Short shrift means that it will not.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: give short shrift = dismiss curtly"},{"id":"ROHTAK_VA_D01_014","section":"VA","format":"VA: idiom fill-in","kind":"mcq","passage":null,"stem":"Fill in the blank with the most appropriate idiom.\nIn her very first week, the new member of the trust asked why the accounts had not been read out for ten years. Over tea, the chairman told her kindly that people were happiest there if they did not ______.","options":["make waves","make the grade","make a killing","make a comeback"],"answer":"make waves","answerIndex":0,"tags":["KEY","real expression, wrong meaning","real expression, wrong meaning","real expression, wrong meaning"],"optionTags":[null,"vocab-wrong-idiom","vocab-wrong-idiom","vocab-wrong-idiom"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (A)\nCorrect (A): to \"make waves\" is to cause trouble by questioning the way things are done. The clue is that she \"asked why the accounts had not been read out for ten years\". The chairman is quietly telling her to stop asking.\nIncorrect (B): to \"make the grade\" is to reach the standard that is needed. No chairman would tell a member to fail.\nIncorrect (C): to \"make a killing\" is to earn a great deal of money quickly. The word \"accounts\" may suggest it, but she only asked a question and earned nothing.\nIncorrect (D): to \"make a comeback\" is to return to success after a bad time. She had only just joined.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: make waves; clue 'asked why the accounts had not been read out'"},{"id":"ROHTAK_VA_D01_015","section":"VA","format":"VA: error spotting","kind":"mcq","passage":null,"stem":"The sentence below has three parts, marked (A), (B) and (C). Choose the part that has a grammatical error. If there is no error, choose \"No error\".\n(A) At the dinner in Geneva, / (B) three old soldiers who had served as / (C) commander-in-chiefs shook hands.","options":["Part A","Part B","Part C","No error"],"answer":"Part C","answerIndex":2,"tags":["chosen by ear","chosen by ear","KEY","chosen by ear"],"optionTags":["gram-sounds-right","gram-sounds-right",null,"gram-sounds-right"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (C)\nCorrect (C): in a compound noun such as \"commander-in-chief\", the main word is \"commander\", and the plural ending goes on that word. So the part should read \"commanders-in-chief shook hands\". The word \"three\" shows that a plural is needed.\nIncorrect (A): \"At the dinner in Geneva\" is right. \"At\" is used for an event and \"in\" for a city.\nIncorrect (B): \"three old soldiers who had served as\" is right. \"Who\" stands for people, and \"had served\" shows that their service came before the dinner.\nIncorrect (D): the part \"commander-in-chiefs\" contains an error, so \"No error\" cannot be right.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: plural goes on the head noun, commanders-in-chief"},{"id":"ROHTAK_VA_D01_016","section":"VA","format":"VA: error spotting","kind":"mcq","passage":null,"stem":"The sentence below has three parts, marked (A), (B) and (C). Choose the part that has a grammatical error. If there is no error, choose \"No error\".\n(A) On the day of the inspection, / (B) the storekeeper absented from the office / (C) without telling the manager.","options":["Part A","Part B","Part C","No error"],"answer":"Part B","answerIndex":1,"tags":["chosen by ear","KEY","chosen by ear","chosen by ear"],"optionTags":["gram-sounds-right",null,"gram-sounds-right","gram-sounds-right"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (B)\nCorrect (B): the verb \"absent\" needs an object, and the object is always a word such as \"himself\" or \"themselves\". So the part should read \"the storekeeper absented himself (or herself) from the office\". Without that word the verb is left incomplete. The mistake is easy to miss because \"stayed away from the office\" needs no such word.\nIncorrect (A): \"On the day of\" is right, because \"on\" is used with a particular day.\nIncorrect (C): \"without telling\" is right. A preposition is followed by the -ing form.\nIncorrect (D): part (B) contains an error, so \"No error\" cannot be right.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: absent oneself needs a reflexive object"},{"id":"ROHTAK_VA_D01_017","section":"VA","format":"VA: error spotting","kind":"mcq","passage":null,"stem":"The sentence below has three parts, marked (A), (B) and (C). Choose the part that has a grammatical error. If there is no error, choose \"No error\".\n(A) Whatever we may think of the coach's methods, / (B) we cannot but admire the patience / (C) with which the team was trained.","options":["Part A","Part B","Part C","No error"],"answer":"No error","answerIndex":3,"tags":["chosen by ear","chosen by ear","chosen by ear","KEY"],"optionTags":["gram-sounds-right","gram-sounds-right","gram-sounds-right",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Hard","explanation":"Answer: (D)\nCorrect (D): the sentence has no error. Part (B) sounds odd, and that is the trap. \"Cannot but\" is a correct, formal phrase that means \"cannot help\", and it is followed by the verb without \"to\". So \"we cannot but admire\" means \"we cannot help admiring\".\nIncorrect (A): \"Whatever we may think of\" is right. \"May\" shows that opinions about the methods can differ.\nIncorrect (B): nothing is missing here. Adding \"to\" before \"admire\" would create a mistake.\nIncorrect (C): \"with which\" is right, because one trains a team \"with patience\". The preposition has only moved to the front of the clause.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: cannot but + bare infinitive is correct"},{"id":"ROHTAK_VA_D01_018","section":"VA","format":"VA: sentence improvement","kind":"mcq","passage":null,"stem":"Choose the option that best replaces the underlined part. If the sentence needs no change, choose \"No improvement\".\nIt is no use [[to argue with]] the referee once your name has gone into the book.","options":["arguing with","argue with","arguing to","No improvement"],"answer":"arguing with","answerIndex":0,"tags":["KEY","new error","wrong preposition partner","chosen by ear"],"optionTags":[null,"gram-new-error","gram-idiom","gram-sounds-right"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (A)\nCorrect (A): after \"it is no use\", the verb takes the -ing form, as in \"It is no use crying.\" The preposition \"with\" is also right, because we argue with a person. So the part should read \"arguing with\".\nIncorrect (B): \"argue with\" drops \"to\" but leaves the bare verb, and \"it is no use\" cannot be followed by that form.\nIncorrect (C): \"arguing to\" has the right verb form but the wrong preposition. We argue with someone, not to someone.\nIncorrect (D): the original uses \"to argue\". It sounds natural because \"it is useless to argue\" is correct, but \"no use\" needs the -ing form.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: it is no use + -ing"},{"id":"ROHTAK_VA_D01_019","section":"VA","format":"VA: sentence improvement","kind":"mcq","passage":null,"stem":"Choose the option that best replaces the underlined part. If the sentence needs no change, choose \"No improvement\".\nYou [[needn't have cooked]] so much rice; half of it is still in the pot.","options":["needn't cook","mustn't have cooked","needn't had cooked","No improvement"],"answer":"No improvement","answerIndex":3,"tags":["tense slip","meaning change","new error","KEY"],"optionTags":["gram-tense-marker","gram-meaning-change","gram-new-error",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (D)\nCorrect (D): \"needn't have\" with a past participle says that someone did a thing that was not necessary. The rice has been cooked, and \"half of it is still in the pot\", so the cooking of so much was not needed. The original is right.\nIncorrect (A): \"needn't cook\" is about the present or the future. The rice is already in the pot.\nIncorrect (B): \"mustn't have cooked\" does not mean that the cooking was unnecessary. It is not a standard way to talk about a past action at all.\nIncorrect (C): \"needn't had cooked\" has the wrong form. After a modal such as \"needn't\", we use \"have\", never \"had\".","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: needn't have + past participle, unnecessary past action"},{"id":"ROHTAK_VA_D01_020","section":"VA","format":"VA: sentence improvement","kind":"mcq","passage":null,"stem":"Choose the option that best replaces the underlined part. If the sentence needs no change, choose \"No improvement\".\nBoth roads lead to the lake and are equally long, so you may take [[any of them]].","options":["either from them","every of them","either of them","No improvement"],"answer":"either of them","answerIndex":2,"tags":["wrong preposition partner","new error","KEY","chosen by ear"],"optionTags":["gram-idiom","gram-new-error",null,"gram-sounds-right"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (C)\nCorrect (C): \"either\" is used for a choice of one out of two, and \"any\" for a choice out of three or more. The word \"Both\" at the start tells us that there are only two roads, so \"either of them\" is right.\nIncorrect (A): \"either\" is the right word, but it is followed by \"of\", not \"from\".\nIncorrect (B): \"every\" cannot be followed directly by \"of\". It also points to a whole group, and only one road is needed to reach the lake.\nIncorrect (D): the original has \"any\", which does not suit a choice between two.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: either for two; clue 'Both'"},{"id":"ROHTAK_VA_D01_021","section":"VA","format":"VA: active to passive","kind":"mcq","passage":null,"stem":"Choose the option that best expresses the sentence in the passive voice.\nYou must water these plants every evening.","options":["These plants are watered every evening.","These plants must be watered every evening.","These plants must have been watered every evening.","These plants must be watering every evening."],"answer":"These plants must be watered every evening.","answerIndex":1,"tags":["meaning change","KEY","tense slip","half-fix"],"optionTags":["gram-meaning-change",null,"gram-tense-marker","gram-half-fix"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (B)\nCorrect (B): the active verb is \"must water\". In the passive, \"must\" stays and is followed by \"be\" and the past participle, which gives \"must be watered\". The subject \"You\" is left out because the instruction is general.\nIncorrect (A): \"are watered\" only reports what happens. The original gives an order, and the word \"must\" has been lost.\nIncorrect (C): \"must have been watered\" is a guess about something in the past. The original is about a duty that goes on.\nIncorrect (D): \"must be watering\" is still active. It makes the plants do the watering.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: must + be + past participle"},{"id":"ROHTAK_VA_D01_022","section":"VA","format":"VA: passive to active","kind":"mcq","passage":null,"stem":"Choose the option that best expresses the sentence in the active voice.\nThe keys may have been taken by the gardener.","options":["The gardener may have taken the keys.","The gardener may take the keys.","The gardener must have taken the keys.","The gardener may be taking the keys."],"answer":"The gardener may have taken the keys.","answerIndex":0,"tags":["KEY","tense slip","meaning change","tense slip"],"optionTags":[null,"gram-tense-marker","gram-meaning-change","gram-tense-marker"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (A)\nCorrect (A): the doer, \"the gardener\", becomes the subject. \"May have been taken\" is the passive of \"may have taken\", so the active sentence keeps both \"may\" and the perfect form.\nIncorrect (B): \"may take\" is about the present or the future. The original looks back at something that is possibly over.\nIncorrect (C): \"must have taken\" shows that the speaker is almost sure. \"May\" shows only that it is possible.\nIncorrect (D): \"may be taking\" says that the action is possibly going on now. The original is about a finished action.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: may have been taken -> may have taken"},{"id":"ROHTAK_VA_D01_023","section":"VA","format":"VA: direct to indirect speech","kind":"mcq","passage":null,"stem":"Choose the option that best expresses the sentence in indirect speech.\nThe traveller said, \"How quiet the valley is!\"","options":["The traveller exclaimed that the valley is very quiet.","The traveller exclaimed that how quiet the valley was.","The traveller exclaimed that the valley was very quiet.","The traveller asked how quiet the valley was."],"answer":"The traveller exclaimed that the valley was very quiet.","answerIndex":2,"tags":["tense slip","half-fix","KEY","meaning change"],"optionTags":["gram-tense-marker","gram-half-fix",null,"gram-meaning-change"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (C)\nCorrect (C): an exclamation becomes a statement in indirect speech. The reporting verb is \"exclaimed\", \"how quiet\" turns into \"very quiet\", and the present \"is\" moves back to \"was\" because \"said\" is in the past.\nIncorrect (A): the reporting verb and \"very quiet\" are right, but \"is\" has not been changed to \"was\".\nIncorrect (B): \"that how\" is wrong. Once \"that\" is used, the exclaiming word \"how\" must go.\nIncorrect (D): \"asked how quiet\" turns the remark into a question. The traveller was not asking for information.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: exclamation -> exclaimed that ... was very"},{"id":"ROHTAK_VA_D01_024","section":"VA","format":"VA: fill in the blank (grammar)","kind":"mcq","passage":null,"stem":"Fill in the blank with the correct form of the verb.\nWe reached the school hall so late that the welcome song had already been ______ and the chief guest was on her feet.","options":["sang","sung","singing","sing"],"answer":"sung","answerIndex":1,"tags":["new error","KEY","new error","new error"],"optionTags":["gram-new-error",null,"gram-new-error","gram-new-error"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (B)\nCorrect (B): \"had been\" followed by a past participle makes the past perfect passive. The past participle of \"sing\" is \"sung\", so the song \"had already been sung\" by the time we arrived.\nIncorrect (A): \"sang\" is the simple past, as in \"The choir sang the song.\" It cannot follow \"been\". It tempts because many verbs have the same form for both.\nIncorrect (C): \"had been singing\" is active. It would make the song the singer.\nIncorrect (D): \"sing\" is the plain form, and \"been\" is never followed by it.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: had been + past participle (sing, sang, sung)"},{"id":"ROHTAK_VA_D01_025","section":"VA","format":"VA: parajumble (six sentences)","kind":"mcq","passage":null,"stem":"The first and the last sentences of a passage, S1 and S6, are given. The four sentences between them, P, Q, R and S, are jumbled. Choose the order that makes the passage read correctly.\nS1: The men planning the Chicago fair of 1893 wanted something that would answer the tower which Paris had put up four years earlier.\nP: The result was a steel wheel, 250 feet across, that would lift people into the air in cars.\nQ: Daniel Burnham, who was in charge, scolded the country's engineers for bringing him nothing new.\nR: One of them, George Ferris of Pittsburgh, sat down to draw.\nS: The thin rods that were to hold it together worried the man in charge, and he called it too fragile.\nS6: Ferris spent 25,000 dollars of his own on studies to answer that charge, and in the summer of 1893 the first of more than a million riders went up.","options":["QPRS","QRSP","RQPS","QRPS"],"answer":"QRPS","answerIndex":3,"tags":["broken topic link","pair broken","wrong opener","KEY"],"optionTags":["pj-topic-link","pj-pair-broken","pj-opener",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Hard","explanation":"Answer: (D)\nThe right order is Q, R, P, S.\nQ comes first. It carries on from \"wanted something\" in S1 and brings in \"the country's engineers\".\nR comes second. \"One of them\" needs a group before it, and that group is the engineers in Q.\nP comes third. \"The result\" is what came of Ferris's drawing in R.\nS comes last. \"Hold it together\" needs the wheel in P, and S6 answers \"that charge\", which is the word \"fragile\".\nIncorrect (A): \"The result\" comes before anyone has drawn anything.\nIncorrect (B): the thin rods are mentioned before the wheel they belong to.\nIncorrect (C): \"One of them\" would point to the planners, and the scolding would then come after the drawing.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: order fixed by 'One of them', 'The result', 'hold it together', 'that charge'"},{"id":"ROHTAK_VA_D01_026","section":"VA","format":"VA: parajumble (four sentences)","kind":"mcq","passage":null,"stem":"The four sentences below, P, Q, R and S, can be arranged to form a paragraph. Choose the correct arrangement.\nP: Most hornbills nest in a hole in a tree, and before she lays her eggs the female does something strange: from the inside, she walls herself in.\nQ: Fed in this way, she can afford to drop her feathers all at once, though it leaves her unable to fly.\nR: The wall, made of mud, droppings and fruit pulp, leaves only a slit, and through it the male passes her food.\nS: She breaks out when she and the growing chicks no longer fit, and in some species the young then build the barrier up again by themselves.","options":["PRQS","PQRS","PRSQ","RPQS"],"answer":"PRQS","answerIndex":0,"tags":["KEY","pair broken","wrong time order","wrong opener"],"optionTags":[null,"pj-pair-broken","pj-time-order","pj-opener"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (A)\nThe right order is P, R, Q, S.\nP opens. It names the hornbill in full and says that the female walls herself in.\nR comes second. \"The wall\" points back to \"walls herself in\", and it explains how she gets her food.\nQ comes third. \"Fed in this way\" needs the slit and the male's visits in R.\nS closes. It tells how her stay in the hole ends.\nIncorrect (B): \"Fed in this way\" comes before any feeding has been mentioned.\nIncorrect (C): she breaks out first and drops her feathers afterwards, although \"fed in this way\" describes her time inside.\nIncorrect (D): \"The wall\" cannot open the paragraph, because no wall has been mentioned.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: order fixed by 'The wall', 'Fed in this way', 'breaks out'"},{"id":"ROHTAK_VA_D01_027","section":"VA","format":"VA: parajumble (four sentences)","kind":"mcq","passage":null,"stem":"The four sentences below, P, Q, R and S, can be arranged to form a paragraph. Choose the correct arrangement.\nP: Two years later both men in the world final used the same covering, and the match became known as the silent final.\nQ: In 1959 the sport agreed on a standard for bats, and thick sponge was no longer allowed.\nR: Table tennis used to be a noisy game, because the ball met the bat with a sharp crack.\nS: Then, at the world championships in Bombay in 1952, Hiroji Satoh of Japan won the men's singles with a bat whose thick sponge swallowed the crack.","options":["RPSQ","SRPQ","RSPQ","RSQP"],"answer":"RSPQ","answerIndex":2,"tags":["pair broken","wrong opener","KEY","wrong time order"],"optionTags":["pj-pair-broken","pj-opener",null,"pj-time-order"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (C)\nThe right order is R, S, P, Q.\nR opens. It introduces table tennis and the \"sharp crack\" of the ball.\nS comes second. \"Then\" marks the change, and \"the crack\" points back to R.\nP comes third. \"The same covering\" is the thick sponge of S, and \"Two years later\" is counted from Satoh's win.\nQ closes. It says how the story of thick sponge ended.\nIncorrect (A): \"the same covering\" comes before any covering has been mentioned.\nIncorrect (B): \"Then\" and \"the crack\" in S have nothing to point back to.\nIncorrect (D): thick sponge is banned first and used in the final afterwards.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: order fixed by 'the crack', 'the same covering', 'Two years later'"},{"id":"ROHTAK_VA_D01_028","section":"VA","format":"VA: paragraph completion (last sentence)","kind":"mcq","passage":null,"stem":"Choose the sentence that best completes the paragraph at the blank.\nTheophilus Van Kannel patented his revolving door in 1888 to keep wind, dust and noise out of buildings. It does the job well. Students at one American university found that it lets through only about an eighth as much air as a swinging door. Yet only 20 to 30 per cent of the people they watched chose to go through it. At another university a designer put up signs asking people to use the revolving door, and its share rose from 28 per cent to 71. ______","options":["This shows that a revolving door keeps out far more air than a swinging one does.","What the door had lacked, it seems, was an invitation to use it.","Most people, it seems, will go through a swinging door whatever a notice tells them.","Cities should therefore ask their builders to put in many more revolving doors."],"answer":"What the door had lacked, it seems, was an invitation to use it.","answerIndex":1,"tags":["right topic, wrong focus","KEY","stance or relation reversed","scope shift"],"optionTags":["para-same-topic",null,"rc-reversal","rc-scope-shift"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (B)\nCorrect (B): the paragraph sets up a puzzle. The door works well, yet few people use it. Then signs \"asking people to use the revolving door\" raise its share \"from 28 per cent to 71\". The last sentence has to say what this shows, which is that people only needed to be asked.\nIncorrect (A): this repeats an earlier point about air. It says nothing about the signs, which are the newest fact.\nIncorrect (C): this goes against the paragraph. The share rose sharply once the signs went up.\nIncorrect (D): this jumps to advice about building more doors. The trouble described here is that people do not use the doors they already have.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: closing line explains the rise after the signs"},{"id":"ROHTAK_VA_D01_029","section":"VA","format":"VA: paragraph completion (middle sentence)","kind":"mcq","passage":null,"stem":"Choose the sentence that best completes the paragraph at the blank.\nKabuki, the Japanese theatre in which men play the women's parts, was started by a woman. In 1603 Izumo no Okuni and her troupe of young female dancers performed on a makeshift stage in a dry river bed in Kyoto. ______ In 1629 the authorities, who wanted order, barred women from the stage. Boys took over their parts, the same trouble followed, and in the end grown men were left with the whole theatre, heroines included.","options":["Okuni may once have served at a shrine, though little is known of her early life.","The new dances pleased the authorities, who saw in them a way to keep young men quiet.","In other countries, too, men have at times played the parts of women on the stage.","Such shows drew crowds of young samurai, and fights often broke out among them."],"answer":"Such shows drew crowds of young samurai, and fights often broke out among them.","answerIndex":3,"tags":["right topic, wrong focus","stance or relation reversed","scope shift","KEY"],"optionTags":["para-same-topic","rc-reversal","rc-scope-shift",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (D)\nCorrect (D): the sentence after the blank says that the authorities \"wanted order\", and the one after that speaks of \"the same trouble\". So the blank must describe some trouble. Fights among the young samurai in the audience supply it, and \"Such shows\" points back to Okuni's performances.\nIncorrect (A): this is about Okuni's life. It gives the authorities no reason to act.\nIncorrect (B): this goes the other way. If the dances kept young men quiet, nobody would have barred the women.\nIncorrect (C): this moves to other countries, while the sentences on both sides are about Japan.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: gap fixed by 'wanted order' and 'the same trouble'"},{"id":"ROHTAK_VA_D01_030","section":"VA","format":"VA: analogy","kind":"mcq","passage":null,"stem":"Choose the word that completes the second pair in the same way as the first.\nOAR : ROWBOAT :: PROPELLER : ?","options":["Wing","Pilot","Aeroplane","Rudder"],"answer":"Aeroplane","answerIndex":2,"tags":["right topic, wrong focus","right topic, wrong focus","KEY","right topic, wrong focus"],"optionTags":["para-same-topic","para-same-topic",null,"para-same-topic"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (C)\nCorrect (C): an \"oar\" pushes a rowboat along. A \"propeller\" pulls or pushes an aeroplane along. In both pairs the first word names the part that supplies the push, and the second names the craft that it moves.\nIncorrect (A): a \"wing\" is another part of the aeroplane. It lifts the craft, and it is not moved along by the propeller alone.\nIncorrect (B): a \"pilot\" is the person who controls the craft. In the first pair the matching word would be \"rower\", but the pair has \"rowboat\".\nIncorrect (D): a \"rudder\" is a part that steers. It is neither the craft nor the thing that the propeller drives.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: driving part : the craft it moves"},{"id":"ROHTAK_VA_D01_031","section":"VA","format":"VA: analogy (general knowledge)","kind":"mcq","passage":null,"stem":"Choose the word that completes the second pair in the same way as the first.\nALTIMETER : ALTITUDE :: HYGROMETER : ?","options":["Humidity","Rainfall","Density","Sunshine"],"answer":"Humidity","answerIndex":0,"tags":["KEY","near-miss sense","sound-alike","right topic, wrong focus"],"optionTags":[null,"vocab-shade","vocab-sound-alike","para-same-topic"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (A)\nCorrect (A): an \"altimeter\" is an instrument that measures altitude, and pilots use one to know how high they are. A \"hygrometer\" measures humidity, which is the amount of water vapour in the air. Each pair joins an instrument to what it measures.\nIncorrect (B): \"rainfall\" is measured with a rain gauge. It tempts because \"hygro\" comes from a Greek word for \"wet\", but the instrument measures the moisture in the air and not the rain that falls.\nIncorrect (C): the \"density\" of a liquid is measured with a hydrometer, whose name looks very much like hygrometer.\nIncorrect (D): hours of \"sunshine\" are measured with a sunshine recorder.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"VA: hygrometer measures humidity (checked by web search, 30 Dec 2026)"},{"id":"ROHTAK_VA_D01_032","section":"VA","format":"VA: number series","kind":"mcq","passage":null,"stem":"Find the number that should come next in the series.\n5, 11, 24, 51, 106, ?","options":["212","217","215","218"],"answer":"217","answerIndex":1,"tags":["intermediate state","KEY","surface read","off by one"],"optionTags":["qa-intermediate-state",null,"qa-surface-read","qa-off-by-one"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (B)\nStep 1: compare each number with double the one before it. 5 × 2 = 10, and the next number is 11. 11 × 2 = 22, and the next number is 24.\nStep 2: write down what is added each time after doubling. 5 × 2 + 1 = 11, 11 × 2 + 2 = 24, 24 × 2 + 3 = 51, 51 × 2 + 4 = 106. The number added goes up by one.\nStep 3: the next number is 106 × 2 + 5 = 217.\nResult: 217.\n212 = 106 doubled, with nothing added.\n215 = 106 doubled plus 3, which goes back to an earlier addition.\n218 = 106 doubled plus 6, which goes one step too far.\nCheck by the gaps: 6, 13, 27, 55 and then 111 each come from doubling the gap before and adding 1, and 106 + 111 = 217.\nKey verified by code.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"code: a(n+1)=2a(n)+n -> 217; second rule (gaps 6,13,27,55,111) -> 217"},{"id":"ROHTAK_VA_D01_033","section":"VA","format":"RC: detail","kind":"mcq","passage":"The cables and pipelines on the seabed rarely make the news until one of them breaks. Some headlines then make it sound easy work to cut a country off. The stakes are certainly high, since about 9 trillion US dollars of trade a day is said to rest on this equipment. But John Aitken, who once commanded submarines in Britain's Royal Navy and now studies security at sea, thinks such reports make the job sound simpler than it is.\n\nAn anchor dragged across a pipeline in shallow water can do real harm. Yet it is a blunt weapon. It hits whatever lies in its path, the damage can be repaired, and the ship that dragged it finds it hard to deny its part. In 2024 several telecom cables in the Baltic Sea were disrupted, and suspicion fell on ships dragging their anchors. The authorities were unable to confirm it, and the damage has still not been firmly pinned on anyone.\n\nIn deeper water the attacker must first find the target. Most newer cables are marked on charts, but their exact positions are not known, because a cable drifts as it is laid. Many are then buried in trenches. Older cables were laid before civilian ships had GPS, and the positions of military ones are seldom made public. So an attacker has to survey the seabed bit by bit, when the weather allows, with special sonar fine enough to show details a metre or two across.\n\nRussia has put money into equipment that could be used against such targets. Its deep-sea research directorate runs deep-diving submarines, and a survey ship whose submersible can go down 6,000 metres. Another survey ship, the Akademik Vladimirsky, used a magnetometer on an expedition in 2012. Even so, Aitken says there is no evidence that these ships have damaged anything, and Western forces keep watch on their patrols.\n\nNone of this makes the cables safe. Aitken would begin with the shore zone, where they come up onto land, and would keep enough attack submarines at sea to deter trouble. What he asks for is vigilance, investment and realism, not alarm.","stem":"What does the passage say about the cause of the damage in the Baltic Sea in 2024?","options":["It seems to show how easy such attacks are.","It may have been ships dragging their anchors.","It was perhaps a Russian ship on a survey.","Several telecom cables are known to have been disrupted."],"answer":"It may have been ships dragging their anchors.","answerIndex":1,"tags":["someone else's view","KEY","false link","true but not the answer"],"optionTags":["rc-wrong-voice",null,"rc-false-link","rc-true-not-answer"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (B)\nExplanation: The second paragraph tells us two things about the Baltic damage. \"Suspicion fell on ships dragging their anchors\", and the authorities \"were unable to confirm it\". Put together, they make anchors a possible cause but not a proved one.\nCorrect (B): \"may have been\" matches both halves. It names what was suspected and keeps the doubt. The word \"cause\" in the stem is the one to hold on to.\nLead distractor (A): this tempts because the damage is just the kind of event that makes headlines. But the idea that such attacks are easy belongs to \"some headlines\" in the first paragraph. The passage does not draw that lesson from the Baltic, and Aitken disagrees with it.\nIncorrect (C): this joins two facts that the passage keeps apart. Russian survey ships come up in the fourth paragraph, and there the writer adds that there is \"no evidence that these ships have damaged anything\". Nothing links them to the Baltic.\nIncorrect (D): this is true, but it answers a different question. It says what was damaged and leaves out what caused the damage.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind check, strong solve, human read)"},{"id":"ROHTAK_VA_D01_034","section":"VA","format":"RC: detail","kind":"mcq","passage":"The cables and pipelines on the seabed rarely make the news until one of them breaks. Some headlines then make it sound easy work to cut a country off. The stakes are certainly high, since about 9 trillion US dollars of trade a day is said to rest on this equipment. But John Aitken, who once commanded submarines in Britain's Royal Navy and now studies security at sea, thinks such reports make the job sound simpler than it is.\n\nAn anchor dragged across a pipeline in shallow water can do real harm. Yet it is a blunt weapon. It hits whatever lies in its path, the damage can be repaired, and the ship that dragged it finds it hard to deny its part. In 2024 several telecom cables in the Baltic Sea were disrupted, and suspicion fell on ships dragging their anchors. The authorities were unable to confirm it, and the damage has still not been firmly pinned on anyone.\n\nIn deeper water the attacker must first find the target. Most newer cables are marked on charts, but their exact positions are not known, because a cable drifts as it is laid. Many are then buried in trenches. Older cables were laid before civilian ships had GPS, and the positions of military ones are seldom made public. So an attacker has to survey the seabed bit by bit, when the weather allows, with special sonar fine enough to show details a metre or two across.\n\nRussia has put money into equipment that could be used against such targets. Its deep-sea research directorate runs deep-diving submarines, and a survey ship whose submersible can go down 6,000 metres. Another survey ship, the Akademik Vladimirsky, used a magnetometer on an expedition in 2012. Even so, Aitken says there is no evidence that these ships have damaged anything, and Western forces keep watch on their patrols.\n\nNone of this makes the cables safe. Aitken would begin with the shore zone, where they come up onto land, and would keep enough attack submarines at sea to deter trouble. What he asks for is vigilance, investment and realism, not alarm.","stem":"According to the passage, why is the exact position of a newer cable not known?","options":["Newer cables are marked on charts, but navies keep the exact positions secret.","Many of the newer cables are buried in trenches cut into the seabed.","A cable moves while it is being laid, so its final place is uncertain.","Newer cables were put down at a time when civilian ships did not have GPS."],"answer":"A cable moves while it is being laid, so its final place is uncertain.","answerIndex":2,"tags":["half right","true but not the answer","KEY","scope shift"],"optionTags":["rc-half-right","rc-true-not-answer",null,"rc-scope-shift"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (C)\nExplanation: The third paragraph explains why finding a cable is hard. For newer cables it says that they are on charts, \"but their exact positions are not known, because a cable drifts as it is laid\". One sentence gives both the fact and its reason.\nCorrect (C): \"moves while it is being laid\" is another way of saying \"drifts as it is laid\", and \"its final place is uncertain\" matches \"exact positions are not known\". The stem asks why, and the word \"because\" in the passage points to this reason.\nLead distractor (A): it starts well, since newer cables are indeed marked on charts. It goes wrong in the second half. Secrecy is mentioned only for military cables, whose positions are \"seldom made public\".\nIncorrect (B): this is true, but it is not the reason asked for. Trenches make a cable harder to spot. They do not make the chart inexact.\nIncorrect (D): this gives newer cables a fact about older ones. It was the older cables that were laid before civilian ships had GPS.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind check, strong solve, human read)"},{"id":"ROHTAK_VA_D01_035","section":"VA","format":"RC: vocabulary in context","kind":"mcq","passage":"The cables and pipelines on the seabed rarely make the news until one of them breaks. Some headlines then make it sound easy work to cut a country off. The stakes are certainly high, since about 9 trillion US dollars of trade a day is said to rest on this equipment. But John Aitken, who once commanded submarines in Britain's Royal Navy and now studies security at sea, thinks such reports make the job sound simpler than it is.\n\nAn anchor dragged across a pipeline in shallow water can do real harm. Yet it is a blunt weapon. It hits whatever lies in its path, the damage can be repaired, and the ship that dragged it finds it hard to deny its part. In 2024 several telecom cables in the Baltic Sea were disrupted, and suspicion fell on ships dragging their anchors. The authorities were unable to confirm it, and the damage has still not been firmly pinned on anyone.\n\nIn deeper water the attacker must first find the target. Most newer cables are marked on charts, but their exact positions are not known, because a cable drifts as it is laid. Many are then buried in trenches. Older cables were laid before civilian ships had GPS, and the positions of military ones are seldom made public. So an attacker has to survey the seabed bit by bit, when the weather allows, with special sonar fine enough to show details a metre or two across.\n\nRussia has put money into equipment that could be used against such targets. Its deep-sea research directorate runs deep-diving submarines, and a survey ship whose submersible can go down 6,000 metres. Another survey ship, the Akademik Vladimirsky, used a magnetometer on an expedition in 2012. Even so, Aitken says there is no evidence that these ships have damaged anything, and Western forces keep watch on their patrols.\n\nNone of this makes the cables safe. Aitken would begin with the shore zone, where they come up onto land, and would keep enough attack submarines at sea to deter trouble. What he asks for is vigilance, investment and realism, not alarm.","stem":"The word \"blunt\", as used in paragraph 2, is closest in meaning to:","options":["unsharpened","unkind","unsuitable","unselective"],"answer":"unselective","answerIndex":3,"tags":["dictionary sense","near-miss sense","near-miss sense","KEY"],"optionTags":["vocab-context-blind","vocab-shade","vocab-shade",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (D)\nExplanation: The passage calls a dragged anchor \"a blunt weapon\" and explains the phrase in the next sentence: \"It hits whatever lies in its path\". The writer's point is that an anchor cannot pick one target and spare the rest.\nCorrect (D): \"unselective\" means not choosing between one thing and another. That is just what \"hits whatever lies in its path\" describes.\nLead distractor (C): \"unsuitable\" tempts because the paragraph lists the drawbacks of using an anchor. But the sentence before says that an anchor \"can do real harm\", so it does work as a weapon. What it lacks is aim.\nIncorrect (A): this is the first meaning in the dictionary, used of a knife or a pencil. Nobody expects an anchor to have a sharp edge, so this sense does not fit here.\nIncorrect (B): \"unkind\" is close to the way we speak of a blunt person, whose words may hurt. Here the word describes a weapon and how it works, not how people feel about it.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind check, strong solve, human read)"},{"id":"ROHTAK_VA_D01_036","section":"VA","format":"RC: main idea","kind":"mcq","passage":"The cables and pipelines on the seabed rarely make the news until one of them breaks. Some headlines then make it sound easy work to cut a country off. The stakes are certainly high, since about 9 trillion US dollars of trade a day is said to rest on this equipment. But John Aitken, who once commanded submarines in Britain's Royal Navy and now studies security at sea, thinks such reports make the job sound simpler than it is.\n\nAn anchor dragged across a pipeline in shallow water can do real harm. Yet it is a blunt weapon. It hits whatever lies in its path, the damage can be repaired, and the ship that dragged it finds it hard to deny its part. In 2024 several telecom cables in the Baltic Sea were disrupted, and suspicion fell on ships dragging their anchors. The authorities were unable to confirm it, and the damage has still not been firmly pinned on anyone.\n\nIn deeper water the attacker must first find the target. Most newer cables are marked on charts, but their exact positions are not known, because a cable drifts as it is laid. Many are then buried in trenches. Older cables were laid before civilian ships had GPS, and the positions of military ones are seldom made public. So an attacker has to survey the seabed bit by bit, when the weather allows, with special sonar fine enough to show details a metre or two across.\n\nRussia has put money into equipment that could be used against such targets. Its deep-sea research directorate runs deep-diving submarines, and a survey ship whose submersible can go down 6,000 metres. Another survey ship, the Akademik Vladimirsky, used a magnetometer on an expedition in 2012. Even so, Aitken says there is no evidence that these ships have damaged anything, and Western forces keep watch on their patrols.\n\nNone of this makes the cables safe. Aitken would begin with the shore zone, where they come up onto land, and would keep enough attack submarines at sea to deter trouble. What he asks for is vigilance, investment and realism, not alarm.","stem":"The main idea of the passage is that","options":["sabotage of seabed cables is a real danger but harder to carry out than some reports suggest.","an anchor can harm a pipeline in shallow water, though the damage it does can be repaired.","trade that depends on the sea is now safer from attack than most people think.","seabed cables are at risk, and the deep sea is where governments should start guarding them."],"answer":"sabotage of seabed cables is a real danger but harder to carry out than some reports suggest.","answerIndex":0,"tags":["KEY","detail as main point","scope shift","half right"],"optionTags":[null,"rc-detail-as-main","rc-scope-shift","rc-half-right"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (A)\nExplanation: The passage opens with headlines that make cutting a country off sound easy, and with Aitken's view that they \"make the job sound simpler than it is\". The next paragraphs give his reasons, and the last one adds that \"none of this makes the cables safe\". The main idea has to hold both sides.\nCorrect (A): \"a real danger\" matches the last paragraph and the 9 trillion dollars of trade in the first. \"Harder to carry out than some reports suggest\" matches the reply to the headlines.\nLead distractor (B): it tempts because it is true and easy to remember. But it covers only the second paragraph, and leaves out deep water, Russia and the advice at the end.\nIncorrect (C): this stretches the claim to all trade that depends on the sea. The passage speaks only of cables and pipelines, and it says that they are not safe.\nIncorrect (D): the first half is right. The second half turns the advice around, because Aitken \"would begin with the shore zone\".","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind check, strong solve, human read)"},{"id":"ROHTAK_VA_D01_037","section":"VA","format":"RC: inference","kind":"mcq","passage":"The cables and pipelines on the seabed rarely make the news until one of them breaks. Some headlines then make it sound easy work to cut a country off. The stakes are certainly high, since about 9 trillion US dollars of trade a day is said to rest on this equipment. But John Aitken, who once commanded submarines in Britain's Royal Navy and now studies security at sea, thinks such reports make the job sound simpler than it is.\n\nAn anchor dragged across a pipeline in shallow water can do real harm. Yet it is a blunt weapon. It hits whatever lies in its path, the damage can be repaired, and the ship that dragged it finds it hard to deny its part. In 2024 several telecom cables in the Baltic Sea were disrupted, and suspicion fell on ships dragging their anchors. The authorities were unable to confirm it, and the damage has still not been firmly pinned on anyone.\n\nIn deeper water the attacker must first find the target. Most newer cables are marked on charts, but their exact positions are not known, because a cable drifts as it is laid. Many are then buried in trenches. Older cables were laid before civilian ships had GPS, and the positions of military ones are seldom made public. So an attacker has to survey the seabed bit by bit, when the weather allows, with special sonar fine enough to show details a metre or two across.\n\nRussia has put money into equipment that could be used against such targets. Its deep-sea research directorate runs deep-diving submarines, and a survey ship whose submersible can go down 6,000 metres. Another survey ship, the Akademik Vladimirsky, used a magnetometer on an expedition in 2012. Even so, Aitken says there is no evidence that these ships have damaged anything, and Western forces keep watch on their patrols.\n\nNone of this makes the cables safe. Aitken would begin with the shore zone, where they come up onto land, and would keep enough attack submarines at sea to deter trouble. What he asks for is vigilance, investment and realism, not alarm.","stem":"Aitken's advice on where governments should begin suggests that, in his view,","options":["Russia's deep-diving craft are the first danger to prepare for.","it is worth spending money to keep the cables safe.","deep water by itself helps to protect a cable.","a cable is safest close to where it reaches land."],"answer":"deep water by itself helps to protect a cable.","answerIndex":2,"tags":["detail as main point","true but not the answer","KEY","stance or relation reversed"],"optionTags":["rc-detail-as-main","rc-true-not-answer",null,"rc-reversal"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Hard","explanation":"Answer: (C)\nExplanation: No sentence states this answer. It comes from joining two places. The third paragraph shows how hard it is to find a cable in deep water. The last paragraph says that Aitken would begin guarding \"the shore zone, where they come up onto land\". If he puts the shore first, he must think that cables far out are less exposed.\nCorrect (C): the slow surveys and special sonar that an attacker needs in deep water act as a shield. That is why the deep sea can wait.\nLead distractor (A): it tempts because the Russian ships are the most striking detail in the passage. But the passage says there is \"no evidence that these ships have damaged anything\", and craft made for great depths would not be a reason to start at the shore.\nIncorrect (B): Aitken does ask for investment, so this is true. But it says whether to spend, while the stem asks what his choice of place suggests.\nIncorrect (D): this turns his reasoning around. The shore comes first because a cable there is in more danger, not less.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind check, strong solve, human read)"},{"id":"ROHTAK_VA_D01_038","section":"VA","format":"RC: detail","kind":"mcq","passage":"In 1854 people at a festival in Beverly, Massachusetts, fell ill after eating pineapple ice cream. It was not the only such outbreak in Victorian America. Sugar was plentiful, ice was traded widely and the hand-cranked freezer had arrived, so cheap kinds of ice cream were sold everywhere. Some sellers only wiped their glass dishes between customers, and some froze melted ice cream again.\n\nDoctors had other suspects. In Beverly they blamed the flavouring, which was made with a component of rancid butter. Others accused the dyes, which often contained arsenic. In the 1870s the suspect was artificial vanilla, though doctors could not explain why other foods flavoured with it did no harm. Dr J. W. Kales of New York State blamed greed. People ate too much at festivals, he argued, and when many stomachs ached together it merely looked like mass poisoning.\n\nIn the 1880s some scientists turned to ptomaines, poisons that they believed bacteria made as matter decayed. That idea did not last either. The historian Edward Geist suggests that a bacterium, Staphylococcus aureus, was the most common culprit, although other bacteria or tampered ingredients may explain some cases. Still, it was the ptomaine scare that led, in the last twenty years of the century, to rules on cleanliness in the dairy trade.","stem":"According to the passage, the case against artificial vanilla was weak because","options":["it was perhaps the dye in the vanilla that contained the arsenic.","other foods with the same flavouring did not seem to make people ill.","some sellers only wiped the glass dishes that they used again.","a component of rancid butter was perhaps the more likely poison."],"answer":"other foods with the same flavouring did not seem to make people ill.","answerIndex":1,"tags":["false link","KEY","true but not the answer","someone else's view"],"optionTags":["rc-false-link",null,"rc-true-not-answer","rc-wrong-voice"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Easy","explanation":"Answer: (B)\nExplanation: The second paragraph goes through the suspects one by one. Of artificial vanilla it says that doctors \"could not explain why other foods flavoured with it did no harm\". If vanilla were the poison, those foods should have made people ill too.\nCorrect (B): it restates that sentence. \"Other foods with the same flavouring\" stands for \"other foods flavoured with it\", and \"did not seem to make people ill\" stands for \"did no harm\".\nLead distractor (A): it joins two suspects that the passage keeps apart. The dyes \"often contained arsenic\", but nothing says that they were used in vanilla or that they explain the vanilla cases.\nIncorrect (C): the passage does say this in the first paragraph. But it describes how ice cream was sold, and it is not given as the reason why the vanilla theory was weak.\nIncorrect (D): this is the view of the doctors in Beverly, who were speaking of another flavouring and an earlier outbreak. The passage does not use it against the vanilla theory.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind check, strong solve, human read)"},{"id":"ROHTAK_VA_D01_039","section":"VA","format":"RC: detail","kind":"mcq","passage":"In 1854 people at a festival in Beverly, Massachusetts, fell ill after eating pineapple ice cream. It was not the only such outbreak in Victorian America. Sugar was plentiful, ice was traded widely and the hand-cranked freezer had arrived, so cheap kinds of ice cream were sold everywhere. Some sellers only wiped their glass dishes between customers, and some froze melted ice cream again.\n\nDoctors had other suspects. In Beverly they blamed the flavouring, which was made with a component of rancid butter. Others accused the dyes, which often contained arsenic. In the 1870s the suspect was artificial vanilla, though doctors could not explain why other foods flavoured with it did no harm. Dr J. W. Kales of New York State blamed greed. People ate too much at festivals, he argued, and when many stomachs ached together it merely looked like mass poisoning.\n\nIn the 1880s some scientists turned to ptomaines, poisons that they believed bacteria made as matter decayed. That idea did not last either. The historian Edward Geist suggests that a bacterium, Staphylococcus aureus, was the most common culprit, although other bacteria or tampered ingredients may explain some cases. Still, it was the ptomaine scare that led, in the last twenty years of the century, to rules on cleanliness in the dairy trade.","stem":"Dr Kales's explanation of the outbreaks was that","options":["the food at festivals may have looked safe although it was poisoned.","cheap ice cream was sold everywhere once sugar and ice were plentiful.","bacteria may have made a poison as the cream decayed.","many people probably had ordinary stomach aches at the same time."],"answer":"many people probably had ordinary stomach aches at the same time.","answerIndex":3,"tags":["word match","true but not the answer","someone else's view","KEY"],"optionTags":["rc-word-match","rc-true-not-answer","rc-wrong-voice",null],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (D)\nExplanation: Dr Kales's view takes two steps. People \"ate too much at festivals\", and \"when many stomachs ached together it merely looked like mass poisoning\". So for him there was no strange illness to explain, only a common one that struck many people at once.\nCorrect (D): \"ordinary stomach aches\" gives the result of eating too much, and \"at the same time\" matches \"together\". The word \"merely\" in the passage shows that he did not believe in a poisoning.\nLead distractor (A): it borrows the words \"looked\" and \"poisoning\" and changes what they say. In the passage the event looked like poisoning and was not. Here the food looks safe and is poisoned.\nIncorrect (B): the first paragraph does say this, but it explains how ice cream became common. It is not what Dr Kales said about the outbreaks.\nIncorrect (C): this is the view of the scientists who blamed ptomaines in the 1880s. It is not Dr Kales's view.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind check, strong solve, human read)"},{"id":"ROHTAK_VA_D01_040","section":"VA","format":"RC: inference","kind":"mcq","passage":"In 1854 people at a festival in Beverly, Massachusetts, fell ill after eating pineapple ice cream. It was not the only such outbreak in Victorian America. Sugar was plentiful, ice was traded widely and the hand-cranked freezer had arrived, so cheap kinds of ice cream were sold everywhere. Some sellers only wiped their glass dishes between customers, and some froze melted ice cream again.\n\nDoctors had other suspects. In Beverly they blamed the flavouring, which was made with a component of rancid butter. Others accused the dyes, which often contained arsenic. In the 1870s the suspect was artificial vanilla, though doctors could not explain why other foods flavoured with it did no harm. Dr J. W. Kales of New York State blamed greed. People ate too much at festivals, he argued, and when many stomachs ached together it merely looked like mass poisoning.\n\nIn the 1880s some scientists turned to ptomaines, poisons that they believed bacteria made as matter decayed. That idea did not last either. The historian Edward Geist suggests that a bacterium, Staphylococcus aureus, was the most common culprit, although other bacteria or tampered ingredients may explain some cases. Still, it was the ptomaine scare that led, in the last twenty years of the century, to rules on cleanliness in the dairy trade.","stem":"What can be inferred from what the writer says about the ptomaine scare?","options":["A mistaken theory can still lead to a useful change.","Rules about food usually begin with a theory that proves wrong.","New rules for dairies led scientists to look closely at ptomaines.","Tampered ingredients may explain some of the outbreaks."],"answer":"A mistaken theory can still lead to a useful change.","answerIndex":0,"tags":["KEY","scope shift","stance or relation reversed","true but not the answer"],"optionTags":[null,"rc-scope-shift","rc-reversal","rc-true-not-answer"],"titaTraps":null,"fig":null,"table":null,"difficulty":"Medium","explanation":"Answer: (A)\nExplanation: The last paragraph says that the ptomaine idea \"did not last either\", so it was wrong. It then says that the scare \"led ... to rules on cleanliness in the dairy trade\". Since the likely culprit was a bacterium, and some sellers were far from clean, rules of this kind were worth having.\nCorrect (A): it joins these points. The theory failed, yet a good change came out of it. The word \"Still\" at the start of the last sentence marks this turn.\nLead distractor (B): it starts from the same facts but stretches them. The passage gives one case, in one trade and one country. It does not say what \"usually\" happens with rules about food.\nIncorrect (C): this puts the events in the wrong order. The scare about ptomaines came first, and the rules followed.\nIncorrect (D): the passage does say this, but it is part of what Edward Geist suggests about the real causes. It does not follow from the story of the ptomaine scare.","archetype":false,"status":"approved","flags":[],"verified":"ok","verNote":"RC: gates 1–4 pending (audit, blind check, strong solve, human read)"}];
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbx5Ojm_zp4LfsMeelx5e06KNjVH1wfsXdV0keS4407m4FO1HU4EpVb7GKj-ibAsxnspeA/exec";
+var TEST_NAME=CFG.testName, MAX_MARKS=CFG.maxMarks, FILE_NAME=CFG.fileName, SN_KEY=CFG.snKey;
+var NQ=QUESTIONS.length;
+var PIN_REGEX=/^(STU|IMS)\d{10}$/;
+var BLOCK_MSG="This PIN isn't on the active student list. Message Sahil Sir if you think this is a mistake.";
+
+/* ==================== WHITELIST RUNTIME BLOCK (v5 §17) ==================== */
+var WL_PROMISE=fetch("whitelist.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+function normalizePin(pin){return String(pin).replace(/\D/g,"").replace(/^0+/,"")}
+async function isWhitelisted(pin,batch){
+ if(CFG.preview)return true; /* v3.0 preview */
+ var WL;try{WL=await WL_PROMISE}catch(e){WL=null}
+ if(!WL)return true; /* FAIL-OPEN */
+ try{
+  var bypass=WL.bypass_batches||[];
+  if(bypass.indexOf(batch)!==-1)return true;
+  var norm=normalizePin(pin);
+  var admins=(WL.admin_pins||[]).map(String);
+  if(admins.indexOf(norm)!==-1)return true;
+  if(Array.isArray(WL.pins)){if(WL.pins.map(String).indexOf(norm)!==-1)return true}
+  else if(WL.pins&&typeof WL.pins==="object"){if(Object.prototype.hasOwnProperty.call(WL.pins,norm))return true}
+  return false;
+ }catch(e){return true}
+}
+
+/* ==================== SAFETY NET — retry queue ==================== */
+function snReadJSON(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function snWriteJSON(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}}
+function snUnqueue(id){var p=snReadJSON("riim_pending",[]);p=p.filter(function(x){return x.id!==id});snWriteJSON("riim_pending",p)}
+function snSendWithQueue(opts){
+ if(CFG.preview)return Promise.resolve(null); /* v3.0 preview: nothing is sent */
+ var p=snReadJSON("riim_pending",[]);
+ var id=Date.now()+"-"+Math.random().toString(36).slice(2);
+ p.push({id:id,opts:{method:opts.method,mode:opts.mode,headers:opts.headers,body:opts.body}});
+ snWriteJSON("riim_pending",p);
+ return fetch(SCRIPT_URL,opts).then(function(r){snUnqueue(id);return r});
+}
+function snFlushQueue(){
+ if(CFG.preview)return;
+ var p=snReadJSON("riim_pending",[]);
+ p.forEach(function(item){fetch(SCRIPT_URL,item.opts).then(function(){snUnqueue(item.id)}).catch(function(){})});
+}
+
+/* ==================== STATE ==================== */
+var studentName="",studentPin="",studentBatch="";
+var currentQ=0,testOver=false,started=false;
+var answers=new Array(NQ).fill(null);
+var firstAns=new Array(NQ).fill(null); /* v3.1 analytics: first answer per question */
+var SUBMISSION_ID=(function(){try{if(crypto&&crypto.randomUUID)return crypto.randomUUID()}catch(x){}return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,10)})();
+var questionTimes=new Array(NQ).fill(0);
+var marked=new Array(NQ).fill(false);
+var deadline=0,tickCount=0; /* v2.5 wall-clock timer */
+var SEC=(CFG.sectional&&CFG.sectional.length)?CFG.sectional:null;
+var secIdx=0,elapsedPrior=0;
+var secondsLeft=SEC?SEC[0].minutes*60:CFG.minutes*60;
+var tickInt=null,qShownTs=0;
+var qShownQ=-1,visits=[]; /* v2.7: on-device visit log for the results analysis (never sent) */
+var RAPID=!!CFG.rapid; /* v2.4 rapid mode */
+var qSecondsLeft=0,qStartTs=0,qInterval=null,pendingResumeStartTs=null;
+function isMCQ(q){return !!(q.options&&q.options.length)}
+
+/* ==================== SESSION AUTOSAVE / RESUME ==================== */
+function snSaveSession(){
+ if(testOver||!started)return;
+ snWriteJSON(SN_KEY,{file:FILE_NAME,testName:TEST_NAME,name:studentName,pin:studentPin,batch:studentBatch,currentQ:currentQ,answers:answers,firstAns:firstAns,sid:SUBMISSION_ID,questionTimes:questionTimes,marked:marked,secondsLeft:secondsLeft,deadline:deadline,secIdx:secIdx,elapsedPrior:elapsedPrior,qStartTs:qStartTs,visits:visits,ts:Date.now()});
+}
+function snClearSession(){try{localStorage.removeItem(SN_KEY)}catch(e){}}
+function snTryResume(){
+ var s=snReadJSON(SN_KEY,null);
+ if(!s||s.testName!==TEST_NAME)return false;
+ var answered=(s.answers||[]).filter(function(a){return a!==null&&a!==""}).length;
+ var ok=confirm("You have an unfinished attempt of "+TEST_NAME+" ("+answered+" question(s) answered). Resume where you left off?");
+ if(!ok){snClearSession();return false}
+ studentName=s.name;studentPin=s.pin;studentBatch=s.batch;
+ currentQ=Math.min(s.currentQ||0,NQ-1);
+ if(s.answers&&s.answers.length===NQ)answers=s.answers;
+ if(s.firstAns&&s.firstAns.length===NQ)firstAns=s.firstAns;
+ if(s.sid)SUBMISSION_ID=s.sid;
+ if(s.questionTimes&&s.questionTimes.length===NQ)questionTimes=s.questionTimes;
+ if(typeof s.secondsLeft==="number")secondsLeft=Math.max(10,s.secondsLeft);
+ if(SEC){
+  secIdx=Math.min(typeof s.secIdx==="number"?s.secIdx:0,SEC.length-1);
+  elapsedPrior=typeof s.elapsedPrior==="number"?s.elapsedPrior:0;
+  currentQ=Math.max(SEC[secIdx].start,Math.min(SEC[secIdx].end,currentQ));
+ }
+ if(s.marked&&s.marked.length===NQ)marked=s.marked;
+ if(Array.isArray(s.visits))visits=s.visits.filter(function(v){return v&&typeof v.q==="number"&&v.q>=0&&v.q<NQ});
+ if(!RAPID&&typeof s.deadline==="number"&&s.deadline>0)deadline=s.deadline; /* v2.5: the clock kept running while away */
+ if(RAPID&&typeof s.qStartTs==="number"&&s.qStartTs>0)pendingResumeStartTs=s.qStartTs;
+ enterTest();
+ return true;
+}
+
+/* ==================== LOGIN ==================== */
+function showLoginError(msg){var el=document.getElementById("loginErr");el.textContent=msg;el.style.display="block"}
+async function startTest(){
+ var name=document.getElementById("stuName").value.trim();
+ var pinEl=document.getElementById("stuPin");
+ var pin=pinEl.value.trim().toUpperCase();pinEl.value=pin;
+ var batch=document.getElementById("stuBatch").value;
+ if(!name){showLoginError("Please enter your full name.");return}
+ if(!PIN_REGEX.test(pin)){showLoginError("Invalid PIN. Format: STU########## or IMS##########.");return}
+ if(!batch){showLoginError("Please select your batch.");return}
+ try{if(window.RIIM&&!CFG.preview){RIIM.identify(pin);RIIM.track("test_start",{test:TEST_NAME,exam:CFG.examName,nq:NQ,minutes:CFG.minutes,mode:CFG.rapid?"rapid":(CFG.sectional?"sectional":"single"),batch:batch})}}catch(_){}
+ var allowed=await isWhitelisted(pin,batch);
+ if(!allowed){showLoginError(BLOCK_MSG);return}
+ studentName=name;studentPin=pin;studentBatch=batch;
+ document.getElementById("loginErr").style.display="none";
+ enterTest();
+}
+function enterTest(){
+ started=true;
+ document.getElementById("loginScreen").style.display="none";
+ document.getElementById("testScreen").style.display="block";
+ if(!RAPID){
+  if(!deadline)deadline=Date.now()+secondsLeft*1000;
+  catchUp();
+ }
+ buildPalette();
+ updateSecButtons();
+ if(SEC)showSecBanner();
+ if(!RAPID){
+  if(secondsLeft<=0){renderQuestion();submitTest();return} /* whole test ran out while away */
+  tickInt=setInterval(function(){
+   syncLeft();
+   var t=document.getElementById("timer");if(t)t.textContent=fmtClock(secondsLeft);
+   if(++tickCount%10===0)snSaveSession();
+   if(secondsLeft<=0){if(SEC&&secIdx<SEC.length-1)advanceSection();else submitTest()}
+  },1000);
+ }else{
+  var pb=document.getElementById("prevBtn");if(pb)pb.style.display="none";
+  var rw=document.getElementById("rfTimerWrap");if(rw)rw.style.display="block";
+  var mb=document.getElementById("mrkBtn");if(mb)mb.style.display="none";
+ }
+ renderQuestion();
+ snSaveSession();
+}
+function syncLeft(){secondsLeft=Math.round((deadline-Date.now())/1000)}
+function catchUp(){ /* v2.5: sections that expired while the student was away are closed, in order */
+ syncLeft();
+ while(SEC&&secondsLeft<=0&&secIdx<SEC.length-1){
+  elapsedPrior+=SEC[secIdx].minutes*60;
+  secIdx++;
+  deadline+=SEC[secIdx].minutes*60*1000;
+  currentQ=SEC[secIdx].start;
+  syncLeft();
+ }
+}
+function clearResp(){if(testOver)return;answers[currentQ]=null;snSaveSession();if(RAPID){var bs=document.querySelectorAll("#optBox .opt");for(var bi=0;bi<bs.length;bi++)bs[bi].classList.remove("sel");var ti=document.querySelector("#optBox input.tita");if(ti)ti.value="";paintPalette()}else renderQuestion()}
+function toggleMark(){if(testOver||RAPID)return;marked[currentQ]=!marked[currentQ];snSaveSession();paintPalette();paintMarkBtn()}
+function paintMarkBtn(){var b=document.getElementById("mrkBtn");if(b)b.textContent=marked[currentQ]?"Unmark review":"Mark for review"}
+function updateSecButtons(){
+ var eb=document.getElementById("endSecBtn"),sb=document.getElementById("submitBtn");
+ if(!SEC){if(eb)eb.style.display="none";return}
+ var last=secIdx===SEC.length-1;
+ if(eb)eb.style.display=last?"none":"inline-block";
+ if(sb)sb.style.display=last?"inline-block":"none";
+}
+function showSecBanner(){
+ var b=document.getElementById("secBanner");if(!b||!SEC)return;
+ document.getElementById("sbTitle").textContent="SECTION "+(secIdx+1)+" of "+SEC.length+" \u00b7 "+SEC[secIdx].sec;
+ document.getElementById("sbSub").textContent=SEC[secIdx].minutes+" minutes \u00b7 "+(SEC[secIdx].end-SEC[secIdx].start+1)+" questions \u00b7 no return once this section ends";
+ b.style.display="flex";
+ setTimeout(function(){b.style.display="none"},2600);
+}
+function advanceSection(){
+ if(!SEC||secIdx>=SEC.length-1)return;
+ markTime();
+ elapsedPrior+=SEC[secIdx].minutes*60-Math.max(0,secondsLeft);
+ secIdx++;
+ secondsLeft=SEC[secIdx].minutes*60;
+ deadline=Date.now()+secondsLeft*1000;
+ currentQ=SEC[secIdx].start;
+ buildPalette();updateSecButtons();showSecBanner();
+ renderQuestion();snSaveSession();
+}
+function endSectionEarly(){advanceSection()}
+
+/* ==================== PALETTE (free navigation) ==================== */
+function buildPalette(){
+ var pal=document.getElementById("palette");pal.innerHTML="";
+ var lo=SEC?SEC[secIdx].start:0,hi=SEC?SEC[secIdx].end:NQ-1;
+ for(var i=lo;i<=hi;i++){
+  (function(i){
+   var b=document.createElement("button");b.id="pcell"+i;b.textContent=i+1;
+   b.onclick=function(){jumpTo(i)};
+   pal.appendChild(b);
+  })(i);
+ }
+}
+function paintPalette(){
+ for(var i=0;i<NQ;i++){
+  var c=document.getElementById("pcell"+i);if(!c)continue;
+  c.className="";
+  if(answers[i]!==null&&answers[i]!=="")c.classList.add("done");
+  if(marked[i])c.classList.add("rev");
+  if(i===currentQ)c.classList.add("cur");
+ }
+}
+
+/* ==================== RENDER + PER-QUESTION TIME ==================== */
+function markTime(){
+ if(RAPID)return; /* v2.4: rapid records td-qSecondsLeft in rapidAdvance */
+ if(qShownTs){
+  var d=Math.round((Date.now()-qShownTs)/1000);
+  questionTimes[currentQ]+=d;
+  if(d>=1&&qShownQ===currentQ){ /* v2.7: one visit = from showing a question to leaving it */
+   var e=elapsedNow();
+   visits.push({q:currentQ,s:Math.max(0,e-d),d:d,a:answers[currentQ]});
+   if(visits.length>800)visits.shift();
+  }
+ }
+ qShownTs=Date.now();
+}
+function elapsedNow(){ /* seconds into the test on the test clock (sections ended early are not counted) */
+ if(RAPID)return 0;
+ var left=deadline?(deadline-Date.now())/1000:secondsLeft;
+ var base=SEC?elapsedPrior+SEC[secIdx].minutes*60:CFG.minutes*60;
+ return Math.max(0,Math.round(base-left));
+}
+function fmtClock(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function ulText(el,t){el.textContent="";String(t==null?"":t).split(/(\[\[[\s\S]*?\]\])/).forEach(function(p){if(!p)return;var m=p.match(/^\[\[([\s\S]*)\]\]$/);if(m){var u=document.createElement("u");u.textContent=m[1];el.appendChild(u)}else el.appendChild(document.createTextNode(p))})}
+function renderQuestion(){
+ var q=QUESTIONS[currentQ];
+ /* v2.7 fix: picking an option re-renders the same question; that must not restart its stopwatch */
+ if(!qShownTs||qShownQ!==currentQ){qShownTs=Date.now();qShownQ=currentQ}
+ document.getElementById("tbName").textContent=TEST_NAME;
+ var qc=document.getElementById("qCounter");
+ if(SEC){var sp=SEC[secIdx];qc.textContent=sp.sec+" \u00b7 Q "+(currentQ-sp.start+1)+" / "+(sp.end-sp.start+1)}
+ else qc.textContent="Q "+(currentQ+1)+" / "+NQ;
+ if(!RAPID)document.getElementById("timer").textContent=fmtClock(secondsLeft);
+ document.getElementById("secBadge").textContent=q.section;
+ var pB=document.getElementById("passageBox");
+ if(q.passage){pB.style.display="block";pB.textContent=q.passage}else{pB.style.display="none"}
+ ulText(document.getElementById("qText"),q.stem);
+ renderExhibit(q,document.getElementById("exBox"));
+ var box=document.getElementById("optBox");box.innerHTML="";
+ var letters=["A","B","C","D"];
+ if(isMCQ(q)){
+  q.options.forEach(function(opt,idx){
+   var d=document.createElement("button");
+   d.className="opt"+(answers[currentQ]===idx?" sel":"");
+   d.textContent=letters[idx]+". "+opt;
+   d.onclick=function(){if(firstAns[currentQ]===null)firstAns[currentQ]=idx;answers[currentQ]=idx;snSaveSession();if(RAPID){var bs=box.querySelectorAll(".opt");for(var bi=0;bi<bs.length;bi++)bs[bi].classList.toggle("sel",bi===idx);paintPalette()}else{renderQuestion()}};
+   box.appendChild(d);
+  });
+ }else{
+  var inp=document.createElement("input");
+  inp.className="tita";inp.placeholder="Type your answer";
+  inp.value=answers[currentQ]||"";
+  inp.oninput=function(){answers[currentQ]=this.value;if(firstAns[currentQ]===null&&this.value!=="")firstAns[currentQ]=this.value;snSaveSession();paintPalette()};
+  box.appendChild(inp);
+ }
+ paintPalette();paintMarkBtn();
+ if(RAPID)rapidStartQuestion();
+}
+function nav(d){if(RAPID){if(d>0)rapidAdvance();return}markTime();var lo=SEC?SEC[secIdx].start:0,hi=SEC?SEC[secIdx].end:NQ-1;currentQ=Math.max(lo,Math.min(hi,currentQ+d));snSaveSession();renderQuestion()}
+function jumpTo(i){if(RAPID)return;if(SEC&&(i<SEC[secIdx].start||i>SEC[secIdx].end))return;markTime();currentQ=i;snSaveSession();renderQuestion()}
+
+/* ==================== RAPID MODE ENGINE (v2.4) ==================== */
+function rapidStartQuestion(){
+ if(!RAPID||testOver)return;
+ var q=QUESTIONS[currentQ],dur=q.td||30;
+ if(pendingResumeStartTs){
+  qStartTs=pendingResumeStartTs;pendingResumeStartTs=null;
+  var elapsed=Math.floor((Date.now()-qStartTs)/1000);
+  qSecondsLeft=Math.max(0,dur-elapsed);
+ }else{qStartTs=Date.now();qSecondsLeft=dur}
+ var bar=document.getElementById("rfTimerBar");
+ bar.style.transition="none";bar.style.width=((qSecondsLeft/dur)*100)+"%";
+ bar.classList.remove("warn","danger");
+ var fr=qSecondsLeft/dur;
+ if(fr<=0.25)bar.classList.add("danger");else if(fr<=0.5)bar.classList.add("warn");
+ void bar.offsetWidth; /* force reflow so the linear transition restarts */
+ bar.style.transition="width "+qSecondsLeft+"s linear";bar.style.width="0%";
+ document.getElementById("timer").textContent=qSecondsLeft+"s";
+ if(qInterval)clearInterval(qInterval);
+ snSaveSession(); /* persist fresh qStartTs so refresh-before-interaction still tracks */
+ if(qSecondsLeft<=0){setTimeout(rapidAdvance,50);return}
+ qInterval=setInterval(rapidTick,1000);
+}
+function rapidTick(){
+ qSecondsLeft--;if(qSecondsLeft<0)qSecondsLeft=0;
+ document.getElementById("timer").textContent=qSecondsLeft+"s";
+ var dur=QUESTIONS[currentQ].td||30;
+ var bar=document.getElementById("rfTimerBar"),fr=qSecondsLeft/dur;
+ if(fr<=0.25){bar.classList.remove("warn");bar.classList.add("danger")}
+ else if(fr<=0.5){bar.classList.add("warn")}
+ if(qSecondsLeft<=0)rapidAdvance();
+}
+function rapidAdvance(){
+ if(testOver)return;
+ clearInterval(qInterval);
+ questionTimes[currentQ]=(QUESTIONS[currentQ].td||30)-qSecondsLeft;
+ if(currentQ>=NQ-1){submitTest();return}
+ currentQ++;
+ snSaveSession();
+ renderQuestion();
+}
+
+/* ==================== FIG / TABLE EXHIBITS ==================== */
+function renderExhibit(q,host){
+ if(!host)return;host.innerHTML="";
+ if(q.fig){
+  var f=String(q.fig).trim();
+  if(f.slice(0,4).toLowerCase()==="<svg"){var w0=document.createElement("div");w0.className="qFig";w0.innerHTML=f;host.appendChild(w0)}
+  else if(/^(data:image|https?:)/.test(f)){var w=document.createElement("div");w.className="qFig";var im=document.createElement("img");im.src=f;im.alt="figure";w.appendChild(im);host.appendChild(w)}
+ }
+ if(q.table!=null&&q.table!==""){
+  var t=q.table,rows=null,heads=null;
+  if(Array.isArray(t))rows=t;
+  else if(t&&typeof t==="object"&&Array.isArray(t.rows)){rows=t.rows;heads=Array.isArray(t.headers)?t.headers:null}
+  if(rows&&rows.length&&Array.isArray(rows[0])){
+   var tb=document.createElement("table");tb.className="qTable";
+   if(heads){var tr0=document.createElement("tr");heads.forEach(function(hh){var th=document.createElement("th");th.textContent=String(hh);tr0.appendChild(th)});tb.appendChild(tr0)}
+   rows.forEach(function(r){var tr=document.createElement("tr");r.forEach(function(c){var td=document.createElement("td");td.textContent=String(c);tr.appendChild(td)});tb.appendChild(tr)});
+   host.appendChild(tb);
+  }else if(typeof t==="string"&&t.trim().charAt(0)==="<"){
+   var wt=document.createElement("div");wt.className="qTableWrap";wt.innerHTML=t;host.appendChild(wt);
+  }else{
+   var pre=document.createElement("pre");pre.className="qTable";pre.textContent=(typeof t==="string")?t:JSON.stringify(t,null,1);host.appendChild(pre);
+  }
+ }
+}
+/* ==================== SCORING HELPERS ==================== */
+function titaNorm(v){
+ var s=String(v==null?"":v).trim();
+ var t=s.replace(/[\s,]/g,"");
+ if(t!==""&&isFinite(t))return String(Number(t));
+ return s.toLowerCase();
+}
+function titaWFor(q){if(CFG.titaWSec&&CFG.titaWSec[q.section]!=null)return CFG.titaWSec[q.section];return CFG.titaW}
+function isCorrect(q,a){
+ if(a===null||a==="")return false;
+ if(isMCQ(q))return a===q.answerIndex;
+ if(q.format==="Parajumble")return String(a).trim()===String(q.answer); /* stem rule: 3412 valid; 3412. and 3 4 1 2 invalid */
+ return titaNorm(a)===titaNorm(q.answer);
+}
+
+/* ==================== MISTAKE BANK (spaced repetition) ==================== */
+function bankMistakes(){
+ if(CFG.preview)return;
+ try{
+  var bank=snReadJSON("riim_mistakes",[]);
+  var now=Date.now(),DAY=86400000;
+  QUESTIONS.forEach(function(q,i){
+   if(!isMCQ(q))return;
+   var chosen=answers[i];
+   if(chosen===null||chosen===q.answerIndex)return;
+   var k=CFG.bankPrefix+"-Q"+(i+1);
+   var existing=null;
+   for(var j=0;j<bank.length;j++){if(bank[j].k===k){existing=bank[j];break}}
+   if(existing){existing.box=1;existing.due=now+DAY;existing.chosen=chosen}
+   else{bank.push({k:k,stem:(q.passage?q.passage+"\n\n"+q.stem:q.stem),opts:q.options,ans:q.answerIndex,chosen:chosen,exp:q.explanation,sub:q.format,src:TEST_NAME,box:1,due:now+DAY})}
+  });
+  if(bank.length>300)bank=bank.slice(bank.length-300);
+  snWriteJSON("riim_mistakes",bank);
+ }catch(e){}
+}
+
+/* ==================== SUBMIT — 16-field payload ==================== */
+function fmtTime(totalSecs){var m=Math.floor(totalSecs/60);var s=totalSecs%60;return m+":"+(s<10?"0":"")+s}
+function submitTest(){
+ if(testOver)return;
+ testOver=true;
+ clearInterval(tickInt);
+ if(qInterval)clearInterval(qInterval);
+ if(RAPID&&qStartTs&&!questionTimes[currentQ]){questionTimes[currentQ]=Math.min(QUESTIONS[currentQ].td||30,Math.round((Date.now()-qStartTs)/1000))}
+ markTime();
+
+ var correctCount=0,wrongCount=0,skippedCount=0;
+ var sectionErrors={},topicErrorMap={},wrongQuestions=[];
+ var score=0;
+ QUESTIONS.forEach(function(q,i){
+  var a=answers[i];
+  if(a===null||a===""){skippedCount++;return}
+  if(isCorrect(q,a)){correctCount++;score+=CFG.c}
+  else{
+   wrongCount++;
+   score+=(isMCQ(q)?CFG.w:titaWFor(q));
+   wrongQuestions.push(i+1);
+   sectionErrors[q.section]=(sectionErrors[q.section]||0)+1;
+   topicErrorMap[q.format]=(topicErrorMap[q.format]||0)+1;
+  }
+ });
+ var totalSecs=RAPID?questionTimes.reduce(function(a,b){return a+(b||0)},0):(SEC?(elapsedPrior+SEC[secIdx].minutes*60-Math.max(0,secondsLeft)):(CFG.minutes*60-Math.max(0,secondsLeft)));
+ var timeTakenStr=fmtTime(totalSecs);
+
+ /* 16-field payload — explicit key:value, topicErrors is field 16 */
+ var payload={
+  testName:TEST_NAME,
+  name:studentName,
+  pin:studentPin,
+  batch:studentBatch,
+  score:score,
+  correct:correctCount,
+  wrong:wrongCount,
+  skipped:skippedCount,
+  maxMarks:MAX_MARKS,
+  timeTaken:timeTakenStr,
+  timestamp:new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}),
+  sectionErrors:JSON.stringify(sectionErrors),
+  wrongQuestions:JSON.stringify(wrongQuestions),
+  studentAnswers:JSON.stringify(answers),
+  questionTimes:JSON.stringify(questionTimes),
+  topicErrors:JSON.stringify(topicErrorMap),
+  /* v3.1 analytics extras (Apps Script v10.7 stores them in columns 17-20; older scripts ignore them) */
+  submissionId:SUBMISSION_ID,
+  timeSecs:totalSecs,
+  clientTs:new Date().toISOString(),
+  firstAnswers:JSON.stringify(firstAns)
+ };
+
+ snSendWithQueue({method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).catch(function(){});
+ try{if(window.RIIM&&!CFG.preview)RIIM.track("test_submit",{test:TEST_NAME,exam:CFG.examName,score:score,max:MAX_MARKS,correct:correctCount,wrong:wrongCount,skipped:skippedCount,secs:totalSecs,mode:CFG.rapid?"rapid":(CFG.sectional?"sectional":"single"),submissionId:SUBMISSION_ID})}catch(_){}
+
+ bankMistakes();
+
+ if(!CFG.preview)try{
+  var res=snReadJSON("riim_results",[]);
+  res.push({testName:TEST_NAME,score:score,correct:correctCount,wrong:wrongCount,skipped:skippedCount,maxMarks:MAX_MARKS,timeTaken:timeTakenStr,ts:Date.now()});
+  if(res.length>200)res=res.slice(res.length-200);
+  snWriteJSON("riim_results",res);
+ }catch(e){}
+
+ snClearSession();
+ showResults(score,correctCount,wrongCount,skippedCount,timeTakenStr,sectionErrors,totalSecs);
+}
+
+/* ==================== RESULTS ==================== */
+function showResults(score,correct,wrong,skipped,timeStr,sectionErrors,totalSecs){
+ document.getElementById("testScreen").style.display="none";
+ document.getElementById("resultsScreen").style.display="block";
+ document.getElementById("resTitle").textContent=TEST_NAME+" \u2014 Results";
+ document.getElementById("resSub").textContent=studentName+" \u00b7 "+studentBatch+" \u00b7 "+new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"});
+ document.getElementById("stScore").textContent=score;
+ document.getElementById("stMaxL").textContent="SCORE / "+MAX_MARKS;
+ document.getElementById("stCorrect").textContent=correct;
+ document.getElementById("stWrong").textContent=wrong;
+ document.getElementById("stSkipped").textContent=skipped;
+ document.getElementById("stTime").textContent=timeStr;
+ document.getElementById("stAcc").textContent=(correct+wrong)?Math.round(100*correct/(correct+wrong))+"%":"\u2014";
+ var secParts=[];
+ for(var sk in sectionErrors){if(sectionErrors.hasOwnProperty(sk))secParts.push(sk+": "+sectionErrors[sk])}
+ document.getElementById("secErrBox").innerHTML="<b>Section errors</b> \u2014 "+(secParts.length?secParts.join(" \u00b7 "):"None");
+ /* v2.7: analysis + retry. Wrapped so a fault here can never blank the results screen. */
+ try{LAST_A=computeAnalysis(score,totalSecs);renderAnalysis(LAST_A)}catch(e){LAST_A=null;var ab=document.getElementById("anaBox");if(ab)ab.innerHTML=""}
+ try{renderRetry()}catch(e){var rb=document.getElementById("retryBox");if(rb)rb.innerHTML=""}
+
+ var letters=["A","B","C","D"];
+ var box=document.getElementById("reviewBox");box.innerHTML="";
+ QUESTIONS.forEach(function(q,i){
+  var a=answers[i];
+  var skippedQ=(a===null||a==="");
+  var ok=isCorrect(q,a);
+  var wrap=document.createElement("div");wrap.className="rq";wrap.id="rq"+i;
+  var head=document.createElement("div");head.className="rqHead";
+  var status=skippedQ?"<span class='status sk'>SKIPPED</span>":ok?"<span class='status ok'>CORRECT</span>":"<span class='status no'>WRONG</span>";
+  head.innerHTML="Q"+(i+1)+" \u00b7 "+escH(q.section)+" \u00b7 "+escH(q.format)+(diffOf(q)?" \u00b7 "+escH(q.difficulty):"")+" \u00b7 time "+fmtMS(questionTimes[i])+status;
+  wrap.appendChild(head);
+  if(q.passage&&(i===0||QUESTIONS[i-1].passage!==q.passage)){
+   var pv=document.createElement("div");pv.className="rqStem";
+   pv.style.fontStyle="italic";pv.style.opacity=".85";
+   pv.textContent="Passage: "+q.passage;
+   wrap.appendChild(pv);
+  }
+  var stem=document.createElement("div");stem.className="rqStem";ulText(stem,q.stem);wrap.appendChild(stem);
+  var exh=document.createElement("div");renderExhibit(q,exh);if(exh.childNodes.length)wrap.appendChild(exh);
+  if(isMCQ(q)){
+   q.options.forEach(function(opt,idx){
+    var r=document.createElement("div");r.className="ropt";
+    if(idx===q.answerIndex)r.classList.add("correct");
+    else if(idx===a)r.classList.add("wrong");
+    var l=document.createElement("div");l.textContent=letters[idx];
+    var t=document.createElement("div");t.textContent=opt;
+    r.appendChild(l);r.appendChild(t);
+    if(idx===a&&idx!==q.answerIndex){var tg=trapOf(q,a);if(tg){var tn=document.createElement("div");tn.className="trapNote";tn.textContent="trap: "+trapInfo(tg).name;r.appendChild(tn)}}
+    wrap.appendChild(r);
+   });
+  }else{
+   var yr=document.createElement("div");yr.className="ropt"+(skippedQ?"":(ok?" correct":" wrong"));
+   yr.textContent="Your answer: "+(skippedQ?"\u2014":a);
+   var ttg=trapOf(q,a);if(ttg){var ttn=document.createElement("div");ttn.className="trapNote";ttn.textContent="trap: "+trapInfo(ttg).name;yr.appendChild(ttn)}
+   wrap.appendChild(yr);
+   var kr=document.createElement("div");kr.className="ropt correct";
+   kr.textContent="Key: "+q.answer;
+   wrap.appendChild(kr);
+  }
+  var exp=document.createElement("div");exp.className="exp";
+  exp.innerHTML="<b>Explanation:</b> ";
+  exp.appendChild(document.createTextNode(q.explanation||""));
+  wrap.appendChild(exp);
+  box.appendChild(wrap);
+ });
+ window.scrollTo(0,0);
+}
+
+/* ==================== POST-TEST ANALYSIS (v2.8) ====================
+   Computed on this device from answers, questionTimes and the visit log.
+   Nothing here is sent anywhere: the 16-field payload is unchanged.
+   TRAPS: for each optionTags / titaTraps tag, the student-facing name,
+   what the trap is, and the counter-move. Edit freely; an unknown tag
+   falls back to a readable version of the tag itself. */
+var TRAPS={
+ "rc-detail-as-main":["Detail as main idea","A true detail offered as the main point.","Ask whether the writer would use it as the title. A detail can be true and still be too small to be the point."],
+ "rc-extreme":["Overstated","It says more, or says it more strongly, than the passage does.","Circle strong words (always, only, entirely, never) and pick the option exactly as strong as the text."],
+ "rc-false-link":["False link","It joins two things from the passage with a reason the writer never gives.","Find the line that links the two ideas. If the passage never connects them, neither should you."],
+ "rc-half-right":["Half right","One half matches the passage; the other half doesn't.","Read every option to its last word. One wrong half sinks the whole option."],
+ "rc-literal":["Too literal","A figurative line read at face value.","For an image or metaphor, ask what it does in the argument, not what it describes."],
+ "rc-out-of-scope":["Out of scope","It brings in something the passage never discusses.","If you cannot point to the line that supports it, rule it out."],
+ "rc-reversal":["Reversal","It flips the passage: the order, the direction or the cause.","Trace before/after and cause/effect back in the text before you commit."],
+ "rc-scope-shift":["Scope shift","Right topic, but wider or narrower than the text's claim.","Match the scope words: most vs all, some vs every, one city vs every city."],
+ "va-scope-shift":["Scope shift","Right topic, but wider or narrower than the paragraph's claim.","Match the scope words: most vs all, some vs every, one case vs every case."],
+ "rc-tone":["Tone miss","Right direction, wrong strength or flavour of attitude.","Fix the direction first (for or against), then the strength (mild or harsh)."],
+ "rc-true-not-answer":["True, but not the answer","Supported by the passage, but it doesn't answer this question.","Reread the question before confirming. True is not enough; it has to answer what was asked."],
+ "rc-word-match":["Word match","It borrows the passage's words, not its meaning.","Familiar words are bait. Put the line in your own words, then match the meaning."],
+ "rc-wrong-voice":["Wrong voice","A view the passage reports or argues against, not the writer's own.","Ask whose view it is: the writer's, or someone the writer quotes or rejects?"],
+ "va-category-error":["Wrong kind of word","The word doesn't fit the kind of idea the blank needs.","Decide what the blank must do (describe, judge, act) before you read the options."],
+ "va-collocation-break":["Doesn't go together","The word doesn't sit naturally with its neighbours.","Say the phrase in full. English pairs certain words by habit; trust the natural pairing."],
+ "va-confusable-sibling":["Look-alike word","Looks or sounds like the right word but means something else.","Slow down on look-alikes and pin each word's exact meaning before choosing."],
+ "va-corrupted-expression":["Twisted idiom","A familiar expression with one word changed.","Idioms are fixed. If one word differs from the original, the whole option is wrong."],
+ "va-half-fix":["Half fix","It corrects one error but leaves another standing.","List every error in the underlined part first. The answer must fix all of them."],
+ "va-new-error":["New error","It fixes the original error but brings in a new one.","Read your chosen option as a fresh sentence and check it end to end."],
+ "va-off-topic-insertion":["Off-topic sentence","Same subject, but it breaks the paragraph's line of thought.","The missing line must carry the argument forward, not just stay on the subject."],
+ "va-polarity-flip":["Wrong direction","The word pulls the opposite way from the sentence's clues.","Mark the clue words around the blank and decide positive or negative before you look at the options."],
+ "va-real-expression-wrong-meaning":["Real idiom, wrong meaning","A genuine expression that means something else here.","Check what the idiom means, not just whether it exists."],
+ "va-stance-contradiction":["Contradicts the paragraph","It argues against the position the paragraph takes.","Name the paragraph's stance first; reject anything that pulls the other way."],
+ "vocab-context-blind":["Dictionary meaning, wrong context","A real meaning of the word, but not the one used here.","Put each option back into the sentence. The context decides the meaning, not the dictionary."],
+ "vocab-shade":["Wrong shade","Close in meaning, but the wrong nuance or strength.","Between near-synonyms, pick the one whose strength and tone fit the sentence."],
+ "pj-connector":["Missed connector","The order ignores a linking word that ties two sentences.","Find the connectors (however, thus, also) and fix which sentence each one must follow."],
+ "pj-antecedent":["Missed reference","A 'this', 'they' or 'such' points to something not yet introduced.","Every pointer word needs its noun earlier. Place that sentence before it."],
+ "pj-conclusion-early":["Conclusion too early","The summing-up sentence comes before the argument is complete.","The summary goes last. Check that every point it sums up has already been made."],
+ /* tag set used from IPMAT Indore 03 onward */
+ "gram-half-fix":["Half fix","It corrects one error but leaves another standing.","List every error in the underlined part first. The answer must fix all of them."],
+ "gram-new-error":["New error","It fixes the original error but brings in a new one.","Read your chosen option as a fresh sentence and check it end to end."],
+ "gram-sounds-right":["Sounds right, isn't","It reads smoothly but breaks a rule.","Don't trust your ear on an underlined part. Check the rules: agreement, parallel form, case, idiom."],
+ "gram-tense-marker":["Tense clash","The verb forms don't match the time or condition the sentence sets up.","Find the time marker (if, had, by then, since) and make every verb agree with it."],
+ "gram-idiom":["Twisted idiom","A familiar expression with one word changed.","Idioms are fixed. If one word differs from the original, the whole option is wrong."],
+ "vocab-wrong-idiom":["Real idiom, wrong meaning","A genuine expression that means something else here.","Check what the idiom means, not just whether it exists."],
+ "vocab-opposite":["Wrong direction","The word pulls the opposite way from the sentence's clues.","Mark the clue words around the blank and decide positive or negative before you look at the options."],
+ "vocab-sound-alike":["Sound-alike","It sounds like the right word but means something else.","Slow down on look-alikes and pin each word's exact meaning before choosing."],
+ "vocab-category":["Wrong word form","Right idea, wrong part of speech or form for the blank.","Decide what the blank needs grammatically (noun, adjective, verb) before you weigh meanings."],
+ "sc-collocation":["Doesn't go together","The word doesn't sit naturally with its neighbours.","Say the phrase in full. English pairs certain words by habit; trust the natural pairing."],
+ "para-same-topic":["Same topic, no link","On the paragraph's subject, but it doesn't connect to the lines around the blank.","Read the sentences on both sides of the blank. The answer must link to both, not just share the topic."],
+ "pj-opener":["Wrong opener","The paragraph starts with a sentence that depends on another.","The opening sentence must stand alone: no 'this', 'however' or 'also' that needs something before it."],
+ "pj-pair-broken":["Broken pair","Two sentences that must sit together are split apart.","Lock the obvious pairs first (claim and example, question and answer), then order the blocks."],
+ "pj-time-order":["Time order","The events are out of sequence.","Mark dates and sequence words (first, later, by then) and order the events by them."],
+ "pj-topic-link":["Topic link","Sentences joined because they share words, not because one follows from the other.","Join sentences by logic (cause, contrast, example), not by repeated words."],
+ /* added with IPMAT Indore 04 */
+ "gram-mood":["Wrong mood","The verb ignores the mood the sentence calls for: an unreal condition, a wish or a demand.","An unreal past condition takes 'had + verb'; after insist that, suggest that or demand that, use the base verb (take, not takes)."],
+ "gram-hypercorrection":["Over-correction","A formal-sounding form, often 'whom', used where the plain one is right.","Cover any inserted clause and test with he/him: if 'he' fits, the word is 'who'. Formal-sounding is not the same as correct."],
+ "gram-pronoun":["Pronoun mismatch","The pronoun doesn't agree with the noun it refers to.","Find the noun the pronoun points back to and match it in number and gender."],
+ "gram-parallelism":["Broken parallel","The items in a list don't share the same grammatical form.","Line up every item in the list; each must take the same form (to cut, reduce, ensure)."],
+ "sc-register":["Wrong register","The word is too grand, too casual or too technical for the sentence.","Match the sentence's tone: a plain sentence wants a plain word, a formal one a formal word."]
+};
+var LAST_A=null;
+function trapInfo(tag){
+ var t=TRAPS[tag];
+ if(t)return {name:t[0],what:t[1],fix:t[2]};
+ var n=String(tag).replace(/^[a-z]+-/,"").replace(/-/g," ");
+ return {name:n.charAt(0).toUpperCase()+n.slice(1),what:"",fix:""};
+}
+function diffOf(q){
+ var d=String(q.difficulty||"").trim().toLowerCase();
+ if(!d)return null;
+ if(d.indexOf("hard")!==-1)return "hard";
+ if(d.charAt(0)==="e")return "easy";
+ if(d.charAt(0)==="m")return "medium";
+ return null;
+}
+function penOf(q){return isMCQ(q)?CFG.w:titaWFor(q)}
+function trapOf(q,a){
+ if(a===null||a===""||a===undefined||isCorrect(q,a))return null;
+ if(isMCQ(q)){
+  var t=Array.isArray(q.optionTags)?q.optionTags[a]:null;
+  return (typeof t==="string"&&t.trim())?t.trim():null;
+ }
+ if(q.titaTraps&&typeof q.titaTraps==="object"){
+  var na=String(a).replace(/[\s,]/g,"");
+  for(var k in q.titaTraps){
+   if(Object.prototype.hasOwnProperty.call(q.titaTraps,k)&&String(k).replace(/[\s,]/g,"")===na)return q.titaTraps[k];
+  }
+ }
+ return null;
+}
+function secOfQ(i){if(!SEC)return null;for(var s=0;s<SEC.length;s++){if(i>=SEC[s].start&&i<=SEC[s].end)return s}return null}
+function paceOf(i){
+ if(RAPID)return QUESTIONS[i].td||30;
+ var s=secOfQ(i);
+ if(s!==null)return SEC[s].minutes*60/(SEC[s].end-SEC[s].start+1);
+ return CFG.minutes*60/NQ;
+}
+function availSecs(){
+ if(RAPID)return QUESTIONS.reduce(function(a,q){return a+(q.td||30)},0);
+ if(SEC)return SEC.reduce(function(a,p){return a+p.minutes*60},0);
+ return CFG.minutes*60;
+}
+function fmtMS(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function sgn(n){return n>0?"+"+n:(n<0?"−"+(-n):"0")}
+function sgnA(n){return n>0?"+"+n:(n<0?"-"+(-n):"0")}
+function blank(x){return x===null||x===""||x===undefined}
+function sameAns(q,x,y){if(blank(x)||blank(y))return blank(x)&&blank(y);return isMCQ(q)?x===y:titaNorm(x)===titaNorm(y)}
+function escH(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function capW(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function outWord(o){return o==="c"?"right":(o==="w"?"wrong":"blank")}
+function plural(n,one,many){return n+" "+(n===1?one:many)}
+
+function computeAnalysis(score,totalSecs){
+ var A={score:score,max:MAX_MARKS,used:totalSecs||0,avail:availSecs(),c:0,w:0,s:0,neg:0,tC:0,tW:0,tS:0,out:[],
+  hasDiff:false,hasTags:false,emW:0,emS:0,emSq:[],traps:[],trapped:0,trapMarks:0,timedOut:0,bankN:0,
+  sinks:[],secs:[],journey:null,acc:null,verdict:null,
+  diff:{easy:{n:0,o:0,c:0,w:0,s:0,net:0,t:0},medium:{n:0,o:0,c:0,w:0,s:0,net:0,t:0},hard:{n:0,o:0,c:0,w:0,s:0,net:0,t:0}}};
+ var trapMap={};
+ QUESTIONS.forEach(function(q,i){
+  var a=answers[i],sk=blank(a),ok=!sk&&isCorrect(q,a),t=questionTimes[i]||0;
+  var o=sk?"s":(ok?"c":"w");
+  A.out.push(o);
+  if(o==="c"){A.c++;A.tC+=t}
+  else if(o==="w"){A.w++;A.tW+=t;A.neg+=-penOf(q);if(isMCQ(q))A.bankN++}
+  else{A.s++;A.tS+=t}
+  if(RAPID&&sk&&t>=(q.td||30))A.timedOut++;
+  var d=diffOf(q);
+  if(d){
+   A.hasDiff=true;
+   var b=A.diff[d];b.n++;b.t+=t;if(t>0)b.o++;
+   if(o==="c"){b.c++;b.net+=CFG.c}else if(o==="w"){b.w++;b.net+=penOf(q)}else b.s++;
+   if(d!=="hard"){if(o==="w")A.emW++;else if(o==="s"){A.emS++;if(!(RAPID&&t>=(q.td||30)))A.emSq.push(i)}} /* rapid: a question whose clock ran out counts under the clock, not as a skip */
+  }
+  if(Array.isArray(q.optionTags)||(q.titaTraps&&typeof q.titaTraps==="object"))A.hasTags=true;
+  var tg=trapOf(q,a);
+  if(tg){
+   var inf=trapInfo(tg),sw=CFG.c-penOf(q);
+   if(!trapMap[inf.name]){trapMap[inf.name]={name:inf.name,what:inf.what,fix:inf.fix,qs:[],marks:0};A.traps.push(trapMap[inf.name])}
+   trapMap[inf.name].qs.push(i);trapMap[inf.name].marks+=sw;A.trapped++;A.trapMarks+=sw;
+  }
+  if(!RAPID&&t>=Math.max(90,2*paceOf(i)))A.sinks.push({i:i,t:t});
+ });
+ A.traps.sort(function(x,y){return (y.qs.length-x.qs.length)||(y.marks-x.marks)});
+ A.sinks.sort(function(x,y){return y.t-x.t});A.sinks=A.sinks.slice(0,3);
+ A.acc=(A.c+A.w)?Math.round(100*A.c/(A.c+A.w)):null;
+ var order=[],bySec={};
+ QUESTIONS.forEach(function(q,i){
+  var k=q.section||"-";
+  if(!bySec[k]){bySec[k]={sec:k,n:0,c:0,w:0,s:0,score:0,t:0};order.push(k)}
+  var b=bySec[k],o=A.out[i];b.n++;b.t+=questionTimes[i]||0;
+  if(o==="c"){b.c++;b.score+=CFG.c}else if(o==="w"){b.w++;b.score+=penOf(q)}else b.s++;
+ });
+ if(order.length>1)A.secs=order.map(function(k){return bySec[k]});
+ if(!RAPID&&visits.length)A.journey=computeJourney();
+ A.verdict=buildVerdict(A);
+ return A;
+}
+
+function computeJourney(){
+ var J={never:[],neverEM:0,changed:0,toRight:0,toWrong:0,gain:0,loss:0},byQ={};
+ visits.forEach(function(v){(byQ[v.q]=byQ[v.q]||[]).push(v)});
+ QUESTIONS.forEach(function(q,i){
+  var vs=byQ[i],a=answers[i],d=diffOf(q);
+  if(!vs||!vs.length){
+   if(blank(a)&&!(questionTimes[i]>0)){J.never.push(i);if(d==="easy"||d==="medium")J.neverEM++}
+   return;
+  }
+  var fn=null;
+  for(var k=0;k<vs.length;k++){if(!blank(vs[k].a)){fn=vs[k].a;break}}
+  if(fn!==null&&!blank(a)&&!sameAns(q,fn,a)){
+   J.changed++;
+   var was=isCorrect(q,fn),now=isCorrect(q,a),sw=CFG.c-penOf(q);
+   if(!was&&now){J.toRight++;J.gain+=sw}
+   else if(was&&!now){J.toWrong++;J.loss+=sw}
+  }
+ });
+ return J;
+}
+
+/* The verdict: the biggest single leak, ranked by marks, in plain words. */
+function buildVerdict(A){
+ var C=[],J=A.journey,hb=A.diff.hard,never=J?J.never:[],top=A.traps[0],spare=Math.max(0,A.avail-A.used);
+ if(A.trapped>=2&&top)C.push({k:"trap",m:A.trapMarks});
+ var bl=A.emSq.filter(function(i){return never.indexOf(i)===-1}).length;
+ if(bl)C.push({k:"blank",m:bl*CFG.c,n:bl});
+ if(never.length>=3)C.push({k:"never",m:Math.max(1,J.neverEM)*CFG.c,n:never.length});
+ if(A.hasDiff&&hb.c+hb.w>=2&&hb.net<0)C.push({k:"hard",m:-hb.net});
+ if(J&&J.loss>J.gain)C.push({k:"second",m:J.loss-J.gain});
+ if(RAPID&&A.timedOut>=3)C.push({k:"clock",m:A.timedOut*CFG.c/2});
+ C.sort(function(x,y){return y.m-x.m});
+ function line(c){
+  var n=c.n,m=c.m;
+  if(c.k==="trap")return {h:(A.trapped===A.w?"All "+A.w+" of your wrong answers":A.trapped+" of your "+plural(A.w,"wrong answer","wrong answers"))+" fell for a set trap.",s:"Together they cost "+plural(A.trapMarks,"mark","marks")+". The one to fix first: “"+top.name+"”, "+plural(top.qs.length,"time","times")+"."};
+  if(c.k==="blank")return {h:"You left "+plural(n,"Easy or Medium question","Easy or Medium questions")+" blank.",s:"That is up to "+m+" marks that needed no new concept."};
+  if(c.k==="never")return {h:"You never opened "+plural(n,"question","questions")+(J.neverEM?", "+J.neverEM+" of them Easy or Medium":"")+".",s:spare>=60?"You still had "+fmtMS(spare)+" on the clock when you finished.":"The clock ran out before you reached them."};
+  if(c.k==="hard")return {h:"Hard questions cost you "+plural(m,"mark","marks")+" net.",s:hb.c+" right, "+hb.w+" wrong: leaving them blank would have scored higher."};
+  if(c.k==="second")return {h:"Changing answers cost you "+plural(m,"mark","marks")+".",s:plural(J.toWrong,"right answer","right answers")+" changed to wrong; "+J.toRight+" wrong changed to right."};
+  return {h:"The clock ran out on "+plural(A.timedOut,"question","questions")+".",s:"Each of those scored zero without an attempt."};
+ }
+ var V={h:"",s:"",also:"",acts:[]};
+ if(C.length&&C[0].m>=CFG.c){
+  var L=line(C[0]);V.h=L.h;V.s=L.s;
+  if(C[1]&&C[1].m>=CFG.c)V.also=line(C[1]).h;
+ }else if(A.acc!==null&&A.acc>=80&&!A.emS){
+  V.h="A clean attempt: "+A.acc+"% accuracy and nothing easy left blank.";
+  V.s="Next step: take on more of the Hard questions.";
+ }else{
+  V.h="You scored "+A.score+" of "+A.max+(A.acc!==null?" at "+A.acc+"% accuracy":"")+".";
+  V.s="No single leak stands out. Go through the review below, question by question.";
+ }
+ var seen={};
+ function act(t,href){if(seen[t])return;seen[t]=1;V.acts.push({t:t,href:href||null})}
+ C.forEach(function(c){
+  if(c.m<CFG.c)return;
+  if(c.k==="trap"&&top.fix)act("Beat “"+top.name+"”: "+top.fix);
+  else if(c.k==="never"&&spare>=60)act("Use the whole clock: before you end a section or submit, open every question you have not seen.");
+  else if(c.k==="blank"&&RAPID)act("Decide in time: if you can rule out one option, answer and move on.");
+  else if(c.k==="blank"||c.k==="never")act("First pass: answer every Easy and Medium question before you give time to a Hard one.");
+  else if(c.k==="hard")act("Attempt a Hard question only after you have ruled out two options.");
+  else if(c.k==="second")act("Keep your first answer unless you can name what is wrong with it.");
+  else if(c.k==="clock")act("Decide in time: if you can rule out one option, answer and move on.");
+ });
+ V.acts=V.acts.slice(0,2);
+ if(A.bankN)act((A.bankN===A.w?"Your "+plural(A.bankN,"wrong answer is","wrong answers are"):A.bankN+" of your wrong answers are")+" now in your Mistake Bank. They come back for revision tomorrow.","mistake_bank.html");
+ return V;
+}
+
+/* ---------- on-screen panels ---------- */
+function qLink(i){return "<a href=\"#rq"+i+"\" class=\"qlink\">Q"+(i+1)+"</a>"}
+function okMark(o){return o==="c"?"<span class=\"ok\">&#10003;</span>":(o==="w"?"<span class=\"no\">&#10007;</span>":"<span class=\"dim\">&mdash;</span>")}
+function kv(k,v,cls){return "<div class=\"kv\"><span>"+k+"</span><b"+(cls?" class=\""+cls+"\"":"")+">"+v+"</b></div>"}
+
+function cardVerdict(A){
+ var V=A.verdict,H="<div class=\"ana verdict\"><div class=\"anaH\">YOUR VERDICT</div>";
+ H+="<div class=\"vH\">"+escH(V.h)+"</div>";
+ if(V.s)H+="<div class=\"vS\">"+escH(V.s)+"</div>";
+ if(V.also)H+="<div class=\"vAlso\">Also: "+escH(V.also)+"</div>";
+ if(V.acts.length){
+  H+="<div class=\"doNext\"><div class=\"dnH\">DO THIS NEXT</div><ol>";
+  V.acts.forEach(function(a){H+="<li>"+(a.href?"<a href=\""+a.href+"\">"+escH(a.t)+"</a>":escH(a.t))+"</li>"});
+  H+="</ol></div>";
+ }
+ return H+"</div>";
+}
+function cardTraps(A){
+ if(!A.hasTags)return "";
+ var H="<div class=\"ana\"><div class=\"anaH\">TRAPS THAT CAUGHT YOU</div>";
+ if(!A.traps.length)return H+"<div class=\"sub0\">"+(A.w?"None of your wrong answers matched a set trap.":"No trap caught you this time.")+"</div></div>";
+ H+="<div class=\"sub0\">Every wrong option in this test was built on a known trap. Here are the ones you picked, most frequent first, each with its counter.</div><div class=\"trapGrid\">";
+ A.traps.forEach(function(t){
+  H+="<div class=\"trap\"><div class=\"trapTop\"><b>"+escH(t.name)+"</b><span class=\"cnt\">&times;"+t.qs.length+"</span></div>";
+  if(t.what)H+="<div class=\"what\">"+escH(t.what)+"</div>";
+  if(t.fix)H+="<div class=\"fix\"><b>COUNTER</b>"+escH(t.fix)+"</div>";
+  H+="<div class=\"qs\">"+t.qs.map(qLink).join(" ")+"</div></div>";
+ });
+ return H+"</div></div>";
+}
+function cardLadder(A){
+ if(!A.hasDiff)return "";
+ var H="<div class=\"ana\"><div class=\"anaH\">EASY &middot; MEDIUM &middot; HARD</div>";
+ ["easy","medium","hard"].forEach(function(k){
+  var b=A.diff[k];if(!b.n)return;
+  H+="<div class=\"rung\"><div class=\"rungTop\"><span>"+capW(k)+" <span class=\"dim\">&middot; "+plural(b.n,"question","questions")+"</span></span><b class=\""+(b.net<0?"no":(b.net>0?"ok":"dim"))+"\">net "+sgn(b.net)+"</b></div>";
+  H+="<div class=\"mini\"><i class=\"c\" style=\"width:"+(100*b.c/b.n).toFixed(1)+"%\"></i><i class=\"w\" style=\"width:"+(100*b.w/b.n).toFixed(1)+"%\"></i><i class=\"s\" style=\"width:"+(100*b.s/b.n).toFixed(1)+"%\"></i></div>";
+  H+="<div class=\"rungSub\">"+b.c+" right &middot; "+b.w+" wrong &middot; "+b.s+" blank"+(b.o?" &middot; avg "+fmtMS(b.t/b.o):"")+"</div></div>";
+ });
+ return H+"</div>";
+}
+function cardClock(A){
+ var unused=Math.max(0,A.avail-A.used),tot=Math.max(1,A.tC+A.tW+A.tS+unused);
+ function seg(cls,v){return v>0?"<i class=\""+cls+"\" style=\"width:"+(100*v/tot).toFixed(2)+"%\"></i>":""}
+ var H="<div class=\"ana\"><div class=\"anaH\">WHERE THE CLOCK WENT</div><div class=\"cbar\">"+seg("c",A.tC)+seg("w",A.tW)+seg("s",A.tS)+seg("u",unused)+"</div>";
+ H+=kv("<span class=\"lgd c\"></span>Questions you got right",fmtMS(A.tC));
+ H+=kv("<span class=\"lgd w\"></span>Questions you got wrong",fmtMS(A.tW));
+ if(A.tS>=1)H+=kv("<span class=\"lgd s\"></span>Questions left blank",fmtMS(A.tS));
+ if(unused>=1)H+=kv("<span class=\"lgd u\"></span>Not used",fmtMS(unused));
+ if(A.sinks.length)H+="<div class=\"sub\">Time sinks, at twice the even pace or more: "+A.sinks.map(function(x){return qLink(x.i)+" "+fmtMS(x.t)+" "+okMark(A.out[x.i])}).join(" &middot; ")+"</div>";
+ if(RAPID&&A.timedOut)H+="<div class=\"sub\">The clock ran out on "+plural(A.timedOut,"question","questions")+".</div>";
+ return H+"</div>";
+}
+function cardSecond(A){
+ var J=A.journey;if(!J||!J.changed)return "";
+ var same=J.changed-J.toRight-J.toWrong;
+ var H="<div class=\"ana\"><div class=\"anaH\">SECOND THOUGHTS</div><div class=\"sub0\">You changed "+plural(J.changed,"answer","answers")+" after first marking "+(J.changed===1?"it":"them")+".</div>";
+ H+=kv("Wrong &rarr; right","<span class=\"ok\">"+J.toRight+(J.gain?" &middot; +"+J.gain:"")+"</span>");
+ H+=kv("Right &rarr; wrong","<span class=\"no\">"+J.toWrong+(J.loss?" &middot; &minus;"+J.loss:"")+"</span>");
+ if(same)H+=kv("Wrong &rarr; still wrong","<span class=\"dim\">"+same+"</span>");
+ return H+"</div>";
+}
+function cardSecs(A){
+ if(!A.secs.length)return "";
+ var H="<div class=\"ana\"><div class=\"anaH\">BY SECTION</div><table class=\"anaT\"><tr><th></th><th>Score</th><th>&#10003;</th><th>&#10007;</th><th>&mdash;</th><th>Acc</th><th>Time</th></tr>";
+ A.secs.forEach(function(b){
+  var att=b.c+b.w;
+  H+="<tr><td>"+escH(b.sec)+"</td><td>"+b.score+"</td><td>"+b.c+"</td><td>"+b.w+"</td><td>"+b.s+"</td><td>"+(att?Math.round(100*b.c/att)+"%":"&mdash;")+"</td><td>"+fmtMS(b.t)+"</td></tr>";
+ });
+ return H+"</table></div>";
+}
+function paletteHTML(A){
+ var J=A.journey,never={},trapQ={};
+ if(J)J.never.forEach(function(i){never[i]=1});
+ A.traps.forEach(function(t){t.qs.forEach(function(i){trapQ[i]=1})});
+ function tile(i){
+  var o=A.out[i],t=questionTimes[i]||0,full=RAPID?(QUESTIONS[i].td||30):2*paceOf(i);
+  var slow=!RAPID&&t>=Math.max(60,2*paceOf(i));
+  var cls="pt "+(never[i]?"n":o)+(slow?" slow":"");
+  var tip="Q"+(i+1)+" · "+(never[i]?"never opened":fmtMS(t)+" · "+outWord(o))+(trapQ[i]?" · trap":"");
+  return "<div class=\""+cls+"\" data-q=\""+i+"\" title=\""+tip+"\"><span class=\"pn\">"+(i+1)+"</span><span class=\"ptm\">"+(never[i]?"&ndash;":fmtMS(t))+"</span>"+(trapQ[i]?"<span class=\"tdot\"></span>":"")+"<i style=\"width:"+Math.min(100,100*t/full).toFixed(1)+"%\"></i></div>";
+ }
+ var H="<div class=\"ana\"><div class=\"anaH\">YOUR PALETTE, REPLAYED <span class=\"dim\">tap a number to open that question</span></div>";
+ if(SEC){SEC.forEach(function(p){H+="<div class=\"palSec\">"+escH(p.sec)+"</div><div class=\"pal2\">";for(var i=p.start;i<=p.end;i++)H+=tile(i);H+="</div>"})}
+ else{H+="<div class=\"pal2\">";for(var j=0;j<NQ;j++)H+=tile(j);H+="</div>"}
+ H+="<div class=\"palLeg\"><span class=\"sw c\"></span>right<span class=\"sw w\"></span>wrong<span class=\"sw s\"></span>blank"+(J&&J.never.length?"<span class=\"sw n\"></span>never opened":"")+(A.traps.length?"<span class=\"sw t\"></span>fell for a trap":"");
+ H+="<br>The gold line under each number is the time spent: "+(RAPID?"a full line means that question's clock ran out.":"half a line is even pace, a full line is twice even pace or more.")+"</div>";
+ return H+"</div>";
+}
+function renderAnalysis(A){
+ var box=document.getElementById("anaBox");if(!box)return;
+ var tx=document.getElementById("stTax");if(tx)tx.textContent=A.neg?"−"+A.neg:"0";
+ var H=cardVerdict(A)+cardTraps(A);
+ H+="<div class=\"anaGrid\">"+cardLadder(A)+cardClock(A)+cardSecond(A)+cardSecs(A)+"</div>";
+ H+=paletteHTML(A);
+ box.innerHTML=H;
+ var hits=box.querySelectorAll("[data-q]");
+ for(var k=0;k<hits.length;k++){hits[k].onclick=function(){var el=document.getElementById("rq"+this.getAttribute("data-q"));if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}}
+}
+
+/* ---------- retry wrong questions (no clock) ---------- */
+var RETRY={done:0,right:0,n:0};
+function renderRetry(){
+ var box=document.getElementById("retryBox");if(!box)return;
+ box.innerHTML="";
+ var idx=[];
+ QUESTIONS.forEach(function(q,i){if(!blank(answers[i])&&!isCorrect(q,answers[i]))idx.push(i)});
+ if(!idx.length)return;
+ RETRY={done:0,right:0,n:idx.length};
+ var h=document.createElement("h1");h.style.cssText="font-size:19px;margin:18px 0 6px";h.textContent="Retry Wrong Questions";box.appendChild(h);
+ var n=document.createElement("div");n.className="note";n.style.marginBottom="10px";
+ n.textContent="No clock this time. If you get it now, the first miss was a slip or the pressure. If you miss it again, that topic needs revision.";
+ box.appendChild(n);
+ var tl=document.createElement("div");tl.className="secErr";tl.id="retryTally";box.appendChild(tl);
+ idx.forEach(function(i){box.appendChild(retryCard(i))});
+ paintTally();
+}
+function paintTally(){
+ var t=document.getElementById("retryTally");if(!t)return;
+ t.innerHTML="<b>Retried "+RETRY.done+" of "+RETRY.n+"</b>"+(RETRY.done?" &middot; <span class=\"ok\">now right "+RETRY.right+"</span> &middot; <span class=\"no\">still wrong "+(RETRY.done-RETRY.right)+"</span>":"");
+}
+function retryCard(i){
+ var q=QUESTIONS[i],letters=["A","B","C","D"];
+ var w=document.createElement("div");w.className="rq";
+ var hd=document.createElement("div");hd.className="rqHead";hd.textContent="Q"+(i+1)+" · "+q.section+(diffOf(q)?" · "+q.difficulty:"");w.appendChild(hd);
+ if(q.passage){
+  var det=document.createElement("details");var sm=document.createElement("summary");sm.className="mono";sm.textContent="Show passage";det.appendChild(sm);
+  var pv=document.createElement("div");pv.className="rqStem";pv.style.marginTop="6px";pv.textContent=q.passage;det.appendChild(pv);w.appendChild(det);
+ }
+ var st=document.createElement("div");st.className="rqStem";ulText(st,q.stem);w.appendChild(st);
+ var ex=document.createElement("div");renderExhibit(q,ex);if(ex.childNodes.length)w.appendChild(ex);
+ var res=document.createElement("div");res.className="exp";res.style.display="none";
+ function finish(ok,keyText){
+  RETRY.done++;if(ok)RETRY.right++;paintTally();
+  res.style.display="block";
+  res.innerHTML="<b>"+(ok?"Got it this time.":"Not yet.")+"</b> Key: "+escH(keyText)+"<br>";
+  res.appendChild(document.createTextNode(q.explanation||""));
+ }
+ if(isMCQ(q)){
+  q.options.forEach(function(opt,k){
+   var b=document.createElement("button");b.className="opt";b.textContent=letters[k]+". "+opt;
+   b.onclick=function(){
+    var bs=w.querySelectorAll("button.opt");for(var j=0;j<bs.length;j++)bs[j].disabled=true;
+    var ok=(k===q.answerIndex);b.classList.add(ok?"rOk":"rNo");if(!ok&&bs[q.answerIndex])bs[q.answerIndex].classList.add("rOk");
+    finish(ok,letters[q.answerIndex]);
+   };
+   w.appendChild(b);
+  });
+ }else{
+  var row=document.createElement("div");row.style.cssText="display:flex;gap:8px;margin-top:6px";
+  var inp=document.createElement("input");inp.className="tita";inp.placeholder="Type your answer";
+  var cb=document.createElement("button");cb.className="btn";cb.textContent="Check";
+  cb.onclick=function(){
+   if(!inp.value.trim())return;
+   inp.disabled=true;cb.disabled=true;
+   var ok=isCorrect(q,inp.value);inp.style.borderColor=ok?"var(--green)":"var(--red)";
+   finish(ok,String(q.answer));
+  };
+  row.appendChild(inp);row.appendChild(cb);w.appendChild(row);
+ }
+ w.appendChild(res);
+ return w;
+}
+
+/* ---------- PDF text (plain characters only: the PDF font has no minus sign or arrows) ---------- */
+function analysisLines(A){
+ var L=[],V=A.verdict,dot="   ·   ",J=A.journey;
+ var v=[V.h+(V.s?" "+V.s:"")];
+ if(V.also)v.push("Also: "+V.also);
+ v.push((A.acc!==null?"Accuracy "+A.acc+"%"+dot:"")+"Guessing tax "+(A.neg?"-"+A.neg:"0")+dot+"Time "+fmtMS(A.used)+" of "+fmtMS(A.avail));
+ L.push(["Your verdict",v]);
+ if(V.acts.length)L.push(["Do this next",V.acts.map(function(a,k){return (k+1)+". "+a.t})]);
+ if(A.traps.length)L.push(["Traps that caught you",A.traps.map(function(t){return t.name+" x"+t.qs.length+" ("+t.qs.map(function(i){return "Q"+(i+1)}).join(", ")+")"+(t.what?": "+t.what:"")+(t.fix?" Counter: "+t.fix:"")})]);
+ if(A.hasDiff){
+  var d=[];
+  ["easy","medium","hard"].forEach(function(k){var b=A.diff[k];if(!b.n)return;d.push(capW(k)+": "+b.n+" Qs"+dot+b.c+" right"+dot+b.w+" wrong"+dot+b.s+" blank"+dot+"net "+sgnA(b.net)+(b.o?dot+"avg "+fmtMS(b.t/b.o):""))});
+  L.push(["Easy / Medium / Hard",d]);
+ }
+ var unused=Math.max(0,A.avail-A.used);
+ var t=["Right "+fmtMS(A.tC)+dot+"wrong "+fmtMS(A.tW)+(A.tS>=1?dot+"blank "+fmtMS(A.tS):"")+(unused>=1?dot+"not used "+fmtMS(unused):"")];
+ if(A.sinks.length)t.push("Time sinks: "+A.sinks.map(function(x){return "Q"+(x.i+1)+" "+fmtMS(x.t)+" ("+outWord(A.out[x.i])+")"}).join(", "));
+ if(RAPID&&A.timedOut)t.push("The clock ran out on "+plural(A.timedOut,"question","questions"));
+ if(J&&J.never.length)t.push("Never opened: "+J.never.map(function(i){return "Q"+(i+1)}).join(", "));
+ L.push(["Where the clock went",t]);
+ if(J&&J.changed)L.push(["Second thoughts",["Changed "+plural(J.changed,"answer","answers")+": "+J.toRight+" wrong to right (+"+J.gain+"), "+J.toWrong+" right to wrong (-"+J.loss+")"]]);
+ if(A.secs.length)L.push(["By section",A.secs.map(function(b){var att=b.c+b.w;return b.sec+": score "+b.score+dot+b.c+" right"+dot+b.w+" wrong"+dot+b.s+" blank"+dot+"accuracy "+(att?Math.round(100*b.c/att)+"%":"-")+dot+"time "+fmtMS(b.t)})]);
+ return L;
+}
+
+/* ==================== DOWNLOAD PDF ==================== */
+function downloadPDF(){
+ var jsPDFctor=(window.jspdf&&window.jspdf.jsPDF)||window.jsPDF;
+ if(!jsPDFctor){alert("PDF library failed to load. Please check your connection and try again.");return}
+ var doc=new jsPDFctor({unit:"pt",format:"a4"});
+ var pageW=doc.internal.pageSize.getWidth();
+ var pageH=doc.internal.pageSize.getHeight();
+ var margin=40,y=margin;
+ var letters=["A","B","C","D"];
+ function newPageIfNeeded(h){if(y+h>pageH-margin){doc.addPage();y=margin}}
+ function writeWrapped(text,x,maxW,size,style){
+  doc.setFont("helvetica",style||"normal");doc.setFontSize(size);
+  var lines=doc.splitTextToSize(text,maxW);
+  for(var i=0;i<lines.length;i++){newPageIfNeeded(size+4);doc.text(lines[i],x,y);y+=size+4}
+ }
+ doc.setFont("helvetica","bold");doc.setFontSize(16);doc.setTextColor(13,27,42);
+ doc.text("ROAD TO IIM",margin,y);y+=20;
+ doc.setFontSize(13);doc.setTextColor(201,168,76);
+ doc.text(TEST_NAME,margin,y);y+=18;
+ doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(60,60,60);
+ var dateStr=new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"});
+ doc.text(studentName+" \u00b7 "+studentBatch+" \u00b7 "+dateStr,margin,y);y+=16;
+ doc.setDrawColor(201,168,76);doc.line(margin,y,pageW-margin,y);y+=16;
+ doc.setTextColor(0,0,0);doc.setFont("helvetica","bold");doc.setFontSize(11);
+ doc.text("Summary",margin,y);y+=14;
+ doc.setFont("helvetica","normal");doc.setFontSize(10);
+ var summary="Score: "+document.getElementById("stScore").textContent+" / "+MAX_MARKS+"   \u00b7   Correct: "+document.getElementById("stCorrect").textContent+"   \u00b7   Wrong: "+document.getElementById("stWrong").textContent+"   \u00b7   Skipped: "+document.getElementById("stSkipped").textContent+"   \u00b7   Accuracy: "+document.getElementById("stAcc").textContent+"   \u00b7   Time: "+document.getElementById("stTime").textContent;
+ writeWrapped(summary,margin,pageW-2*margin,10);y+=4;
+ var secErrText=(document.getElementById("secErrBox").textContent||"").replace(/\s+/g," ").trim();
+ if(secErrText){writeWrapped(secErrText,margin,pageW-2*margin,10);y+=6}
+ try{ /* v2.7 analysis */
+  if(LAST_A){
+   doc.setDrawColor(200,200,200);doc.line(margin,y,pageW-margin,y);y+=14;
+   doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(13,27,42);
+   newPageIfNeeded(20);doc.text("Analysis",margin,y);y+=14;
+   analysisLines(LAST_A).forEach(function(sec){
+    newPageIfNeeded(30);
+    doc.setTextColor(150,115,40);writeWrapped(sec[0],margin,pageW-2*margin,10,"bold");y+=1;
+    doc.setTextColor(30,30,30);
+    sec[1].forEach(function(ln){writeWrapped(ln,margin+10,pageW-2*margin-10,9.5,"normal")});
+    y+=5;
+   });
+   doc.setTextColor(0,0,0);
+  }
+ }catch(e){}
+ doc.setDrawColor(200,200,200);doc.line(margin,y,pageW-margin,y);y+=14;
+ doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(13,27,42);
+ doc.text("Question Review",margin,y);y+=16;
+ QUESTIONS.forEach(function(q,i){
+  var a=answers[i];
+  var skippedQ=(a===null||a==="");
+  var ok=isCorrect(q,a);
+  var statusLabel=skippedQ?"SKIPPED":(ok?"CORRECT":"WRONG");
+  newPageIfNeeded(60);
+  doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(13,27,42);
+  writeWrapped("Q"+(i+1)+"  \u00b7  "+q.section+" \u00b7 "+q.format+(diffOf(q)?" \u00b7 "+q.difficulty:"")+" \u00b7 time "+fmtMS(questionTimes[i])+"   ["+statusLabel+"]",margin,pageW-2*margin,10,"bold");y+=1;
+  if(q.passage&&(i===0||QUESTIONS[i-1].passage!==q.passage)){
+   doc.setTextColor(90,90,90);
+   writeWrapped("Passage: "+q.passage,margin,pageW-2*margin,8,"italic");y+=2;
+  }
+  doc.setTextColor(0,0,0);
+  writeWrapped(String(q.stem).replace(/\[\[|\]\]/g,'"'),margin,pageW-2*margin,10,"normal");y+=2;
+  if(q.table!=null&&q.table!==""){
+   var trows=Array.isArray(q.table)?q.table:(q.table&&Array.isArray(q.table.rows)?(Array.isArray(q.table.headers)?[q.table.headers].concat(q.table.rows):q.table.rows):null);
+   doc.setTextColor(40,40,40);
+   if(trows){trows.forEach(function(r){writeWrapped(Array.isArray(r)?r.map(String).join("  |  "):String(r),margin+12,pageW-2*margin-12,8.5,"normal")})}
+   else{
+    var ttxt=String(q.table);
+    if(ttxt.trim().charAt(0)==="<")ttxt=ttxt.replace(new RegExp("</tr>","gi"),"\n").replace(new RegExp("</t[dh]>","gi"),"  |  ").replace(new RegExp("<[^>]+>","g")," ").replace(new RegExp("&amp;","g"),"&").replace(new RegExp("&nbsp;","g")," ");
+    ttxt.split("\n").forEach(function(ln){ln=ln.replace(new RegExp("[ ]+","g")," ").trim();if(ln)writeWrapped(ln,margin+12,pageW-2*margin-12,8.5,"normal")});
+   }
+   doc.setTextColor(0,0,0);y+=2;
+  }
+  if(q.fig){doc.setTextColor(120,120,120);writeWrapped("[Figure \u2014 shown in the on-screen review]",margin+12,pageW-2*margin-12,8.5,"italic");doc.setTextColor(0,0,0)}
+  if(isMCQ(q)){
+   q.options.forEach(function(opt,idx){
+    var marker="";
+    if(idx===q.answerIndex)marker="   [correct]";
+    else if(idx===a){marker="   [your choice]";var ptg=trapOf(q,a);if(ptg)marker+="  trap: "+trapInfo(ptg).name}
+    if(idx===q.answerIndex)doc.setTextColor(30,120,60);
+    else if(idx===a)doc.setTextColor(180,50,50);
+    else doc.setTextColor(60,60,60);
+    writeWrapped(letters[idx]+")  "+opt+marker,margin+12,pageW-2*margin-12,10,"normal");
+   });
+  }else{
+   doc.setTextColor(skippedQ?120:(ok?30:180),skippedQ?120:(ok?120:50),skippedQ?120:(ok?60:50));
+   var pttg=trapOf(q,a);
+   writeWrapped("Your answer: "+(skippedQ?"-":a)+(pttg?"   trap: "+trapInfo(pttg).name:""),margin+12,pageW-2*margin-12,10,"normal");
+   doc.setTextColor(30,120,60);
+   writeWrapped("Key: "+q.answer,margin+12,pageW-2*margin-12,10,"normal");
+  }
+  doc.setTextColor(0,0,0);y+=2;
+  doc.setFont("helvetica","bold");doc.setFontSize(9);
+  newPageIfNeeded(14);
+  doc.text("Explanation:",margin,y);y+=11;
+  doc.setFont("helvetica","normal");doc.setFontSize(9);
+  writeWrapped(q.explanation||"",margin,pageW-2*margin,9,"normal");
+  y+=10;
+  doc.setDrawColor(230,230,230);
+  newPageIfNeeded(6);
+  doc.line(margin,y,pageW-margin,y);y+=12;
+ });
+ var safeName=(studentName||"student").replace(/[^A-Za-z0-9]+/g,"_").slice(0,40);
+ var d=new Date();
+ var dateTag=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+ doc.save(CFG.bankPrefix+"_"+safeName+"_"+dateTag+".pdf");
+}
+
+/* ==================== PAGE LOAD ==================== */
+document.getElementById("lgTitle").textContent=TEST_NAME;
+var lgTime=CFG.rapid?("per-question clock \u00b7 forward only \u00b7 auto-advance at 0s \u00b7 ~"+CFG.minutes+" min total"):SEC?(SEC.map(function(p){return p.sec+" "+p.minutes+"m"}).join(" \u2192 ")+" \u00b7 sectional lock \u00b7 no return"):(CFG.minutes+" minutes \u00b7 "+(CFG.navNote||"free navigation"));
+document.getElementById("lgMeta").innerHTML=NQ+" questions \u00b7 +"+CFG.c+" / "+CFG.w+(CFG.hasTita?" \u00b7 TITA wrong "+(CFG.titaWSec?QUESTIONS.filter(function(q){return !isMCQ(q)}).map(function(q){return q.section}).filter(function(v,i,a){return a.indexOf(v)===i}).map(function(sec){return sec+" "+titaWFor({section:sec})}).join(", "):CFG.titaW):"")+" \u00b7 Max "+MAX_MARKS+"<br>"+lgTime+" \u00b7 auto-submit at 00:00";
+if(CFG.build)document.getElementById("lgMeta").innerHTML+="<br><span style=\"opacity:.55\">build "+CFG.build.hash+"</span>";
+
+/* ==================== TEST LOCK (v3.0, from the Studio DELIVERY panel) ====================
+   CFG.lock=true: students who open this page see only LOCK_MSG and cannot start.
+   Admin preview: open the page with ?admin=1 and pick the Admin batch.
+   To open the test to students, set CFG.lock to false in CFG above. */
+var LOCKED=!!CFG.lock&&!CFG.preview;
+var LOCK_MSG="You are not authorized to view this test.";
+var ADMIN_VIEW=/[?&]admin(=|&|$)/.test(location.search)||!!CFG.preview;
+function applyLock(){
+ if(!LOCKED)return true;
+ if(ADMIN_VIEW){var an=document.getElementById("adminNote");an.textContent="ADMIN PREVIEW \u00b7 locked for students \u00b7 select the Admin batch to start";an.style.display="block";return true}
+ var card=document.querySelector(".loginCard");
+ Array.prototype.forEach.call(card.children,function(el){if(el.tagName!=="H1"&&el.id!=="lgTitle"&&el.id!=="lockMsg")el.style.display="none"});
+ var m=document.getElementById("lockMsg");m.textContent=LOCK_MSG;m.style.display="block";
+ return false;
+}
+
+/* ==================== AVAILABILITY WINDOW (v3.0, IST; from the Studio DELIVERY panel) ====================
+   CFG.window = {opensAt, closesAt} in UTC ms, or null for open-anytime.
+   To change the window later, edit CFG.window above (Date.UTC values; IST = UTC + 5:30). */
+var WINDOW=CFG.window||null;
+function windowState(){if(!WINDOW||CFG.preview)return "open";var n=Date.now();if(n<WINDOW.opensAt)return "before";if(n>=WINDOW.closesAt)return "after";return "open"}
+function enforceWindow(){
+ var st=windowState();
+ var b=document.getElementById("winBanner"),btn=document.getElementById("loginBtn");
+ if(st==="open"){if(b)b.style.display="none";if(btn&&!testOver&&!started){btn.disabled=false;btn.style.opacity="1";btn.textContent="Start Test"}return true}
+ var msg=st==="before"
+  ?"This test opens "+WINDOW.openLabel+" and closes "+WINDOW.closeLabel+"."
+  :"This test's window has closed (it ran "+WINDOW.openLabel+" to "+WINDOW.closeLabel+"). Scores are no longer accepted.";
+ if(b){b.style.display="block";b.textContent=msg}
+ if(btn){btn.disabled=true;btn.style.opacity=".45";btn.textContent=st==="before"?"Opens Soon":"Window Closed"}
+ return false;
+}
+document.getElementById("loginBtn").addEventListener("click",function(){if(applyLock()&&enforceWindow())startTest()});
+if(applyLock()){
+ enforceWindow();
+ if(WINDOW)setInterval(enforceWindow,30000);
+ snFlushQueue();
+ if(windowState()==="open")snTryResume();
+}
+</script>
+<script>/* RIIM usage ping v2 */try{var _s=(window.RIIM&&RIIM.sid)||"",_r=(window.RIIM&&RIIM.ref)||"";fetch("https://script.google.com/macros/s/AKfycbx5Ojm_zp4LfsMeelx5e06KNjVH1wfsXdV0keS4407m4FO1HU4EpVb7GKj-ibAsxnspeA/exec?action=ping&type=open&page="+encodeURIComponent(document.title||location.pathname)+"&sid="+encodeURIComponent(_s)+"&ref="+encodeURIComponent(_r),{mode:"no-cors"}).catch(function(){});if(window.RIIM)RIIM.track("test_open",{test:document.title||""});}catch(_){}</script>
+</body>
+</html>
