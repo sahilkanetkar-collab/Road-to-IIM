@@ -93,13 +93,18 @@ footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var
 <div class="demo-bar"><button class="demo-btn" id="demoBtn">▶ Demo: show with sample mistakes</button></div>
 <footer>Road to IIM · Your Words · IMS Ahmedabad</footer>
 
+<script src="riim_rematch.js?v=1"></script>
 <script>
 const DAY=86400000;
-const BOX_GAP={1:1,2:3,3:7,4:14};           /* days until next appearance per box */
-const GRAD_BOX=4;                            /* answer right in box 4 → graduated  */
+/* same schedule as riim_rematch.js (homepage card): keep the two in step */
+const BOX_GAP={1:1,2:3,3:7,4:14,5:30};      /* days until next appearance per box */
+const GRAD_BOX=5;                            /* answer right in box 5 → graduated  */
+const rich=s=>window.RIIM_REMATCH?RIIM_REMATCH._.rich(s):String(s==null?'':s);
+const dayOf=t=>{const x=new Date(t);x.setHours(0,0,0,0);return x.getTime()};
 let BANK=[], QUEUE=[], idx=0, sessRight=0, sessWrong=0, demo=false;
 
-function load(){try{BANK=JSON.parse(localStorage.getItem('riim_mistakes')||'[]')}catch(e){BANK=[]}}
+function load(){try{BANK=JSON.parse(localStorage.getItem('riim_mistakes')||'[]')}catch(e){BANK=[]}
+  BANK.forEach(c=>{if(c.grad&&c.box===1)c.grad=false}); /* missed again after retiring */}
 function save(){if(demo)return;try{localStorage.setItem('riim_mistakes',JSON.stringify(BANK))}catch(e){}}
 
 const DEMO=[
@@ -110,7 +115,7 @@ const DEMO=[
  {k:'d5',stem:'To "throw down the gauntlet" is to:',opts:['surrender a fight','issue a challenge','abandon a task','reveal a secret'],ans:1,chosen:0,exp:'From medieval duels — throwing your armored glove down challenged someone. Picking it up accepted.',sub:'Idioms',src:'Test 18',box:3,due:Date.now()-DAY,ts:Date.now()-20*DAY}
 ];
 
-function dueCards(){const now=Date.now();return BANK.filter(c=>!c.grad&&c.due<=now).sort((a,b)=>a.due-b.due)}
+function dueCards(){const now=dayOf(Date.now());return BANK.filter(c=>!c.grad&&dayOf(c.due)<=now).sort((a,b)=>a.due-b.due)}
 
 function stats(){
   const total=BANK.length, grad=BANK.filter(c=>c.grad).length, due=dueCards().length;
@@ -144,9 +149,9 @@ function render(){
   const c=QUEUE[idx];
   deck.innerHTML='<div class="qcard">'
     +'<div class="q-top"><span class="q-tag">'+(c.sub||'Review')+'</span><span class="q-count">'+(idx+1)+' / '+QUEUE.length+'</span></div>'
-    +'<div class="q-stem">'+c.stem+'</div>'
-    +'<div class="opts">'+c.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="ol">'+String.fromCharCode(65+i)+'</span><span>'+o+'</span></button>').join('')+'</div>'
-    +'<div class="exp" id="exp">'+(c.exp||'')+'<div class="ex-src">first missed in '+c.src+'</div></div>'
+    +'<div class="q-stem">'+rich(c.stem)+'</div>'
+    +'<div class="opts">'+c.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="ol">'+String.fromCharCode(65+i)+'</span><span>'+rich(o)+'</span></button>').join('')+'</div>'
+    +'<div class="exp" id="exp">'+rich(c.exp)+'<div class="ex-src">first missed in '+c.src+'</div></div>'
     +'<button class="nextbtn" id="nextBtn">Next →</button></div>';
   deck.querySelectorAll('.opt').forEach(btn=>{
     btn.addEventListener('click',()=>answer(parseInt(btn.dataset.i,10)));

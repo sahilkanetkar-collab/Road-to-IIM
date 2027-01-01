@@ -353,9 +353,11 @@ footer{position:relative;z-index:2;padding:20px clamp(20px,6vw,72px) 40px;font-s
 
 <footer id="foot">Scores refresh automatically. A completed constellation glows green.</footer>
 
+<script src="riim_rematch.js?v=1"></script>
 <script>
 /* ═══ CONFIG ═══ */
 const EXEC_URL = "https://script.google.com/macros/s/AKfycbx5Ojm_zp4LfsMeelx5e06KNjVH1wfsXdV0keS4407m4FO1HU4EpVb7GKj-ibAsxnspeA/exec";
+const REMATCH_ON = true;
 const PORTAL_BASE = ""; // same directory as the test files
 
 /* ═══ MANIFEST ═══
@@ -756,6 +758,8 @@ async function enter(pin){
   veil.style.display='none';
   document.getElementById('trackerLink').style.display=''; /* always visible once inside — never gated on profile */
   buildHubs();render();updateNextUp(); // paint immediately (all unlit)
+  /* mistakes due today (2 Jan 2027): daily card + strip. Set REMATCH_ON = false to switch it off. */
+  try{ if(REMATCH_ON && window.RIIM_REMATCH) RIIM_REMATCH.start(pin); }catch(e){}
   const profile=await getProfile(pin);
   if(profile){ applyProfile(profile); }
   else {
